@@ -90,3 +90,5 @@ The 0.0.2 release was published without `update-manifest.json`, because the repo
 The first attempt on a real Windows computer (26 December 2026, 0.0.2) failed: the log of the game said `update check: Redirect was cancelled`. `net.fetch` of Electron does not support `redirect: 'manual'`, and the updater needs it to check every address it is sent to. The tests above passed because with a local feed the game used the `fetch` of Node, so **they did not prove that players could update, and the conclusions of the previous section only hold for the signature, the packages and the installer**.
 
 0.0.4 uses `Desktop/src/updater/net.cjs` with both kinds of feed. Installed copies of 0.0.2 and 0.0.3 have the fault inside and nothing on the server can repair it: they need one download by hand.
+
+0.0.4 was published on 27 December 2026 with its signed list. Before publishing, `updater-live.mjs` updated a packaged game with this code from the 0.0.3 release on the real GitHub, on Windows and on Linux.
