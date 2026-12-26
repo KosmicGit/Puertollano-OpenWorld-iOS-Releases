@@ -2,13 +2,14 @@
 
 ## 0.0.4 alpha
 
-Updates, and nothing else. Needed by everybody who installed 0.0.2 or 0.0.3.
+Updates, and one small fix. Needed by everybody who installed 0.0.2 or 0.0.3.
 
 - **The game never found an update on real computers.** Electron's `net.fetch` fails with "Redirect was cancelled" when it is asked to report redirects, and every release download of GitHub starts with one. The tests did not see it because they used another network function. The updater now makes its requests through `Desktop/src/updater/net.cjs`, which returns the redirect so that its destination can be checked.
 - The packaged update tests go through the same code as the game and through redirects, and a new one (`Tests/updater-live.mjs`) updates a packaged game from the release really published on GitHub, on Windows and on Linux.
 - The offer opens by itself over the main menu, also when a panel of the menu is open. One that arrives during a game waits for the menu. After "Later" a line stays in the menu.
 - A search that fails at start is no longer silent: the menu says so, and it is repeated after 20 seconds, 2 and 10 minutes. "No connection" is only said when it is a connection problem.
 - New test `Tests/update_ui.mjs`.
+- A street kickabout no longer starts where one of its players would stand inside a wall.
 - 0.0.2 and 0.0.3 cannot repair themselves: 0.0.4 has to be downloaded by hand once.
 
 ## 0.0.3 alpha
