@@ -137,11 +137,11 @@
   {"id": "EXPENDEDURIA-14", "name": "Expendeduria 14", "near": [22, 154], "r": 20, "why": "Not at this address in the official list"}
  ],
 "passages": [
-  {"id": "UNDERPASS", "name": "Paso subterráneo", "pts": [[-573.2, -254.4], [-547.5, -243.8], [-535, -239], [-516, -231], [-450.8, -203.8]], "hw": 2.1, "H": 2.34, "lid": "ground", "level": [[0, 715.42], [3, 715.42], [21.4, 711.2], [28.2, 711.2], [59, 705.5], [121, 705.45], [132.5, 707.5]], "edges": [2516, 2517, 2290, 2289, 2515], "why": "OpenStreetMap ways of the pedestrian underpass; the canopy, colours, tunnel lining and opening hours come from owner photographs P06, P09, P10, P11. Side doors at the low end: owner report of 2026-12-26, confirmed on the PNOA aerial photograph", "flights": [[3, 21.4], [28.2, 59]], "doors": [22.9, 26.7], "mouth": 28.6, "exit": 121, "cover": [[28.4, 713.88], [47, 713.88], [52, 712.2], [58, 710.2], [62, 708.72], [112, 708.7], [122, 709.1]]},
+  {"id": "UNDERPASS", "name": "Paso subterráneo", "pts": [[-573.2, -254.4], [-547.5, -243.8], [-535, -239], [-516, -231], [-450.8, -203.8]], "hw": 2.1, "H": 2.28, "lid": "ground", "level": [[0, 715.42], [3, 715.42], [21.4, 711.2], [28.2, 711.2], [59, 705.3], [124, 705.3], [132.5, 705.9]], "edges": [2516, 2517, 2290, 2289, 2515], "why": "OpenStreetMap ways of the pedestrian underpass; the canopy, colours, tunnel lining and opening hours come from owner photographs P06, P09, P10, P11. Side doors at the low end: owner report of 2026-12-26, confirmed on the PNOA aerial photograph", "flights": [[3, 21.4], [28.2, 59]], "doors": [22.9, 26.7], "mouth": 28.6, "exit": 117, "cover": [[28.4, 713.88], [47, 713.88], [52, 712.2], [58, 710.2], [62, 708.72], [112, 708.7], [122, 709.1]]},
   {"id": "PASAJE-BOSQUE", "name": "Pasaje del Bosque", "pts": [[-251.4, -466.4], [-215.3, -457.9], [-213.5, -469.7], [-174.6, -465.6]], "hw": 2.3, "H": 3.0, "open": 1, "path": 1, "why": "Indoor corridor mapped in OpenStreetMap (ways 779341722 and 779342089) between Calle Ancha and the Paseo; finishes from owner photograph P01"},
   {"id": "CANOPY-N", "pts": [[-573.2, -254.4], [-570.4, -261.2], [-565.4, -267.6], [-559.6, -269.4], [-555.4, -267.7], [-551.4, -264.6], [-548.9, -259.8], [-548.4, -254.7], [-549.0, -250.2], [-549.6, -246.9]], "hw": 1.45, "lid": "none", "edges": [2518], "slope": [14.5, 711.2], "tail": 1.6, "why": "Owner report of 2026-12-26: way down missing. The PNOA aerial photograph shows two curved ways of long red steps with pale edges, one on each side, going down to the low end of the canopy"},
   {"id": "CANOPY-S", "pts": [[-573.2, -254.4], [-575.6, -247.6], [-575.2, -240.8], [-572.4, -235.6], [-568.4, -233.4], [-563.2, -233.9], [-558.3, -236.6], [-554.6, -239.7], [-552.2, -241.4], [-551.1, -243.0]], "hw": 1.45, "lid": "none", "edges": [2291], "slope": [20, 711.2], "tail": 1.6, "why": "Same report, south side"},
-  {"id": "UNDERPASS-GATE", "pts": [[-525.2, -250.0], [-522.6, -243.6], [-518.6, -236.4], [-515.6, -232.9]], "hw": 1.35, "lid": "none", "cut": 1, "edges": [2373], "level": [[0, 708.75], [4.5, 708.2], [19.5, 705.5], [22, 705.5]], "tail": 1.2, "why": "Owner report of 2026-12-26: pedestrian entrance on the west side of the railway, beside the sunken road"}
+  {"id": "UNDERPASS-GATE", "pts": [[-525.2, -250.0], [-522.4, -243.8], [-517.4, -235.9], [-512.85, -230.65]], "hw": 1.35, "lid": "none", "cut": 1, "edges": [2373], "level": [[0, 708.75], [3.2, 708.4], [17.4, 705.3], [23.1, 705.3]], "tail": 0.6, "trim": [17.8, 23.0], "why": "Owner report of 2026-12-26: pedestrian entrance on the west side of the railway, beside the sunken road"}
  ],
 "moveShops": [
   {"name": "El Rincón Del Porrón", "near": [-175.2, -467.3], "to": [-176.1, -472.4], "why": "Its map point falls inside the mouth of the Pasaje del Bosque; the door goes to the wall beside it"},
@@ -162,6 +162,8 @@
  ],
 "even": [
   {"edge": 3198, "pad": 1.7, "why": "Calle las Cruces runs along the retaining wall of the sunken ramp; the 5 m grid left ripples of half a metre"},
-  {"edge": 2204, "s0": 0, "s1": 24, "r": 6, "why": "Foot of the ramp beside the new pedestrian entrance"}
+  {"edge": 2204, "s0": 0, "s1": 24, "r": 6, "why": "Foot of the ramp beside the new pedestrian entrance"},
+  {"edge": 2372, "y": [[0, 713.5], [14, 713.3], [50, 711.4], [106, 708.8], [114.4, 708.2]], "pad": 0.5, "blend": 1.6, "why": "Owner reports of 2026-12-27: the way down to the underpass is a ramp with a steady slope; the 5 m grid had broken it into steps and holes"},
+  {"edge": 4268, "y": [[0, 705.8], [6, 705.8]], "pad": 0.6, "blend": 1.2, "why": "Owner report of 2026-12-27: exit of the underpass level with the footway beside the road"}
  ]
 }

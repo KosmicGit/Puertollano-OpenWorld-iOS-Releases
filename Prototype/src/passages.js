@@ -30,7 +30,7 @@ export function digPassages(W, list, carve) {
   }
   for (const p of W.passages) {   // every height is read before the first cut, so neighbouring cuts do not see each other
     // Where the ground over a tunnel is thick enough it is left alone; the slope that joins it to the open cut is taken out and turf closes the gap.
-    if (p.lid === 'ground') { const ok = i => Math.min(...p.top[i].slice(5, 8)) - p.floor(i * p.topS) - p.H > .38; let a = -1, b = -1; for (let i = 0; i < p.top.length; i++) if (ok(i) && i * p.topS > (p.mouth || 0)) { if (a < 0) a = i; b = i; } else if (a >= 0) break; if (b - a > 4) { p.keep = [a * p.topS + .6, b * p.topS - .6]; const [u, v] = p.keep, D = p.doors; hole(W, p.bb, (x, z) => { const q = p.project(x, z), s = q.s; if (groundHeight(x, z) < p.floor(s) - .03) return false; return s > u - 1.9 && s < v + 1.9 && q.d < p.hw + (s < u + 1.3 || s > v - 1.3 ? 2.4 : .6) || D && s > D[0] - 1.2 && s < D[1] + 1.2 && q.d < p.hw + 2.4; }); } }
+    if (p.lid === 'ground') { const ok = i => Math.min(...p.top[i].slice(5, 8)) - p.floor(i * p.topS) - p.H > .38; let a = -1, b = -1; for (let i = 0; i < p.top.length; i++) if (ok(i) && i * p.topS > (p.mouth || 0)) { if (a < 0) a = i; b = i; } else if (a >= 0) break; if (b - a > 4) { p.keep = [a * p.topS + .6, b * p.topS - .6]; const [u, v] = p.keep, D = p.doors; hole(W, p.bb, (x, z) => { const q = p.project(x, z), s = q.s; let top = -1e9; for (const [i, j] of [[0, 0], [.7, .7], [-.7, .7], [.7, -.7], [-.7, -.7]]) top = Math.max(top, groundHeight(x + i, z + j)); if (top < p.floor(s) - .03) return false; return s > u - 3.6 && s < v + 3 && q.d < p.hw + (s < u + 1.3 || s > v - 1.3 ? 2.4 : .8) || D && s > D[0] - 1.2 && s < D[1] + 1.2 && q.d < p.hw + 2.4; }); } }
     const c = p.point(p.len / 2); carve(c[0], c[1], p.len / 2 + p.hw + 7, (x, z, h) => { const q = p.project(x, z); if (q.d > p.hw + (p.lid === 'ground' ? 1.8 : 1.25) || q.s <= .4 || q.s >= p.len - .4 || p.keep && q.s > p.keep[0] && q.s < p.keep[1]) return h; return Math.min(h, p.floor(q.s) - .14); });
     for (const i of p.edges || []) { const e = W.edges[i]; e.passage = p; const n = Math.max(2, Math.ceil(e.len / 3)); e.prof = Float32Array.from({ length: n + 1 }, (_, k) => { const q = edgePoint(e, e.len * k / n, 1, 0, {}); return p.floor(p.project(q.x, q.z).s); }); }
     if (p.path) addPath(W, p);
@@ -52,5 +52,15 @@ export const passageFloor = p => (x, z, ref) => {
 /** Ground kept over a passage at distance s and offset v, or null where it is open. */
 export function lidHeight(p, s, v) { if (!p.top) return null; const R = p.topR, i = Math.min(p.top.length - 1.001, Math.max(0, s / p.topS)), k = Math.min(7.999, Math.max(0, (v + R) / (2 * R) * 8)), a = i | 0, b = k | 0, g = (m, n) => p.top[Math.min(p.top.length - 1, m)][n], y0 = g(a, b) + (g(a, b + 1) - g(a, b)) * (k - b), y1 = g(a + 1, b) + (g(a + 1, b + 1) - g(a + 1, b)) * (k - b); return y0 + (y1 - y0) * (i - a); }
 /** Turf over a passage or beside an open cut, between two offsets. */
-export function turf(W, p, a, b, v0, v1, y) { for (let s = a; s < b - .01; s += 1) for (let i = 0; i < 2; i++) { const t = Math.min(b, s + 1), u = v0 + (v1 - v0) * i / 2, w = v0 + (v1 - v0) * (i + 1) / 2, q = (S, v) => { const [x, z] = p.point(S, v); return [x, y(S, v), z]; }; sod(W, q(s, u), q(s, w), q(t, w), q(t, u)); } }
+export function turf(W, p, a, b, v0, v1, y) {
+  // Fine across the way: a wide quad would hang from the middle of the lid down to the low ground beside the cut and show inside the tunnel.
+  const V = [v0], n = Math.max(1, Math.ceil(Math.abs(v1 - v0) / .7)); for (let i = 1; i <= n; i++) V.push(v0 + (v1 - v0) * i / n); for (const e of [-p.hw - .32, p.hw + .32]) if (e > Math.min(v0, v1) + .05 && e < Math.max(v0, v1) - .05) V.push(e); V.sort((q, r) => (q - r) * Math.sign(v1 - v0));
+  for (let s = a; s < b - .01; s += 1) for (let i = 0; i < V.length - 1; i++) { const t = Math.min(b, s + 1), u = V[i], w = V[i + 1], q = (S, v) => { const [x, z] = p.point(S, v); return [x, y(S, v), z]; }; sod(W, q(s, u), q(s, w), q(t, w), q(t, u)); }
+}
 export const onDeck = (x, z) => { const n = nearestEdge(x, z, e => e.c < 9 && !(e.f & 1) || e.decks?.length > 0, 0); return !!n && n.d < n.e.w / 2 + n.e.sw + .4; };
+
+/** How far the view can go back inside a covered passage before it leaves it through a wall or the ceiling: 0..1 of the way from the player to the camera. */
+export function passageView(W, P, ax, ay, az, bx, by, bz) {
+  for (const p of W.passages || []) { if (p.lid === 'none' && !p.open) continue; const m = p.within(P.x, P.z, .1); if (!m || P.y > p.floor(m.s) + 1.6 || m.s < (p.mouth || 0)) continue; const N = 14; for (let i = 1; i <= N; i++) { const t = i / N, x = ax + (bx - ax) * t, y = ay + (by - ay) * t, z = az + (bz - az) * t, q = p.project(x, z); if (q.s < (p.mouth || 0) + .1 || q.s > p.len - .1) return 1; if (q.d > p.hw - .22 || y > p.floor(q.s) + p.H - .16) return (i - 1) / N; } return 1; }
+  return 1;
+}
