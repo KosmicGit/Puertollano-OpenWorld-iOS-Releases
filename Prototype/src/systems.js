@@ -38,7 +38,7 @@ const LABELS = [['Lámpara de seguridad', 'Safety lamp', 'La malla metálica enf
 /** Stations that the regional network of a later version would serve. No timetable or price is claimed. */
 export const RAIL = [{ id: 'ciudad-real', name: 'Ciudad Real', line: 'north' }, { id: 'almagro', name: 'Almagro', line: 'east' }, { id: 'manzanares', name: 'Manzanares', line: 'east' }, { id: 'toledo', name: 'Toledo', line: 'north' }, { id: 'madrid', name: 'Madrid', line: 'north' }, { id: 'cordoba', name: 'Córdoba', line: 'south' }];
 const G_RAIL = { north: ['Hacia el norte', 'Northbound'], east: ['Hacia el este', 'Eastbound'], south: ['Hacia el sur', 'Southbound'] };
-const ALIAS = { equip: 'hardware', jewelry: 'optician', florist: 'bakery', fuel: 'books', hotel: 'agency' };
+const ALIAS = { equip: 'hardware' };
 /** Sports kit over an invented face: [shirt, shorts]. */
 const kitLook = (n, [a, b]) => { const L = look(n), c = h => new THREE.Color(h); return { ...L, top: c(a), sleeve: L.skin, legs: c(b), shin: L.skin, shoe: c('#e8e6df'), jacket: null, skirt: null, shopR: null, shopL: null, bag: null, cap: null, hat: null, cane: null, glasses: null, scarf: null, pack: null }; };
 export class Systems {
