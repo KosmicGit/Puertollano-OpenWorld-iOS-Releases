@@ -1,5 +1,13 @@
 # Development log
 
+## 26-27 December 2026: 0.0.4, updates that reach players
+
+- The first attempt to update a real computer failed: `net.fetch` of Electron cancels redirects in manual mode, and GitHub redirects every download. The tests had used another network function with their local feed, so they could not see it.
+- Lesson kept in the tests: the packaged tests use the network code of the game, and `Tests/updater-live.mjs` runs against the release published on GitHub.
+- The offer opens by itself over the main menu, and a failed search is no longer silent.
+- A random failure of a street kickabout in the checks was a real defect (a player inside a wall) and was fixed instead of repeating the run.
+- The owner's Windows computer went from 0.0.2, with its updater repaired by hand, to 0.0.4 from GitHub.
+
 ## 2026-12-26, phase VII
 
 - Ten reports by the owner, each reproduced, corrected and visited again. The cut of the underpass was the hard one: the ground of a ramp ran through the tunnel, and the nearest segment chose the wrong side of a retaining wall.

@@ -21,7 +21,7 @@
 | Coloured underpass and Pasaje del Bosque on foot | Tested both ways | Shops inside the passage are invented until they are documented |
 | Walking directions | Tested | |
 | Roads: width, steps, slopes, junctions | Tested against limits | 380 km; 76 short steps and 32 steep stretches remain, listed in `Data/Validation/road_audit.json` |
-| Updates from inside the game | Tested between packaged versions | Not yet on a desktop Windows computer. macOS only tells |
+| Updates from inside the game | Tested from the real GitHub on Windows and Linux, and on one desktop Windows computer | 0.0.2 and 0.0.3 cannot update themselves: one download by hand. macOS only tells |
 | Light at night, interior light, graphics options | Implemented | Checked by eye with software drawing |
 | Factions | Planned | Only the data structure exists |
 | Train travel, football matches, concerts | Planned | Nothing can be played |

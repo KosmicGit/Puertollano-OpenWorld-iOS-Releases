@@ -92,3 +92,5 @@ The first attempt on a real Windows computer (26 December 2026, 0.0.2) failed: t
 0.0.4 uses `Desktop/src/updater/net.cjs` with both kinds of feed. Installed copies of 0.0.2 and 0.0.3 have the fault inside and nothing on the server can repair it: they need one download by hand.
 
 0.0.4 was published on 27 December 2026 with its signed list. Before publishing, `updater-live.mjs` updated a packaged game with this code from the 0.0.3 release on the real GitHub, on Windows and on Linux.
+
+The same night the owner updated a real Windows computer from GitHub to 0.0.4 with the updater of this version, placed by hand inside a 0.0.2 installation because the original one could not. The log of the game shows the old version closing to update and 0.0.4 starting two seconds later, and the installed game file has the size of the published one. The next version will be the first that reaches players with no help.

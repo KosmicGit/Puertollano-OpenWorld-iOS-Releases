@@ -57,7 +57,7 @@ States: done (tested), partial, planned. "Done" refers to the browser prototype 
 | P4 Lika | Done: five missions | Further chapters |
 | P5 Geography from photographs | Partial | See the open points of `owner_photo_registry.json` |
 | P6 Map | Done | |
-| P7 Updates | Done and tested between packaged versions on Linux and Windows Server | Desktop Windows, AppImage, macOS certificate |
+| P7 Updates | Done; tested from the real GitHub on Linux and Windows, and on one desktop Windows computer (0.0.4) | AppImage, macOS certificate |
 
 ## Phase VII: buildings one by one, training, events
 
