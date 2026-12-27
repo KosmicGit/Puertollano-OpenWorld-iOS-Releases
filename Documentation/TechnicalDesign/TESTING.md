@@ -60,3 +60,11 @@ So on those two systems **without a graphics card driver** the game may take man
 
 Not tested: a physical gamepad, Intel Macs, Linux Mint and CachyOS, frame rate with a graphics card, and the sound by ear.
 
+
+## Release of 0.0.6
+
+27 December 2026, commit a9903b2. Every suite passed on the GitHub build server and locally: 19 game suites, the world data, the identifiers and the website. The release was packaged and started on Windows Server, macOS (Apple Silicon), Ubuntu 22.04, Debian 12, Fedora and Arch. The untouched 0.0.5 package that players downloaded updated itself to the published 0.0.6 with the published signed list: 8 of 8 checks, 5.3 MB instead of 123.5 MB, with its save and settings.
+
+Five earlier runs on the server failed in one to three checks each. Three of the causes were defects of the game and were corrected: a neighbour could take the key of a mission, a driver who waited could be left waiting for ever by the police, and two people walking together could appear at a corner in sight. The others were checks that measured the wrong moment, and were rewritten.
+
+Not tested: a physical gamepad, Intel Macs, a real browser on a phone for the website, frame rate with a graphics card, and the sound by ear.
