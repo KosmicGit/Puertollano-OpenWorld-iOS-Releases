@@ -29,13 +29,16 @@ All pictures are captures of the running game.
 | ![Coloured canopy of the underpass](Documentation/Screenshots/canopy.jpg) Coloured canopy of the pedestrian underpass | ![Lika](Documentation/Screenshots/lika.jpg) Lika and his slippers |
 | ![Paseo at night](Documentation/Screenshots/night_paseo.jpg) Paseo de San Gregorio at night | ![Pasaje del Bosque](Documentation/Screenshots/pasaje_inside.jpg) Pasaje del Bosque |
 | ![Plaza de la Constitución](Documentation/Screenshots/constitucion.jpg) Plaza de la Constitución | ![A message from Lika](Documentation/Screenshots/lika_message.jpg) A job by phone |
-| ![Paseo de San Gregorio](Documentation/Screenshots/paseo.jpg) Paseo de San Gregorio at six in the evening | ![Railway bridge over the N-420](Documentation/Screenshots/underpass.jpg) Railway bridges over the N-420, radio on |
+| ![Paseo de San Gregorio](Documentation/Screenshots/paseo.jpg) Fountain of the Paseo de San Gregorio in the morning | ![Railway bridge over the N-420](Documentation/Screenshots/underpass.jpg) Railway bridges over the N-420, radio on |
 | ![Station platform](Documentation/Screenshots/station.jpg) Station platform | ![Map](Documentation/Screenshots/map.jpg) Map with legend and filters |
 | ![Red bridge over the railway](Documentation/Screenshots/red_bridge.jpg) Red bridge over the railway | ![Church of Santa Bárbara](Documentation/Screenshots/santa_barbara.jpg) Church of Santa Bárbara |
 | ![Concha de la Música](Documentation/Screenshots/concha.jpg) Concha de la Música | ![Lion fountain](Documentation/Screenshots/leones.jpg) Fuente de los Leones |
 | ![Las Pocitas](Documentation/Screenshots/pocitas.jpg) Las Pocitas | ![Phone](Documentation/Screenshots/phone.jpg) Phone |
 | ![Square of the miners' monument](Documentation/Screenshots/miners_square.jpg) Square of the miners' monument | ![Municipal pools](Documentation/Screenshots/pools.jpg) Municipal pools of Calle Copa |
 | ![Red letters](Documentation/Screenshots/letters.jpg) Red letters at the north entrance | ![Inventory](Documentation/Screenshots/inventory.jpg) Backpack |
+| ![Swimming in the municipal pool](Documentation/Screenshots/piscina.jpg) Swimming in the municipal pool | ![Puerto Ride on the phone](Documentation/Screenshots/movil.jpg) Puerto Ride, the ride app of the game |
+| ![Sparring in the gym](Documentation/Screenshots/sparring.jpg) Sparring in the gym | ![A bicycle](Documentation/Screenshots/bici.jpg) The bicycle |
+| ![Getting on a bus](Documentation/Screenshots/bus.jpg) Getting on a bus | ![Trying clothes on](Documentation/Screenshots/tienda.jpg) Clothes shop with a preview |
 
 ## What is in it
 
