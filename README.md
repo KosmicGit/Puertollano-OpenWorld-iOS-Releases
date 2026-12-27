@@ -34,13 +34,15 @@ All pictures are captures of the running game.
 | ![Red bridge over the railway](Documentation/Screenshots/red_bridge.jpg) Red bridge over the railway | ![Church of Santa Bárbara](Documentation/Screenshots/santa_barbara.jpg) Church of Santa Bárbara |
 | ![Concha de la Música](Documentation/Screenshots/concha.jpg) Concha de la Música | ![Lion fountain](Documentation/Screenshots/leones.jpg) Fuente de los Leones |
 | ![Las Pocitas](Documentation/Screenshots/pocitas.jpg) Las Pocitas | ![Phone](Documentation/Screenshots/phone.jpg) Phone |
+| ![Square of the miners' monument](Documentation/Screenshots/miners_square.jpg) Square of the miners' monument | ![Municipal pools](Documentation/Screenshots/pools.jpg) Municipal pools of Calle Copa |
 | ![Red letters](Documentation/Screenshots/letters.jpg) Red letters at the north entrance | ![Inventory](Documentation/Screenshots/inventory.jpg) Backpack |
 
 ## What is in it
 
 - 15,983 buildings with real outline, storeys, year and use; 7,876 street and path segments; 111 bridges and underpasses at different levels.
-- 465 shops, bars and services at a sourced position, nearly all under their real public name, and all of which can be entered. 82 more public buildings are named; the hospital, the fire station, sports halls and pools have invented interiors. [How each one was checked](Documentation/BUSINESS_VALIDATION.md).
+- 464 shops, bars and services at a sourced position, nearly all under their real public name, and all of which can be entered. 82 more public buildings are named; the hospital, the fire station, sports halls and pools have invented interiors. [How each one was checked](Documentation/BUSINESS_VALIDATION.md).
 - Own models of three churches, the stadium, both hospitals, the Concha de la Música, the fountains of the Paseo, Las Pocitas, the red PUERTOLLANO letters and several monuments. [What each one is based on, and what is still wrong](Documentation/WorldDesign/REFERENCE_REGISTRY.md).
+- A story in five chapters with everyday goals, people who sit, talk and walk their dogs, coffee and tobacco with effects, two-door cars, gamepad support and a character editor.
 - A phone with fourteen apps, police that warn, fine or arrest, patrols and roadside incidents, an ambulance base and a station hall in scale with the building.
 - 28 buildings rebuilt one by one from photographs so far, among them the central stretch of the Paseo de San Gregorio, with a [public count](Documentation/WorldDesign/ARCHITECTURE_PROGRESS.md) of what is left.
 - Six gyms with nine exercises that are played, and a physical condition that changes how you run, recover, fight and carry.

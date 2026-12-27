@@ -23,7 +23,7 @@ Reported by the owner while playing on 2026-12-27 (R) or found during the work (
 | F8-01 | 29 shops | Door and sign inside the wall | Bodies in front of the wall | A | Moved to the visible wall | Runtime verified | `phase8.mjs` |
 | F8-02 | Pause | P and the menu button did nothing with the mouse captured | Condition meant for Escape | B | Fixed | Runtime verified | `phase8.mjs` |
 | F8-03 | Plaza over the railway | Invisible second floor | Walking decks on a flat cover | A | Removed | Runtime verified | `world.mjs` |
-| F8-04 | Upper Calle Copa | Fronts by rule | No individual work yet | C | Terrain, footways and pools corrected; fronts pending | In progress | |
+| F8-04 | Upper Calle Copa | Fronts by rule | No individual work yet | C | Pools, terrain and footways corrected and walked from end to end without a stop; fronts pending, and some steps of the last stretch are half buried | In progress | Walked |
 | F8-05 | Cadastre service | It refused every request on 2026-12-27 | Outside the project | C | Next batch of fronts waits for it | Blocked | |
 
 # Defect register, phase VII

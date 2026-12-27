@@ -25,6 +25,7 @@ A story in chapters, people who sit and talk, a coffee that does something, game
 - Coffee and tobacco with visible gestures and effects of five minutes: coffee adds 12 % of speed; tobacco takes 12 % away and tires sooner. Effects are saved, shown on screen and do not add up.
 - Sitting on benches, chairs and at bus stops, for the player and for passers-by, who sit down, get up, talk facing each other and smoke.
 - Dogs with joints and a lead.
+- Reactions by temper: a bump, a car too close or a crash gets a complaint from one, a step back from another and nothing from a third. Drivers held up by the player wait, each as long as their patience, and use the horn.
 - Character editor: seven tones of skin, five faces, eye colours, brows, four kinds of beard, nine cuts, six builds, glasses, earrings and starting clothes. New head model. Passers-by have different silhouettes and hair too.
 
 **Vehicles**
