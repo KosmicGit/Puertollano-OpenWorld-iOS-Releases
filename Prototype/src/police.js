@@ -41,9 +41,12 @@ export class Response {
     if (S === 'investigate') { if (c.seen) this.to(serious ? 'pursuit' : c.car ? 'stop' : 'approach'); return A; }
     if (S === 'approach' || S === 'stop') {
       if (S === 'approach' && c.car) { this.to('stop'); return A; } if (S === 'stop' && !c.car) { this.to('approach'); return A; }
-      if (!this.warned && c.seen && c.dist < 26) { this.warned = true; this.warnAt = this.total; A.push(c.car ? 'say:stopCar' : 'say:stop'); } if (!c.seen) { this.lostT += dt; if (this.lostT > K.lost) this.to('investigate'); return A; } this.lostT = 0;
+      if (!this.warned && c.seen && c.dist < 26) { this.warned = true; this.warnAt = this.total; this.ran = 0; A.push(c.car ? 'say:stopCar' : 'say:stop'); } if (!c.seen) { this.lostT += dt; if (this.lostT > K.lost) this.to('investigate'); return A; } this.lostT = 0;
       // Running off after having been told to stop is what turns a minor matter into a chase. Being told while already walking away is not.
-      const flees = this.warned && this.total - this.warnAt > 1.6 && (c.car ? Math.abs(c.carV) > 6 : c.v > 3.2) && c.dist > (c.car ? 12 : 5); this.away = flees ? this.away + dt : Math.max(0, this.away - dt * 2); if (this.away > K.fleeTime || this.warned && c.dist > K.fleeDist * (c.car ? 4 : 2.2)) { this.resisted = true; A.push('resist'); this.to('pursuit'); return A; }
+      const flees = this.warned && this.total - this.warnAt > 1.6 && (c.car ? Math.abs(c.carV) > 6 : c.v > 3.2) && c.dist > (c.car ? 12 : 5); this.away = flees ? this.away + dt : Math.max(0, this.away - dt * 2); if (this.warned) this.ran = (this.ran || 0) + (c.car ? Math.abs(c.carV) : c.v) * dt; const far = this.warned && c.dist > K.fleeDist * (c.car ? 4 : 2.2);
+      // The officer may be the one who went away, called to something else: that is nobody's flight.
+      if (far && this.ran < K.fleeDist) { this.warned = false; this.to('investigate'); return A; }
+      if (this.away > K.fleeTime || far) { this.resisted = true; A.push('resist'); this.to('pursuit'); return A; }
       this.still = comply ? this.still + dt : 0; if (this.still > K.comply && c.dist < K.near && c.los) { const o = this.outcome(c.rep); if (o === 'arrest') { if (c.car) A.push('orderOut'); else { this.to('arrest'); A.push('cuff'); } } else { A.push('outcome:' + o); this.resolve(); } } return A;
     }
     if (S === 'pursuit') {

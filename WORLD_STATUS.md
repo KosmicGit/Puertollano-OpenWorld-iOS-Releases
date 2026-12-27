@@ -35,7 +35,7 @@
 | Bridges, underpasses, ramps | Tested: clearance, continuity, cars pass under and over | Heights solved, not surveyed |
 | Stairs, platforms, petrol stations, lane markings | Implemented | |
 | Closed building shells | Tested with rays | |
-| Real shops and public buildings | Tested against the registry | 465 can be entered, 82 exterior only |
+| Real shops and public buildings | Tested against the registry | 464 can be entered, 82 exterior only |
 | Facade variety | Tested | 0.2 % of buildings share a facade with their nearest neighbour, 2.5 % with any building within 60 m, mostly in the uniform mining colonies |
 | Walking and running animation | Tested for foot slide and leg reach | Phase-based gait with inverse kinematics |
 | Sprint, jump, crouch, stamina, fitness | Implemented | |
