@@ -52,7 +52,7 @@ export const LANDMARKS5 = {
   /** Fountain basin of the map nearest to a point. */
   basin(x, z, r = 14) { return this.W.fountains.filter(f => Math.hypot(f.x - x, f.z - z) < r).sort((a, b) => Math.hypot(a.x - x, a.z - z) - Math.hypot(b.x - x, b.z - z))[0]; },
   /** Bench that pedestrians and the player can sit on. */
-  seatAt(f, u, v, ry, col = '#8a5a34') { f.box(0, col, u, .44, v, .46, .06, 1.7, ry); f.box(0, col, u - Math.cos(ry) * .22, .74, v + Math.sin(ry) * .22, .05, .42, 1.7, ry); for (const s of [-.65, .65]) f.box(0, '#2c3134', u + Math.sin(ry) * s, .21, v + Math.cos(ry) * s, .42, .42, .06, ry); const t = Math.abs(Math.sin(ry)) > .7; f.solid(u, v, t ? 1.6 : .5, t ? .5 : 1.6, .8); },
+  seatAt(f, u, v, ry, col = '#8a5a34') { f.box(0, col, u, .44, v, .46, .06, 1.7, ry); f.box(0, col, u - Math.cos(ry) * .22, .74, v + Math.sin(ry) * .22, .05, .42, 1.7, ry); for (const s of [-.65, .65]) f.box(0, '#2c3134', u + Math.sin(ry) * s, .21, v + Math.cos(ry) * s, .42, .42, .06, ry); const t = Math.abs(Math.sin(ry)) > .7; f.solid(u, v, t ? 1.6 : .5, t ? .5 : 1.6, .8); const [bx, bz] = f.P(u, v), [ex, ez] = f.P(u + Math.cos(ry), v - Math.sin(ry)); (this.W.handBenches ||= []).push({ x: bx, z: bz, yaw: Math.atan2(ex - bx, ez - bz), y: f.y }); },
 
   // ---- Paseo de San Gregorio ---------------------------------------------------------------------------------------------------------------
   /** Concha de la Música. It looks north, over the round pond: a granite drum, a round stage with a railing, eight floating steps between

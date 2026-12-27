@@ -167,6 +167,8 @@ export function profileY(w, s) {
 export const deckAt = (w, s) => { if (w.decks) for (const d of w.decks) if (s >= d.s0 && s <= d.s1) return d; return null; };
 /** Height an agent travelling along edge e should have at arc length s: deck surface on bridges, ground elsewhere. */
 const covers = []; export const addCover = o => { covers.push(o); };
+/** Ground, or the street cover laid over the tracks where there is one: where trees, stops and street furniture stand. */
+export function topHeight(x, z) { const g = groundHeight(x, z); for (const o of covers) { const dx = x - o.c[0], dz = z - o.c[1]; if (Math.abs(dx * o.a[0] + dz * o.a[1]) < o.hu && Math.abs(dx * o.b[0] + dz * o.b[1]) < o.hv) { const y = o.Y(x, z); if (y - g < 12) return Math.max(g, y); } } return g; }
 export function edgeY(e, s, x, z) { if (!(e.f & 4)) for (const o of covers) { const dx = x - o.c[0], dz = z - o.c[1]; if (Math.abs(dx * o.a[0] + dz * o.a[1]) < o.hu && Math.abs(dx * o.b[0] + dz * o.b[1]) < o.hv) { const g = groundHeight(x, z), y = o.Y(x, z); if (y - g < 9) return Math.max(g, y); } } if (e.passage) return e.passage.floor(e.passage.project(x, z).s); return deckAt(e, s) ? profileY(e, s) + .04 : groundHeight(x, z); }
 const DC = 24, deckHash = new Map();
 export function buildDeckHash(W) {

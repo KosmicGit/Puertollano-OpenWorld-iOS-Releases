@@ -1,5 +1,6 @@
 // Getting in and out of a vehicle as one continuous movement: walk up, reach for the handle, swing the door, step in, sit down and pull it shut.
 // The body never jumps: each stage starts where the previous one ended, and the hand follows the handle while the door turns on its hinge.
+import { rideOf } from './people.js';
 import { clamp, lerp, wrapPi, surfaceHeight } from './data.js';
 import { TYPES, doorOf } from './vehicles.js';
 import { resolve } from './collide.js';
@@ -27,7 +28,7 @@ export class Seat {
   tick(dt) {
     const S = this.on, { P, W } = this.h; if (!S) return; const c = S.c, L = S.L, T = TYPES[c.type], side = Math.sign(L.door[0]), door = world(c, L.door), face = c.yaw - Math.PI / 2 * side, ground = () => surfaceHeight(W, P.x, P.z, P.y + .5), turn = (a, r) => { const d = wrapPi(a - P.yaw); P.yaw = wrapPi(P.yaw + clamp(d * Math.min(1, dt * 11), -r * dt, r * dt)); }; S.t += dt;
     // Standing place to seat: over the sill, turning to face forward and lowering the head under the roof.
-    const step = k => { S.k = k; const e = ease(k), m = [side * (T.W / 2 + .12), lerp(L.door[1], L.seat[1], .75)], q = 1 - e, l = q * q * L.door[0] + 2 * q * e * m[0] + e * e * L.seat[0], f = q * q * L.door[1] + 2 * q * e * m[1] + e * e * L.seat[1], w = world(c, [l, f]); P.x = w.x; P.z = w.z; const g = surfaceHeight(W, door.x, door.z, c.y + .5); P.y = lerp(g, c.y + L.seat[2], ease((k - .2) / .7)); P.yaw = wrapPi(face + wrapPi(c.yaw - face) * ease((k - .12) / .6)); const duck = Math.sin(Math.PI * clamp(k * 1.05, 0, 1)); P.v = 0; P.pose = L.bike ? { ride: k > .55 ? 1 : 0, crouch: duck * .2 } : { sit: ease((k - .3) / .6), crouch: duck * (T.roof < 1.6 ? .75 : .4), headPitch: duck * (T.roof < 1.6 ? .35 : .12) }; };
+    const step = k => { S.k = k; const e = ease(k), m = [side * (T.W / 2 + .12), lerp(L.door[1], L.seat[1], .75)], q = 1 - e, l = q * q * L.door[0] + 2 * q * e * m[0] + e * e * L.seat[0], f = q * q * L.door[1] + 2 * q * e * m[1] + e * e * L.seat[1], w = world(c, [l, f]); P.x = w.x; P.z = w.z; const g = surfaceHeight(W, door.x, door.z, c.y + .5); P.y = lerp(g, c.y + L.seat[2], ease((k - .2) / .7)); P.yaw = wrapPi(face + wrapPi(c.yaw - face) * ease((k - .12) / .6)); const duck = Math.sin(Math.PI * clamp(k * 1.05, 0, 1)); P.v = 0; P.pose = L.bike ? { ride: { ...rideOf(c, T, S.t), c, w: ease((k - .1) / .9) }, crouch: duck * .1 } : { sit: ease((k - .3) / .6), crouch: duck * (T.roof < 1.6 ? .75 : .4), headPitch: duck * (T.roof < 1.6 ? .35 : .12) }; };
     if (S.m === 'in') {
       if (S.s === 0) {
         // Walk round the corners of the vehicle, slow down on arrival and end up facing the handle.

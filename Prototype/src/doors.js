@@ -3,7 +3,7 @@ import { recipeFor } from './facades.js';
 import * as THREE from 'three';
 import { Mesher } from './build3d.js';
 import { groundHeight, nearestEdge, hash } from './data.js';
-const BG = { tobacco: '#5a141c', bar: '#1d2a26', restaurant: '#4a1f18', super: '#1f5a3a', bakery: '#6a4420', clothes: '#22252a', bazaar: '#8c241c', pharmacy: '#17633f', electronics: '#1f3f66', books: '#4a2c1c', hardware: '#7a4218', furniture: '#3f3a30', optician: '#1f3a5c', hair: '#5c1f2a', agency: '#274255', bank: '#1f4a40', garage: '#5a4410', gym: '#5c1a14', dealer: '#16232e', jewelry: '#2b2433', florist: '#2f5a3a', hotel: '#3a2430', fuel: '#26343f' };
+const BG = { tobacco: '#5a141c', bar: '#1d2a26', restaurant: '#4a1f18', super: '#1f5a3a', bakery: '#6a4420', icecream: '#2f7f86', clothes: '#22252a', bazaar: '#8c241c', pharmacy: '#17633f', electronics: '#1f3f66', books: '#4a2c1c', hardware: '#7a4218', furniture: '#3f3a30', optician: '#1f3a5c', hair: '#5c1f2a', agency: '#274255', bank: '#1f4a40', garage: '#5a4410', gym: '#5c1a14', dealer: '#16232e', jewelry: '#2b2433', florist: '#2f5a3a', hotel: '#3a2430', fuel: '#26343f' };
 const ALT = ['#efe9dc', '#e8d9a8', '#dfe5e2', '#f1e3c9'];
 // Which game interior each landmark family leads to.
 const LM = { 20: ['auditorium', 'Auditorio Pedro Almodóvar'], 21: ['townhall', 'Ayuntamiento'], 22: ['museum', 'Museo Cristina García Rodero'], 24: ['culture', 'Casa de Cultura'], 25: ['station', 'Estación'], 26: ['baths', 'Casa de Baños'] };

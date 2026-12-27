@@ -1,6 +1,7 @@
 {
 "about": "Handmade corrections applied after the world package is loaded. Matched by street name and box [x0,z0,x1,z1] in game metres, so a rebuild of the world keeps them.",
 "streets": [
+  {"id": "PASEO-CHURCH-NO-BAYS", "box": [-216, -720, -168, -640], "classes": [0, 1, 2, 3, 4, 5, 6, 7, 8], "parking": false, "why": "Owner report of 2026-12-27: parking bays that do not exist beside the church roundabout"},
   {"id": "PASEO-RAMPS", "box": [-128, -325, -94, -284], "classes": [8], "path": 2.4, "why": "Ramps and aisles of the underground car park were drawn as surface roads across the Bosque gardens"},
   {"id": "GARCIA-PAREDES", "name": "Calle García de Paredes", "occupancy": 0.42, "why": "Owner report: too many parked cars"},
   {"id": "FERNANDO-SANTO", "name": "Calle Fernando El Santo", "occupancy": 0.5, "why": "Owner report: crowded kerbs"},
@@ -16,6 +17,9 @@
  ],
 "open": [],
 "trees": [
+  [-398.4, 103.5, 3],
+  [-399.8, 120.2, 3],
+  [-396.8, 113.4, 3],
   [-530.2, -425.0, 0],
   [-529.5, -430.2, 0],
   [-528.7, -435.4, 0],
@@ -34,7 +38,7 @@
   [-527.2, -374.5, 1]
  ],
 "slabs": [
-  {"id": "RED-BRIDGE", "name": "Puente de Calle Estación, Calle Real y Calle Torrecilla", "c": [-533, 11], "a": [0.2707, 0.9627], "hu": 29.5, "hv": 25, "min": 717, "color": "#a3281e", "status": "PARTIALLY_RECONSTRUCTED", "why": "Three separate decks were drawn over the tracks. OpenStreetMap maps one 64 m cover over three tracks here. Red from the owner's report"}
+  {"id": "RED-BRIDGE", "name": "Puente de Calle Estación, Calle Real y Calle Torrecilla", "c": [-533, 11], "a": [0.2707, 0.9627], "hu": 29.5, "hv": 25, "min": 717, "color": "#a3281e", "flat": {"p": [-540, -20, -515, -14, -518.8, 0, -525.5, 27, -549.5, 21, -547.5, 2], "edge": 4.5, "up": 0.12}, "status": "PARTIALLY_RECONSTRUCTED", "why": "Three separate decks were drawn over the tracks. OpenStreetMap maps one 64 m cover over three tracks here. Red from the owner's report"}
  ],
 "decks": [
   {"id": "CORDOBA-STEEL", "near": [-1324, 689], "r": 45, "style": "steel", "status": "REFERENCE_REQUIRED", "why": "Railway bridge over the Córdoba road. Steel girders are an assumption until the owner confirms"},
@@ -44,6 +48,7 @@
   {"id": "PASEO-VIADUCT", "near": [-170, -755], "r": 75, "hu": 43, "hv": 36, "status": "REFERENCE_BASED", "why": "The railway behind the Paseo runs on one open viaduct over the whole roundabout, on red and white pillars. It was drawn as an embankment with two short bridges per track. References: OpenStreetMap ways 43027971, 1079278391, 1079278393; PNOA; Wikimedia Commons 'Puertollano - Viaducto del ferrocarril.jpg' (CC0)"}
  ],
 "buildings": [
+  {"id": "POOLS-HALL", "near": [8, -545], "r": 32, "why": "One flat block. The aerial photograph shows a long low building with a dark roof and a large hall with a light blue metal roof beside it", "with": [{"p": [-6.9, -563.6, 4.5, -566.6, 17.2, -518.2, 5.8, -515.2], "l": 1, "h": 4.2, "t": 12}, {"p": [9.6, -547.3, 14.2, -548.5, 17.2, -537.5, 12.3, -537.1], "l": 1, "h": 3.4, "t": 12}, {"p": [13.4, -562.4, 42.2, -570, 51.7, -534.1, 22.8, -526.4], "l": 1, "h": 9.4, "t": 10}]},
   {"id": "STADIUM", "near": [1583, 521], "r": 75, "why": "One solid block with windows. Rebuilt as stands round a pitch"},
   {"id": "CHURCH-GRACIA", "near": [-150, -668], "r": 19, "why": "Rebuilt after public photographs: rubble walls, brick bell gable"},
   {"id": "CHURCH-SANTA-BARBARA", "near": [1114, 164], "r": 21, "why": "Rebuilt after public photographs: white walls, brick piers, bell gable"},
@@ -52,6 +57,10 @@
   {"id": "POLICE-NATIONAL", "near": [-505, -2036], "r": 45, "why": "One low block. The aerial photograph shows two parallel bars with a gap between them and an entrance court towards the avenue", "with": [{"p": [-517.2, -2066.9, -505.4, -2065, -508.7, -2008.8, -520.9, -2011.6], "l": 3, "h": 11.4}, {"p": [-501.6, -2060.7, -489, -2059.4, -492.8, -2024.7, -504.6, -2026], "l": 2, "h": 8.2}]}
  ],
 "paint": [
+  {"id": "POOLS-BLOCK", "near": [5.1, -540.9], "r": 3, "col": [0.86, 0.85, 0.81], "mat": 0, "why": "Changing rooms of the pools; white is an assumption until a photograph is available"},
+  {"id": "POOLS-HALL-ROOF", "near": [32.5, -548], "r": 4, "col": [0.6, 0.71, 0.79], "mat": 6, "why": "Light blue metal roof on the PNOA aerial photograph"},
+  {"id": "HAVANA", "near": [-0.5, -52.8], "r": 6, "t": 11, "h": 4.6, "col": [0.86, 0.8, 0.7], "mat": 0, "why": "Owner report of 2026-12-27: the restaurant beside the bandstand looked like a warehouse. It is a one-storey hospitality building; colours are not verified"},
+  {"id": "POOLS-FRONTON", "near": [0.8, -431], "r": 9, "col": [0.62, 0.36, 0.33], "mat": 0, "why": "Flat pink roof on the PNOA aerial photograph"},
   {"id": "HOSPITAL-MAIN", "near": [-303, -2040], "r": 42, "minLevels": 4, "col": [0.4, 0.375, 0.33], "mat": 0, "why": "Exposed concrete tower, Wikimedia Commons 'Hospital Santa Bárbara de Puertollano' series (CC BY-SA 4.0)"},
   {"id": "HOSPITAL-URGENCIAS", "near": [-273, -2082], "r": 17, "col": [0.5, 0.185, 0.085], "mat": 1, "why": "Salmon brick emergency wing, same photographs"},
   {"id": "FIRE", "near": [-320, -1306], "r": 22, "col": [0.62, 0.58, 0.5], "mat": 0, "status": "REFERENCE_REQUIRED", "why": "Neutral until a photograph is available"},
@@ -91,6 +100,8 @@
   {"id": "STADIUM", "at": [1590, 550], "r": 84, "why": "Flat ground under the pitch and stands"}
  ],
 "shops": [
+  {"id": "HELADOS-ROMERO", "name": "Helados Romero", "sign": "HELADOS ROMERO", "kind": "icecream", "street": "Avenida Primero de Mayo, 1", "near": [80, 105], "r": 12, "open": 11, "close": 24, "source": "owner", "status": "REFERENCE_BASED", "why": "Owner report of 2026-12-27: in the Tauro building with the passage to its right. Address from public listings; the front has not been seen in a photograph"},
+  {"id": "HAVANA", "name": "Havana Restaurante", "sign": "HAVANA", "kind": "restaurant", "street": "Paseo de San Gregorio", "near": [5, -41], "r": 10, "open": 8, "close": 24, "source": "osm", "status": "REFERENCE_BASED", "why": "Owner report of 2026-12-27. Position from OpenStreetMap; the front has not been seen in a photograph"},
   {"id": "NAKAMA", "name": "Nakama", "sign": "NAKAMA", "kind": "restaurant", "street": "Calle Vía Crucis, 19", "near": [-56.6, 381], "r": 9, "open": 13, "close": 24, "source": "owner_photo", "status": "VERIFIED", "why": "Owner photograph P13; address from public listings, position from the building outline"},
   {"id": "MANRESANA", "name": "La Manresana", "sign": "LA MANRESANA", "kind": "clothes", "street": "Calle Calzada", "near": [-243, 14], "r": 22, "open": 10, "close": 20.5, "source": "owner", "status": "UNVERIFIED", "why": "The owner names the shop and the street. No open source gives the number or shows the front, so it has a neutral traditional front and sells ordinary clothes. It has no relation with the fictional equipment dealer"},
   {"id": "NAVARROS-BAZAAR", "name": "Bazar", "kind": "bazaar", "street": "Calle Los Navarros", "near": [-706, -128], "r": 18, "status": "UNVERIFIED", "why": "The owner reports a corner bazaar in Calle Los Navarros. No open source names it or says which corner, so it has a neutral sign until a photo confirms it"},
@@ -125,18 +136,23 @@
   {"id": "POCITAS-CENTRAL", "near": [-373.8, -1375.5], "r": 4, "radius": 5, "name": "Fuente central de las Pocitas", "set": {"bare": 1}, "why": "Round basin of 10 m seen in the aerial photograph and missing from OpenStreetMap"}
  ],
 "props": [
+  {"id": "MINERS-MONUMENT", "near": [-531, -5], "r": 12, "k": 15, "why": "Generic memorial block replaced by the miner in landmarks8.js"},
   {"id": "INDUSTRIAL-MONUMENT", "near": [1978, 555], "r": 9, "k": 15, "why": "Generic memorial block replaced by the model in landmarks5.js"}
  ],
 "areas": [
+  {"id": "TOWN-HALL-CAR-PARK", "k": 12, "p": [-390, 94, -365, 94, -364, 126, -389, 127], "why": "Owner report of 2026-12-27. Two rows of cars behind the town hall on the PNOA aerial photograph"},
   {"id": "PLAZA-VILLAREAL", "k": 10, "p": [-190, -125, -176, -125, -171, -108, -172, -101, -186, -101, -196, -109], "why": "OpenStreetMap places Plaza Villarreal (spelt Villareal there) here as a point. The paved shape is read from the aerial photograph"},
   {"id": "PLAZA-CERVANTES", "k": 10, "p": [-549.4, -365, -525, -358.6, -533, -350.8, -539.4, -349.4, -548.2, -342.6, -555.8, -338.2, -556, -357], "why": "Owner report of 2026-12-26. The square in front of the school is paved with light slabs in the school's photographs and in the aerial photograph; the land-cover grid gave grass"},
   {"id": "GARDEN-CERVANTES", "k": 4, "p": [-527.5, -455, -512.5, -452, -519.8, -409, -522.5, -395.5, -526.5, -377, -531.5, -363.5, -533, -366, -527.5, -383, -521.5, -401, -520.5, -407.5, -531.5, -410, -533.5, -421.5, -532, -435], "why": "Owner report of 2026-12-26. Planted strip between the school yard and the main road, from the aerial photograph"}
  ],
 "dropShops": [
+  {"id": "ROMERO-OLD", "name": "Helados Romero", "near": [64.3, 85.4], "r": 12, "why": "Owner report of 2026-12-27: placed on the wrong front"},
+  {"id": "HAVANA-OLD", "name": "Havana Restaurante", "near": [-66.9, -88.7], "r": 14, "why": "Owner report of 2026-12-27: it is the pavilion beside the bandstand"},
   {"id": "ESTANCO-MACRINO", "name": "Estanco Macrino", "near": [2431, -4369], "r": 20, "why": "Same shop as code 130065 of the official list"},
   {"id": "EXPENDEDURIA-14", "name": "Expendeduria 14", "near": [22, 154], "r": 20, "why": "Not at this address in the official list"}
  ],
 "passages": [
+  {"id": "PASAJE-TAURO", "name": "Pasaje Edificio Tauro", "pts": [[88.4, 107.5], [90.9, 66], [92.6, 46.5]], "hw": 2.5, "H": 3.2, "open": 1, "path": 1, "why": "Corridor under the Tauro building mapped in OpenStreetMap (way 779355954) between Avenida Primero de Mayo and Plaza Edificio Tauro. Finishes are not verified"},
   {"id": "UNDERPASS", "name": "Paso subterráneo", "pts": [[-573.2, -254.4], [-547.5, -243.8], [-535, -239], [-516, -231], [-450.8, -203.8]], "hw": 2.1, "H": 2.28, "lid": "ground", "level": [[0, 715.42], [3, 715.42], [21.4, 711.2], [28.2, 711.2], [59, 705.3], [124, 705.3], [132.5, 705.9]], "edges": [2516, 2517, 2290, 2289, 2515], "why": "OpenStreetMap ways of the pedestrian underpass; the canopy, colours, tunnel lining and opening hours come from owner photographs P06, P09, P10, P11. Side doors at the low end: owner report of 2026-12-26, confirmed on the PNOA aerial photograph", "flights": [[3, 21.4], [28.2, 59]], "doors": [22.9, 26.7], "mouth": 28.6, "exit": 117, "cover": [[28.4, 713.88], [47, 713.88], [52, 712.2], [58, 710.2], [62, 708.72], [112, 708.7], [122, 709.1]]},
   {"id": "PASAJE-BOSQUE", "name": "Pasaje del Bosque", "pts": [[-251.4, -466.4], [-215.3, -457.9], [-213.5, -469.7], [-174.6, -465.6]], "hw": 2.3, "H": 3.0, "open": 1, "path": 1, "why": "Indoor corridor mapped in OpenStreetMap (ways 779341722 and 779342089) between Calle Ancha and the Paseo; finishes from owner photograph P01"},
   {"id": "CANOPY-N", "pts": [[-573.2, -254.4], [-570.4, -261.2], [-565.4, -267.6], [-559.6, -269.4], [-555.4, -267.7], [-551.4, -264.6], [-548.9, -259.8], [-548.4, -254.7], [-549.0, -250.2], [-549.6, -246.9]], "hw": 1.45, "lid": "none", "edges": [2518], "slope": [14.5, 711.2], "tail": 1.6, "why": "Owner report of 2026-12-26: way down missing. The PNOA aerial photograph shows two curved ways of long red steps with pale edges, one on each side, going down to the low end of the canopy"},
@@ -165,5 +181,22 @@
   {"edge": 2204, "s0": 0, "s1": 24, "r": 6, "why": "Foot of the ramp beside the new pedestrian entrance"},
   {"edge": 2372, "y": [[0, 713.5], [14, 713.3], [50, 711.4], [106, 708.8], [114.4, 708.2]], "pad": 0.5, "blend": 1.6, "why": "Owner reports of 2026-12-27: the way down to the underpass is a ramp with a steady slope; the 5 m grid had broken it into steps and holes"},
   {"edge": 4268, "y": [[0, 705.8], [6, 705.8]], "pad": 0.6, "blend": 1.2, "why": "Owner report of 2026-12-27: exit of the underpass level with the footway beside the road"}
+ ],
+"smooth": [
+  {"id": "CHURCH-ROUNDABOUT-ROADS", "at": [-205, -725], "r": 95, "sigma": 7, "edges": [2972, 3951, 3952, 3916, 3917, 4217, 4221, 4222, 3704, 3705, 3706, 5688, 5689, 5690, 5691], "why": "Owner report of 2026-12-27: carriageways that meet at the roundabout had different heights and ripples"}
+ ],
+"addBuildings": [
+  {"id": "TOWN-HALL-SQUARE-GAP", "p": [-324.7, 91.6, -313.6, 92.4, -312.7, 83, -312.8, 72.4, -316, 71.4, -324.4, 73.4], "l": 3, "h": 10.2, "roof": 0, "tile": 1, "like": [-330, 86], "status": "REFERENCE_BASED", "why": "Owner report of 2026-12-27: empty gap between the houses and the museum. The PNOA aerial photograph shows a building with a tiled roof there that the cadastral outlines do not have. Height and front are not verified"}
+ ],
+"terraces": [
+  {"id": "POOLS", "p": [-9.16, -563.44, 13.05, -481.39, -22.09, -471.88, -44.3, -553.93], "y": 709.2, "soft": 2.5, "pits": [{"p": [-20.98, -558.89, -8.07, -511.21, -29.12, -505.51, -42.03, -553.19], "d": 2.3}, {"p": [-6.01, -503.58, 0.08, -481.09, -20.87, -475.42, -26.96, -497.91], "d": 2}, {"p": [6.52, -490.19, 8.2, -484.01, 4.43, -482.99, 2.76, -489.17], "d": 1.2}], "bare": [[-17.36, -561.22, 4.85, -479.17, -22.66, -471.72, -44.88, -553.77], [7.63, -491.84, 9.98, -483.15, 3.71, -481.45, 1.36, -490.14]], "k": 10, "why": "Municipal pools of Calle de la Copa: outlines from OpenStreetMap ways 154773168, 154773175 and 785620374, level read from the 5 m elevation model"},
+  {"id": "COURT-A", "p": [63.4, -569.79, 72.59, -535.81, 55.6, -531.21, 46.41, -565.19], "at": [59.5, -550.5], "yaw": 0.264, "soft": 3, "bare": [[63.49, -570.22, 72.89, -535.47, 55.51, -530.78, 46.11, -565.53]], "why": "Tennis court of the municipal sports ground, OpenStreetMap and PNOA"},
+  {"id": "COURT-B", "p": [65.4, -522.19, 74.59, -488.21, 57.6, -483.61, 48.41, -517.59], "at": [61.5, -502.9], "yaw": 0.264, "soft": 3, "bare": [[65.49, -522.62, 74.89, -487.87, 57.51, -483.18, 48.11, -517.93]], "why": "Tennis court of the municipal sports ground, OpenStreetMap and PNOA"},
+  {"id": "COURT-C", "p": [78.9, -473.29, 88.09, -439.31, 71.1, -434.71, 61.91, -468.69], "at": [75, -454], "yaw": 0.264, "soft": 3, "bare": [[78.99, -473.72, 88.39, -438.97, 71.01, -434.28, 61.61, -469.03]], "why": "Tennis court of the municipal sports ground, OpenStreetMap and PNOA"},
+  {"id": "COURT-D", "p": [37.7, -456.79, 46.89, -422.81, 29.9, -418.21, 20.71, -452.19], "at": [33.8, -437.5], "yaw": 0.264, "soft": 3, "bare": [[37.79, -457.22, 47.19, -422.47, 29.81, -417.78, 20.41, -452.53]], "why": "Tennis court of the municipal sports ground, OpenStreetMap and PNOA"}
+ ],
+"rows": [
+  {"id": "TOWN-HALL-ROW-1", "line": [-380.6, 105.6, -381.4, 121], "yaw": 1.62, "mix": 1, "occ": 0.72, "why": "Owner report of 2026-12-27: car park missing behind the town hall. Row of cars at right angles on the PNOA aerial photograph"},
+  {"id": "TOWN-HALL-ROW-2", "line": [-368.6, 99.6, -370, 116.4], "yaw": 1.65, "mix": 1, "occ": 0.78, "why": "Second row, beside the ramp of the town hall"}
  ]
 }

@@ -65,7 +65,7 @@ export class CarModels {
   meshes() { return this.all ||= [this.beacon, ...this.sets.flatMap(s => Object.values(s))]; }
   begin() { this.beacon.count = 0; this.drawn = 0; for (const s of this.sets) for (const k in s) s[k].count = 0; }
   add(c, lights) {
-    let s = this.sets[c.type]; const n = s.paint.count; if (n >= s.paint.cap) { this.grow(c.type); s = this.sets[c.type]; } this.drawn++; const T = TYPES[c.type]; M.makeRotationFromEuler(EU.set(c.pitch || 0, c.yaw, c.roll || 0, 'YXZ')).setPosition(c.x, c.y + (c.heave || 0) + (T.bike && c.roll > 1 ? .12 : 0), c.z);
+    let s = this.sets[c.type]; const n = s.paint.count; if (n >= s.paint.cap) { this.grow(c.type); s = this.sets[c.type]; } this.drawn++; const T = TYPES[c.type]; M.makeRotationFromEuler(EU.set(c.pitch || 0, c.yaw, c.roll || 0, 'YXZ')).setPosition(c.x, c.y + (c.heave || 0) + (c.lift || 0) + (T.bike && c.roll > 1 ? .12 : 0), c.z);
     for (const k of ['paint', 'dark', 'glass']) { s[k].setMatrixAt(n, M); s[k].count = n + 1; } s.paint.setColorAt(n, c.color); if (lights) { const q = s.lamps.count; s.lamps.setMatrixAt(q, M); s.lamps.count = q + 1; }
     const D = this.doors[c.type]; if (D && s.door) { M2.makeRotationY(-(c.door || 0) * 1.15).setPosition(D.x, 0, D.z1).premultiply(M); s.door.setMatrixAt(n, M2); s.door.setColorAt(n, c.color); s.door.count = n + 1; }
     if ((T.pol || T.svc) && c.siren) for (const sd of [-1, 1]) { const q = this.beacon.count++; if (q > 22) break; M2.makeTranslation(sd * .34, T.roof + .12, T.pol ? -.55 : T.top[1] - .25).premultiply(M); this.beacon.setMatrixAt(q, M2); this.beacon.setColorAt(q, (Math.floor(performance.now() / 130) + (sd > 0 ? 1 : 0)) % 2 ? BLU : OFF); }
@@ -94,8 +94,14 @@ export class Car {
     // Height follows the ground under the axles. Small steps go into the springs, not into the view.
     const yt = (hF + hB) * .35 + (hR + hL) * .15, y0 = this.y; this.vyaw += -g * 1.6 * dt; this.y += this.vyaw * dt; if (this.y <= yt) { if (this.vyaw < -6) { const d = (-this.vyaw - 6) * 4; hurt(this, d * .5, 0); this.susp = Math.max(0, this.susp - d); } this.y = yt; this.vyaw = Math.max(this.vyaw, 0); } else if (this.y < yt + .25) { this.y += (yt - this.y) * Math.min(1, dt * 12); this.vyaw *= .8; }
     const rise = (this.y - y0) / dt, soft = T.soft * (1 - .22 * (this.mods.susp || 0)); this.hv = (this.hv || 0) + ((-this.heave * 130 - (this.hv || 0) * 11) - clamp((rise - (this.rise || 0)) / dt, -40, 40) * .55 * soft) * dt; this.rise = rise; this.heave = clamp(this.heave + this.hv * dt, -.07, .06);
-    this.bp += (clamp(-ax * .0065 * soft, -.065, .055) - this.bp) * dt * 7; this.br += (T.bike ? clamp(-Math.atan(this.vx * this.r / g), -.85, .85) - this.br : clamp(this.vx * this.r * .0065 * soft, -.1, .1) - this.br) * dt * (T.bike ? 6 : 7); this.gp += (-Math.atan(slope) - this.gp) * Math.min(1, dt * 14); this.gr += (Math.atan(bank) - this.gr) * Math.min(1, dt * 14); this.pitch = this.gp + this.bp; this.roll = this.gr + this.br;
+    this.bp += (clamp(-ax * .0065 * soft, -.065, .055) - this.bp) * dt * 7; this.br += (T.bike ? clamp(-Math.atan(this.vx * this.r / g), -.85, .85) - this.br : clamp(this.vx * this.r * .0065 * soft, -.1, .1) - this.br) * dt * (T.bike ? 6 : 7); this.gp += (-Math.atan(slope) - this.gp) * Math.min(1, dt * 14); this.gr += (Math.atan(bank) - this.gr) * Math.min(1, dt * 14); this.pitch = this.gp + this.bp; this.roll = this.gr + this.br; if (T.bike) this.wheelie(dt, inp, T);
     for (const o of [T.L * .32, 0, -T.L * .32]) { const p = { x: this.x + s2 * o, z: this.z + c2 * o }, px = p.x, pz = p.z, h = resolve(p, T.W / 2 + .02, this.y + .25, 1.1); if (h) this.bounce(p.x - px, p.z - pz, h.x, h.z, o, .18); }
+  }
+  /** Front wheel in the air: the engine lifts it, gravity brings it back, and past the balance point the machine goes over. Letting go or braking lowers it. */
+  wheelie(dt, inp, T) {
+    let w = this.wh || 0, u = this.wv || 0; const v = this.vx, on = inp.wheel && inp.throttle > .3 && !inp.brake && !inp.hand && v > 2.2 && Math.abs(this.br) < .5 && this.surf < 2 && this.fuel > 0; if (!on && w <= 0) { this.wh = this.wv = this.lift = 0; return; }
+    const pull = on ? [0, 3.3, 5.0, 4.8][T.bike] * inp.throttle * Math.max(.15, 1 - v / (T.vmax * .8)) : 0; u += (pull - 2.7 * Math.cos(Math.min(1.5, w * 1.35)) - (inp.brake ? 5 : 0) - u * 1.5) * dt; w += u * dt; if (w <= 0) { if (u < -1.1) { this.hv = (this.hv || 0) - Math.min(1.4, -u * .7); this.thump = Math.min(1, -u / 3); } w = u = 0; } if (w > 1.12) this.flip = 1;
+    this.wh = w; this.wv = u; this.lift = T.wb / 2 * Math.sin(w); this.pitch -= w; if (w > .08) this.r *= Math.max(0, 1 - dt * 2.4);
   }
   vel() { const c = Math.cos(this.yaw), s = Math.sin(this.yaw); return [s * this.vx + c * this.vy, c * this.vx - s * this.vy]; }
   /** Add a world velocity change applied o metres ahead of the centre. */
