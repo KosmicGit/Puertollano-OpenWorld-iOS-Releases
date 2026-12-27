@@ -59,6 +59,17 @@ States: done (tested), partial, planned. "Done" refers to the browser prototype 
 | P6 Map | Done | |
 | P7 Updates | Done; tested from the real GitHub on Linux and Windows, and on one desktop Windows computer (0.0.4) | AppImage, macOS certificate |
 
+## Version 0.0.6: urban fidelity, living streets, website
+
+| Priority | State | Missing |
+|---|---|---|
+| P0 Owner reports, story, vehicle bodies, people and vehicles | Done and checked in the game | |
+| P1 Passages, reported places, new interiors, water | Done; the inside of the passages is a proposal | Photographs of the inside of both passages. Fronts one by one go on: 28 of 15,983 |
+| P2 Character, shops, Lika, sirens, knocks | Done | Judging sound on a real computer |
+| P3 Swimming, bicycle, buses, sparring, cats, Puerto Ride, story and map | Done | A physical gamepad |
+| P4 Doors for everybody, hose, rarer events, incidents, booths | Done | Documented places of the old booths |
+| P5 Website | Built, checked and with its workflow | Turning GitHub Pages on, a confirmed TikTok address, a trailer |
+
 ## Version 0.0.5: living city, story, gamepad
 
 | Priority | State | Missing |

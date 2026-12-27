@@ -1,0 +1,22 @@
+---
+import Page from '../layouts/Page.astro';
+import Shot from '../components/Shot.astro';
+import shots from '../data/shots.json';
+import { TRAILER } from '../data/site';
+const cats = [...new Set(shots.map(s => s.cat))];
+---
+<Page title="Galería. Puertollano: Open World" description="Capturas reales del juego: el Paseo, los pasajes comerciales, los vehículos, los interiores, Lika y la ciudad de noche." path="galeria">
+  <header class="title"><h1>Galería</h1><p>Capturas del juego, sin retocar. Pulsa en una para verla grande.</p></header>
+  {TRAILER && <section class="trailer"><h2>Tráiler</h2><video controls preload="none" poster={TRAILER.poster} src={TRAILER.src}></video></section>}
+  <div class="filter" role="group" aria-label="Filtrar por tema"><button type="button" aria-pressed="true" data-c="">Todas</button>{cats.map(c => <button type="button" aria-pressed="false" data-c={c}>{c}</button>)}</div>
+  <ul class="grid">{shots.map((s, i) => <li data-c={s.cat}><button type="button" aria-label={`Ampliar: ${s.alt}`}><Shot id={s.id} eager={i < 3} sizes="(min-width: 1100px) 32vw, (min-width: 640px) 48vw, 100vw" /></button><p>{s.alt}</p></li>)}</ul>
+  <dialog id="big" aria-label="Imagen ampliada"><img alt="" src={shots.length ? 'data:image/gif;base64,R0lGODlhAQABAAAAACwAAAAAAQABAAA=' : ''}><p></p><div><button type="button" data-go="-1">Anterior</button><button type="button" data-go="1">Siguiente</button><button type="button" data-close>Cerrar</button></div></dialog>
+  <script>
+    const L = [...document.querySelectorAll<HTMLLIElement>('.grid li')], F = [...document.querySelectorAll<HTMLButtonElement>('.filter button')], D = document.getElementById('big') as HTMLDialogElement, I = D.querySelector('img')!, T = D.querySelector('p')!; let i = 0;
+    const show = (k: number) => { const V = L.filter(l => !l.hidden); i = (k + V.length) % V.length; const q = V[i]!.querySelector('img')!, big = q.srcset.split(',').pop()!.trim().split(' ')[0]!; I.src = big; I.alt = q.alt; T.textContent = `${i + 1} de ${V.length}. ${q.alt}`; };
+    F.forEach(b => b.addEventListener('click', () => { F.forEach(o => o.setAttribute('aria-pressed', String(o === b))); L.forEach(l => { l.hidden = !!b.dataset.c && l.dataset.c !== b.dataset.c; }); }));
+    L.forEach(l => l.querySelector('button')!.addEventListener('click', () => { show(L.filter(q => !q.hidden).indexOf(l)); D.showModal(); }));
+    D.addEventListener('click', e => { const t = e.target as HTMLElement; if (t === D || t.hasAttribute('data-close')) D.close(); else if (t.dataset.go) show(i + +t.dataset.go); });
+    D.addEventListener('keydown', e => { if (e.key === 'ArrowRight') show(i + 1); else if (e.key === 'ArrowLeft') show(i - 1); });
+  </script>
+</Page>

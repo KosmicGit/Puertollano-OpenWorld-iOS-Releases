@@ -1,0 +1,7 @@
+---
+import type { Entry } from '../data/notes';
+import { date, to } from '../data/site';
+interface Props { e: Entry; h?: 'h2' | 'h3'; }
+const { e, h: H = 'h3' } = Astro.props;
+---
+<article class="news"><p class="when">{e.date && <time datetime={e.date}>{date(e.date)}</time>}</p><div><H><a href={to(`noticias/${e.version}`)}>Versión {e.version}</a></H><p>{e.lead}</p></div></article>

@@ -1,0 +1,44 @@
+# Official website: checks on every change to it, and publication on GitHub Pages from main and after each release. Publication needs Pages to be turned on once in the
+# settings of the repository, with "GitHub Actions" as its source; until then the build is still checked and only the last step is left out.
+name: website
+on:
+  push: { branches: [main], paths: ['website/**', 'Tools/Release/player-notes.json', '.github/workflows/website.yml'] }
+  pull_request: { paths: ['website/**', 'Tools/Release/player-notes.json', '.github/workflows/website.yml'] }
+  workflow_run: { workflows: [desktop], types: [completed], branches: [main] }
+  workflow_dispatch:
+permissions: { contents: read }
+concurrency: { group: 'website-${{ github.ref }}', cancel-in-progress: true }
+jobs:
+  build:
+    name: Build and check
+    runs-on: ubuntu-latest
+    outputs: { pages: '${{ steps.pages.outputs.on }}' }
+    defaults: { run: { working-directory: website } }
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: '22', cache: npm, cache-dependency-path: website/package-lock.json }
+      - run: npm ci
+      - run: npm run check
+      - run: npm run build
+        env: { GITHUB_TOKEN: '${{ github.token }}' }
+      - run: npm run lint
+      - run: npm run links
+      - run: npx playwright install --with-deps chromium
+      - run: npm test
+      - id: pages
+        run: if gh api "repos/$GITHUB_REPOSITORY" --jq .has_pages | grep -q true; then echo "on=true" >> "$GITHUB_OUTPUT"; else echo "on=false" >> "$GITHUB_OUTPUT"; echo "::notice::GitHub Pages is not turned on, so the site was built and checked but not published."; fi
+        env: { GH_TOKEN: '${{ github.token }}' }
+      - uses: actions/upload-pages-artifact@v3
+        if: github.event_name != 'pull_request' && steps.pages.outputs.on == 'true'
+        with: { path: website/dist }
+  deploy:
+    name: Publish
+    needs: build
+    if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main' && needs.build.outputs.pages == 'true'
+    runs-on: ubuntu-latest
+    permissions: { pages: write, id-token: write }
+    environment: { name: github-pages, url: '${{ steps.out.outputs.page_url }}' }
+    steps:
+      - id: out
+        uses: actions/deploy-pages@v4

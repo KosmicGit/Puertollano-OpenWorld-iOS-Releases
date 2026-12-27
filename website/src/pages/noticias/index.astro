@@ -1,0 +1,13 @@
+---
+import Page from '../../layouts/Page.astro';
+import News from '../../components/News.astro';
+import { entries } from '../../data/notes';
+import { getCollection } from 'astro:content';
+import { date, to } from '../../data/site';
+const diary = (await getCollection('diario')).sort((a, b) => b.data.date.getTime() - a.data.date.getTime());
+---
+<Page title="Novedades. Puertollano: Open World" description="Versiones publicadas, cambios y diario de desarrollo de Puertollano: Open World." path="noticias">
+  <header class="title"><h1>Novedades</h1><p>Lo mismo que cuenta el juego cuando se actualiza, y algún apunte de cómo va la obra.</p></header>
+  <section class="latest"><h2>Versiones</h2>{entries.map(e => <News e={e} />)}</section>
+  {diary.length > 0 && <section class="latest"><h2>Diario de desarrollo</h2>{diary.map(d => <article class="news"><p class="when"><time datetime={d.data.date.toISOString()}>{date(d.data.date.toISOString())}</time></p><div><h3><a href={to(`noticias/diario/${d.id}`)}>{d.data.title}</a></h3><p>{d.data.summary}</p></div></article>)}</section>}
+</Page>

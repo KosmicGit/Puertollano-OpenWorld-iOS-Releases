@@ -1,0 +1,7 @@
+---
+import Page from '../layouts/Page.astro';
+import { to } from '../data/site';
+---
+<Page title="Página no encontrada. Puertollano: Open World" description="Esta dirección no existe." path="404">
+  <header class="title"><h1>Por aquí no hay calle</h1><p>La página que buscas no existe o ha cambiado de sitio. <a href={to()}>Vuelve al inicio</a> o ve directamente a <a href={to('descargar')}>descargar el juego</a>.</p></header>
+</Page>

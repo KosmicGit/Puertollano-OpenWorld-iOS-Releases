@@ -4,6 +4,13 @@
 
 | Feature | Status | Notes |
 |---|---|---|
+| Story from the first to the last main mission | Tested: `Tests/story.mjs` plays the twelve from a new game | |
+| Swimming, bicycle, bus passengers, cyclists, doors for crews, sparring, guard and push, cats, booths, rare accidents, sirens | Tested | `Tests/phase9.mjs`. Animation and sound judged by eye and by measurement |
+| Puerto Ride | Tested: a whole trip, one payment | `Tests/playthrough.mjs`, `Tests/services.mjs` |
+| Inside of Pasaje del Bosque and Pasaje Tauro | Partial: real route and width, invented shops | No photograph of the inside is available |
+| Telephone booths | Fictional places | Public sources describe the end of the network in Spain, not where the booths of Puertollano and Argamasilla stood |
+| Bed of the lagoons | Assumption | Depth grows with the distance to the shore; no survey was used |
+| Official website | Tested | `website/tests` |
 | Story in five chapters | Tested: opening, closing, pay, old saves; the four new missions played from start to end | Few missions in each chapter |
 | Coffee, tobacco, sitting, breakable furniture, wheelies, delivery, cells | Tested | `Tests/phase8.mjs`. Gestures and sound judged only by eye and by measurement |
 | Gamepad | Tested with a simulated device | No physical gamepad has been tried |

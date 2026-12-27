@@ -1,5 +1,58 @@
 # Changelog
 
+## 0.0.6 alpha
+
+A town with more life in its streets: people who get in and out by the doors, bicycles, swimming, an app for driving passengers, a story that can be finished, and an official website. Seventeen reports made by the owner while playing 0.0.5 were corrected on the spot where they were made.
+
+**Critical fixes**
+
+- The story could stop: a chapter closed only after errands of every day and Lika's jobs. Chapters depend on their main missions alone now; the rest pays extra. Five main missions are new and the twelve can be played from the start to the end of the story.
+- Bodies of vehicles have real window openings, glass, roof lining and a closed first-person cabin. The road no longer shows through the floor, and nobody's head goes through a roof.
+- People walk round vehicles instead of through them (13,561 samples in five places, none inside).
+- Drinking and smoking: the hand reaches the mouth with the cup upright, and smoke leaves the tip.
+- Handrails of steps no longer appear on level paving over ground that had been cut away.
+
+**Places**
+
+- Seventeen reported places: approach of the underpass, square of Ramón y Cajal and its school, corner of the station, N-420 beside the cover, holes, dark water patches, benches, and the municipal pools with their fence, gates with opening hours, kiosk, toilets and steps.
+- Pasaje del Bosque and Pasaje Tauro have 38 shop rooms behind glass with goods inside, and people who stop to look. No photograph of the inside exists: what is sold there is a proposal.
+- Auditorium, Aduana building, Pepe Noja's work and the station fence corrected from the owner's photographs.
+- New interiors: florist, jeweller, petrol station and hotel.
+- Five telephone booths to find. Where the real ones stood could not be established, so the places are invented.
+
+**People**
+
+- Everybody uses the doors, with the same movement as the player: officers, firefighters, ambulance crews, passengers. A crew no longer appears beside the patient.
+- People wait at the bus stops near you, get in when the doors open, take a seat and get off. Drivers and passengers are visible in traffic.
+- Cyclists in the streets by day. Now and then one stops, leaves the bicycle and comes back for it.
+- Street cats that walk, wash, sleep, watch from low roofs and sometimes let themselves be stroked.
+- Fire crews hold a hose that comes out of the engine; water, flames and smoke are new.
+- Lika has the voice, the body and the clothes he should have, is heard from farther away, shouts while running, rests near shops and has short scenes that can be skipped or turned off.
+- Accidents and fires are rare: at most one a day, several days between two of the same kind, remembered in the save, and never in front of a real shop. Two new invented incidents: somebody who pesters another person, and a bag that is taken. You can step in, or leave it to the patrol.
+
+**What you can do**
+
+- Swimming in the municipal pools and the lagoons, with stamina, ladders and shallow ends that are walked.
+- A bicycle that is bought, pedalled, parked and saved. It runs on stamina.
+- Puerto Ride, an application of the phone that replaces the taxi key: requests with the fare in sight, four ranges, passengers who get in by a door, reviews, history and one payment for each trip.
+- Sparring in the gym: a coach, four opponents, three rounds on points and four skills that improve.
+- With empty hands, a guard and a push. They have consequences.
+- Jumping out of a moving car is a hop at low speed and a fall at high speed, and is refused when there is no room.
+- Character creation in four steps, with grammar that follows the choice. Clothes shops with thumbnails, colours and a free preview.
+
+**Sound**
+
+- Each service has a siren of its own, with place, distance and Doppler, heard before it arrives and muffled inside a car. Never in ordinary driving.
+- Knocks sound by material: bodywork, wall, railing, post, wood, plastic, glass.
+
+**Map and phone**
+
+- Marks: name and star for the story, a question mark for side jobs, pink for Lika. The next step of the story is always shown, with what is missing.
+
+**Website**
+
+- Official site in Spanish in `website/`, built with Astro and published by its own workflow.
+
 ## 0.0.5 alpha
 
 A story in chapters, people who sit and talk, a coffee that does something, gamepad support, and every place reported by the owner while playing 0.0.4 corrected and visited again.

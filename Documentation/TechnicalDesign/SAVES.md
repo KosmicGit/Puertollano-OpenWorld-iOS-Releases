@@ -14,4 +14,6 @@ Version 0.0.3 keeps format 3 and adds `sys.fitness` and `sys.tino`. A save witho
 
 Version 0.0.5 keeps format 3 and adds `sys.fx` and `sys.packs` (effects, opened packs), `sys.fav`, `sys.jail`, `sys.story`, and more fields in `sys.persona`. A save without a story opens every chapter. `Tests/fixtures/save-0.0.4.json` was written by the real 0.0.4 and `phase8.mjs` opens it.
 
+Version 0.0.6 keeps format 3 and adds `sys.pride` (Puerto Ride), `sys.booths`, `sys.evd` (day of the last serious events) and `sys.fitness.spar`, and `persona.wear`. A save without them starts each one empty. `phase9.mjs` opens a save without any of them.
+
 A save made by a newer version is left alone, with a message. Unknown objects or missions are dropped without touching the rest. Adding a version: raise `SAVE_V`, add the step, add a case to `Tests/unit.mjs`.

@@ -1,5 +1,5 @@
 {
- "date": "2026-12-27T05:36:01.734Z",
+ "date": "2026-12-27T12:40:56.207Z",
  "results": [
   {
    "name": "Gym: closed gate without paying, day pass, membership and their prices",
@@ -154,14 +154,14 @@
    "ok": true,
    "info": {
     "a": [
-     "discusion",
-     "averia"
+     "fuego",
+     "discusion"
     ],
     "b": [
-     "discusion",
-     "averia"
+     "fuego",
+     "discusion"
     ],
-    "most": 2
+    "most": 1
    }
   },
   {
@@ -201,7 +201,7 @@
   },
   {
    "name": "News: a new player sees the menu, an updated player sees the news once",
-   "ok": false
+   "ok": true
   }
  ]
 }

@@ -1,0 +1,39 @@
+---
+import Page from '../layouts/Page.astro';
+import Shot from '../components/Shot.astro';
+import Plate from '../components/Plate.astro';
+import News from '../components/News.astro';
+import places from '../data/places.json';
+import { entries, latest } from '../data/notes';
+import { REPO, date, to } from '../data/site';
+const DAY = [
+  { h: '08:10', shot: 'estacion', t: 'Llegas en tren', d: 'Con una mochila y el Paseo a cinco minutos. O empiezas en otro punto de la ciudad: se elige al crear la partida.' },
+  { h: '10:30', shot: 'movil', t: 'Sacas para el café', d: 'Puerto Ride te avisa de los viajes con el precio por delante. También hay reparto, autobús, bomberos y ambulancia.' },
+  { h: '13:45', shot: 'pasaje-bosque', t: 'Atajas por el pasaje', d: 'Escaparates, gente que mira y una tienda en la que probarte media tienda sin gastar un euro.' },
+  { h: '17:20', shot: 'piscina', t: 'Te das un baño', d: 'La piscina abre de diez a nueve. A crol gastas aire; flotando, lo recuperas.' },
+  { h: '20:50', shot: 'lika', t: 'Oyes a alguien rapear', d: 'Es Lika. Trae prisa, pantuflas de pájaro y probablemente un encargo.' },
+  { h: '23:30', shot: 'paseo-noche', t: 'La ciudad baja la voz', d: 'Las farolas, los últimos bares y un gato que decide si se deja acariciar.' }
+], pick = ['paseo', 'pocitas', 'estadio', 'argamasilla'].map(id => places.find(p => p.id === id)!);
+---
+<Page title="Puertollano: Open World, un videojuego de mundo abierto en Puertollano" description="Explora Puertollano y sus alrededores en un videojuego de mundo abierto gratuito e independiente: conduce, trabaja, entra en las tiendas y sigue una historia." path="">
+  <section class="hero">
+    <Shot id="industria" eager sizes="100vw" widths={[800, 1200, 1600, 1920]} />
+    <div class="in">
+      <h1><span class="letters">Puertollano</span> <span class="rest">como nunca lo habías vivido.</span></h1>
+      <div class="row"><p>Explora nuestra ciudad en un videojuego de mundo abierto ambientado en Puertollano y sus alrededores.</p>
+      <div class="act"><a class="btn" href={to('descargar')}>Descargar gratis</a><p>Versión {latest.version}, en fase alfa. Windows, Linux y macOS.</p></div></div>
+    </div>
+  </section>
+  <section class="day" aria-labelledby="dia">
+    <h2 id="dia">Un día cualquiera</h2>
+    <ol>{DAY.map(x => <li><time>{x.h}</time><div class="txt"><h3>{x.t}</h3><p>{x.d}</p></div><Shot id={x.shot} sizes="(min-width: 900px) 56vw, 100vw" /></li>)}</ol>
+    <p class="more"><a href={to('juego')}>Todo lo que se puede hacer</a></p>
+  </section>
+  <section class="town" aria-labelledby="ciudad">
+    <div class="head"><h2 id="ciudad">Está donde tiene que estar</h2><p>Calles, cuestas, vías y edificios salen de datos abiertos y están a escala real. Luego se rehacen a mano, sitio a sitio, y decimos cuánto falta de cada uno.</p></div>
+    <div class="pics">{pick.map(p => <figure><Shot id={p.shot ?? p.id} sizes="(min-width: 900px) 48vw, 100vw" /><figcaption><Plate name={p.name} state={p.state} /></figcaption></figure>)}</div>
+    <p class="more"><a href={to('mundo')}>Ver todos los lugares y su estado</a></p>
+  </section>
+  <section class="latest" aria-labelledby="nov"><h2 id="nov">Lo último</h2>{entries.slice(0, 3).map(e => <News e={e} />)}<p class="more"><a href={to('noticias')}>Todas las novedades</a></p></section>
+  <section class="end"><h2>¿Te vienes?</h2><p>Es gratis, no pide cuenta y se actualiza solo. La versión {latest.version} salió el {date(latest.date)}.</p><p class="act"><a class="btn" href={to('descargar')}>Descargar gratis</a> <a class="plain" href={REPO}>Ver el código en GitHub</a></p></section>
+</Page>

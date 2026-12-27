@@ -1,0 +1,197 @@
+[
+ {
+  "tag": "v0.0.5",
+  "version": "0.0.5",
+  "date": "2026-12-27T07:14:53Z",
+  "url": "https://github.com/kazah-png/Puertollano-OpenWorld/releases/tag/v0.0.5",
+  "alpha": true,
+  "files": [
+   {
+    "name": "Puertollano-OpenWorld-v0.0.5-Linux-x64.AppImage",
+    "size": 129077770,
+    "url": "https://github.com/kazah-png/Puertollano-OpenWorld/releases/download/v0.0.5/Puertollano-OpenWorld-v0.0.5-Linux-x64.AppImage",
+    "sha256": "c1aebbd446e06817772540f6a25bccb227b78c4f961fcd64f4a1f86054f253bf"
+   },
+   {
+    "name": "Puertollano-OpenWorld-v0.0.5-Linux-x64.tar.gz",
+    "size": 123429021,
+    "url": "https://github.com/kazah-png/Puertollano-OpenWorld/releases/download/v0.0.5/Puertollano-OpenWorld-v0.0.5-Linux-x64.tar.gz",
+    "sha256": "b71593aaa214fb6d1b35b5e2c46548a8adda27adbdd5abcea18e38689a3a0732"
+   },
+   {
+    "name": "Puertollano-OpenWorld-v0.0.5-macOS-arm64.zip",
+    "size": 119076908,
+    "url": "https://github.com/kazah-png/Puertollano-OpenWorld/releases/download/v0.0.5/Puertollano-OpenWorld-v0.0.5-macOS-arm64.zip",
+    "sha256": "93fd09fc62c39328c3c882705539e8dd06a4db5417375a4aa3b4f6381d7d4b7a"
+   },
+   {
+    "name": "Puertollano-OpenWorld-v0.0.5-macOS-x64.zip",
+    "size": 126333890,
+    "url": "https://github.com/kazah-png/Puertollano-OpenWorld/releases/download/v0.0.5/Puertollano-OpenWorld-v0.0.5-macOS-x64.zip",
+    "sha256": "4d71fbc2a6454d47f729334d4027019a825b5d6f26fd1b58d4cda835776d55d3"
+   },
+   {
+    "name": "Puertollano-OpenWorld-v0.0.5-Windows-x64.zip",
+    "size": 147382294,
+    "url": "https://github.com/kazah-png/Puertollano-OpenWorld/releases/download/v0.0.5/Puertollano-OpenWorld-v0.0.5-Windows-x64.zip",
+    "sha256": "788b47c95dd1371476d1af8cd781b3f441a6522d80ca35b17aa91c0b9cdbb057"
+   }
+  ]
+ },
+ {
+  "tag": "v0.0.4",
+  "version": "0.0.4",
+  "date": "2026-12-26T23:29:59Z",
+  "url": "https://github.com/kazah-png/Puertollano-OpenWorld/releases/tag/v0.0.4",
+  "alpha": true,
+  "files": [
+   {
+    "name": "Puertollano-OpenWorld-v0.0.4-Linux-x64.AppImage",
+    "size": 129008183,
+    "url": "https://github.com/kazah-png/Puertollano-OpenWorld/releases/download/v0.0.4/Puertollano-OpenWorld-v0.0.4-Linux-x64.AppImage",
+    "sha256": "e288a4956f56f9309099c9e99bddfebd93833f2354c9137ce29c937fe9273937"
+   },
+   {
+    "name": "Puertollano-OpenWorld-v0.0.4-Linux-x64.tar.gz",
+    "size": 123365707,
+    "url": "https://github.com/kazah-png/Puertollano-OpenWorld/releases/download/v0.0.4/Puertollano-OpenWorld-v0.0.4-Linux-x64.tar.gz",
+    "sha256": "05694291ab2e20c8ca8e58100354db7292d2f689cbf69120e464dcb2f88f495f"
+   },
+   {
+    "name": "Puertollano-OpenWorld-v0.0.4-macOS-arm64.zip",
+    "size": 119013554,
+    "url": "https://github.com/kazah-png/Puertollano-OpenWorld/releases/download/v0.0.4/Puertollano-OpenWorld-v0.0.4-macOS-arm64.zip",
+    "sha256": "3acd71da42b863a8bd25826ed98a0bb085bd5bfbfbed93ebafc576c967a10f2d"
+   },
+   {
+    "name": "Puertollano-OpenWorld-v0.0.4-macOS-x64.zip",
+    "size": 126270539,
+    "url": "https://github.com/kazah-png/Puertollano-OpenWorld/releases/download/v0.0.4/Puertollano-OpenWorld-v0.0.4-macOS-x64.zip",
+    "sha256": "b81188f0e8aafb9f81d85c39e1ee7ca838f5ef3eef585de6fc67170c9892088d"
+   },
+   {
+    "name": "Puertollano-OpenWorld-v0.0.4-Windows-x64.zip",
+    "size": 147319127,
+    "url": "https://github.com/kazah-png/Puertollano-OpenWorld/releases/download/v0.0.4/Puertollano-OpenWorld-v0.0.4-Windows-x64.zip",
+    "sha256": "06e3d15d4a79ebf146eba6f487d0f4f2219560f97cacea0c473ea75d9cae0afa"
+   }
+  ]
+ },
+ {
+  "tag": "v0.0.3",
+  "version": "0.0.3",
+  "date": "2026-12-26T08:25:25Z",
+  "url": "https://github.com/kazah-png/Puertollano-OpenWorld/releases/tag/v0.0.3",
+  "alpha": true,
+  "files": [
+   {
+    "name": "Puertollano-OpenWorld-v0.0.3-Linux-x64.AppImage",
+    "size": 129008298,
+    "url": "https://github.com/kazah-png/Puertollano-OpenWorld/releases/download/v0.0.3/Puertollano-OpenWorld-v0.0.3-Linux-x64.AppImage",
+    "sha256": "7986f1344fd83c8d3d7cbb7426dd6acc06eb1a8f5228691bdfb8de0548692292"
+   },
+   {
+    "name": "Puertollano-OpenWorld-v0.0.3-Linux-x64.tar.gz",
+    "size": 123363819,
+    "url": "https://github.com/kazah-png/Puertollano-OpenWorld/releases/download/v0.0.3/Puertollano-OpenWorld-v0.0.3-Linux-x64.tar.gz",
+    "sha256": "23c70ca8ce14a263b4b6e9848029b2df525ac5a5c8a41330c52b72bfba150ebe"
+   },
+   {
+    "name": "Puertollano-OpenWorld-v0.0.3-macOS-arm64.zip",
+    "size": 119012064,
+    "url": "https://github.com/kazah-png/Puertollano-OpenWorld/releases/download/v0.0.3/Puertollano-OpenWorld-v0.0.3-macOS-arm64.zip",
+    "sha256": "ad648fce4b6aec07aff5354e5229ec00157466ed4ad3e76d17b978c043a5d408"
+   },
+   {
+    "name": "Puertollano-OpenWorld-v0.0.3-macOS-x64.zip",
+    "size": 126269046,
+    "url": "https://github.com/kazah-png/Puertollano-OpenWorld/releases/download/v0.0.3/Puertollano-OpenWorld-v0.0.3-macOS-x64.zip",
+    "sha256": "4a0b92806b9cd3a27a7d0585feb3a505f4c4035631322ecacd28c1096b0b21b2"
+   },
+   {
+    "name": "Puertollano-OpenWorld-v0.0.3-Windows-x64.zip",
+    "size": 147317356,
+    "url": "https://github.com/kazah-png/Puertollano-OpenWorld/releases/download/v0.0.3/Puertollano-OpenWorld-v0.0.3-Windows-x64.zip",
+    "sha256": "1e480cf9274abc6bcce662ab52bd3330787634cdd875846c0a2048596ab0959c"
+   }
+  ]
+ },
+ {
+  "tag": "v0.0.2",
+  "version": "0.0.2",
+  "date": "2026-12-26T00:21:51Z",
+  "url": "https://github.com/kazah-png/Puertollano-OpenWorld/releases/tag/v0.0.2",
+  "alpha": true,
+  "files": [
+   {
+    "name": "Puertollano-OpenWorld-v0.0.2-Linux-x64.AppImage",
+    "size": 128963161,
+    "url": "https://github.com/kazah-png/Puertollano-OpenWorld/releases/download/v0.0.2/Puertollano-OpenWorld-v0.0.2-Linux-x64.AppImage",
+    "sha256": "353e008647e979d727c66f8cf8a02357658a833ddfd0c43b1fee0b45b84a72ce"
+   },
+   {
+    "name": "Puertollano-OpenWorld-v0.0.2-Linux-x64.tar.gz",
+    "size": 123319186,
+    "url": "https://github.com/kazah-png/Puertollano-OpenWorld/releases/download/v0.0.2/Puertollano-OpenWorld-v0.0.2-Linux-x64.tar.gz",
+    "sha256": "a6bd9cc9c37f3c4e18e6d121de5b6cd876dd403c734e32023ecd017a42157cc2"
+   },
+   {
+    "name": "Puertollano-OpenWorld-v0.0.2-macOS-arm64.zip",
+    "size": 118966821,
+    "url": "https://github.com/kazah-png/Puertollano-OpenWorld/releases/download/v0.0.2/Puertollano-OpenWorld-v0.0.2-macOS-arm64.zip",
+    "sha256": "205b4d2d8d5d8908e67df4425226f64a6ccde6317b3805140d023c14d3854cd3"
+   },
+   {
+    "name": "Puertollano-OpenWorld-v0.0.2-macOS-x64.zip",
+    "size": 126223811,
+    "url": "https://github.com/kazah-png/Puertollano-OpenWorld/releases/download/v0.0.2/Puertollano-OpenWorld-v0.0.2-macOS-x64.zip",
+    "sha256": "36c7e5c79faf851e3ca077f7de58630627724fc5ed2cf76270c9abe9e347cfc6"
+   },
+   {
+    "name": "Puertollano-OpenWorld-v0.0.2-Windows-x64.zip",
+    "size": 147272405,
+    "url": "https://github.com/kazah-png/Puertollano-OpenWorld/releases/download/v0.0.2/Puertollano-OpenWorld-v0.0.2-Windows-x64.zip",
+    "sha256": "9e062f3f91b4ad13d7f79ec73770d4f1fa878fbbb9f94b29bf38c26786eec373"
+   }
+  ]
+ },
+ {
+  "tag": "v0.0.1",
+  "version": "0.0.1",
+  "date": "2026-12-22T18:17:47Z",
+  "url": "https://github.com/kazah-png/Puertollano-OpenWorld/releases/tag/v0.0.1",
+  "alpha": true,
+  "files": [
+   {
+    "name": "Puertollano-OpenWorld-v0.0.1-Linux-x64.AppImage",
+    "size": 128835910,
+    "url": "https://github.com/kazah-png/Puertollano-OpenWorld/releases/download/v0.0.1/Puertollano-OpenWorld-v0.0.1-Linux-x64.AppImage",
+    "sha256": "854bb11804f3e004a76f25e09d29563c66785d86010a7b718efc6536ad8315df"
+   },
+   {
+    "name": "Puertollano-OpenWorld-v0.0.1-Linux-x64.tar.gz",
+    "size": 123197942,
+    "url": "https://github.com/kazah-png/Puertollano-OpenWorld/releases/download/v0.0.1/Puertollano-OpenWorld-v0.0.1-Linux-x64.tar.gz",
+    "sha256": "208ceac21f0e4f20e8d53a57e3bc6bbea2a1bb8ba7b7ef0d2e102523da318594"
+   },
+   {
+    "name": "Puertollano-OpenWorld-v0.0.1-macOS-arm64.zip",
+    "size": 118845644,
+    "url": "https://github.com/kazah-png/Puertollano-OpenWorld/releases/download/v0.0.1/Puertollano-OpenWorld-v0.0.1-macOS-arm64.zip",
+    "sha256": "9afcb178df47745759c40dcdd99ed562ee8e90c44e85777f023ae826dbd44fdb"
+   },
+   {
+    "name": "Puertollano-OpenWorld-v0.0.1-macOS-x64.zip",
+    "size": 126102631,
+    "url": "https://github.com/kazah-png/Puertollano-OpenWorld/releases/download/v0.0.1/Puertollano-OpenWorld-v0.0.1-macOS-x64.zip",
+    "sha256": "f4a68cb571928751a331e7d595d458bcde6320702a9fb3f1702364c1b583db15"
+   },
+   {
+    "name": "Puertollano-OpenWorld-v0.0.1-Windows-x64.zip",
+    "size": 147151240,
+    "url": "https://github.com/kazah-png/Puertollano-OpenWorld/releases/download/v0.0.1/Puertollano-OpenWorld-v0.0.1-Windows-x64.zip",
+    "sha256": "2a64d79cfa6ab9da5beb1eaef12c15399acf170464b8857420dcb61ea265672d"
+   }
+  ]
+ }
+]

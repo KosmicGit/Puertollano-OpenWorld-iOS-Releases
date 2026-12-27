@@ -1,0 +1,11 @@
+---
+import { Image } from 'astro:assets';
+import type { ImageMetadata } from 'astro';
+import shots from '../data/shots.json';
+interface Props { id: string; sizes?: string; eager?: boolean; class?: string; widths?: number[]; }
+const { id, sizes = '(min-width: 1100px) 1100px, 100vw', eager = false, class: c = '', widths = [480, 800, 1200, 1600] } = Astro.props;
+const all = import.meta.glob<{ default: ImageMetadata }>('../assets/shots/*.{jpg,png}', { eager: true });
+const file = all[`../assets/shots/${id}.jpg`]?.default, info = shots.find(s => s.id === id);
+if (!file || !info) throw new Error(`Missing screenshot: ${id}`);
+---
+<Image src={file} alt={info.alt} widths={widths.filter(w => w <= file.width)} sizes={sizes} format="webp" quality={74} loading={eager ? 'eager' : 'lazy'} fetchpriority={eager ? 'high' : 'auto'} class={c} />

@@ -1,0 +1,16 @@
+---
+import Page from '../layouts/Page.astro';
+import Shot from '../components/Shot.astro';
+import f from '../data/features.json';
+import { to } from '../data/site';
+---
+<Page title="El juego. Puertollano: Open World" description="Qué se puede hacer hoy en Puertollano: Open World: explorar, conducir, trabajar con Puerto Ride, nadar, entrenar, comprar y seguir la historia." path="juego">
+  <header class="title"><h1>Qué puedes hacer</h1><p>Todo lo de esta página está en la versión que se descarga. Las imágenes son del juego.</p></header>
+  <div class="feats">{f.now.map((x, i) => <section class={i % 3 === 0 ? 'wide' : ''}><Shot id={x.shot} eager={i === 0} sizes={i % 3 === 0 ? '100vw' : '(min-width: 900px) 48vw, 100vw'} /><h2>{x.t}</h2><p>{x.d}</p></section>)}</div>
+  <section class="prose"><h2>La historia</h2><p>{f.story}</p><p><a href={to('noticias')}>Lee qué ha cambiado en cada versión</a>.</p></section>
+  <section class="prose soon"><h2>Lo que está previsto</h2><p>Todavía no está en el juego y no tiene fecha.</p><ul>{f.soon.map(s => <li>{s}</li>)}</ul></section>
+  <section class="prose"><h2>Controles</h2>
+    <section class="scroll" tabindex="0" aria-label="Tabla de controles"><table><thead><tr><th scope="col">Acción</th><th scope="col">Teclado y ratón</th><th scope="col">Mando</th></tr></thead><tbody>
+      {[['Moverte y conducir', 'W A S D', 'Stick izquierdo y gatillos'], ['Correr, apretar en la bici, nadar a crol', 'Mayús', 'RB / R1'], ['Usar, hablar, sentarte', 'E', 'X / cuadrado'], ['Subir y bajar del vehículo', 'F', 'Y / triángulo'], ['Móvil', 'Tabulador', 'Cruceta arriba'], ['Mapa', 'M', 'Botón de vista'], ['Llamar a Lika o abrir Puerto Ride', 'J', 'LB / L1 a pie'], ['En guardia', 'Clic derecho', 'LT / L2']].map(([a, k, m]) => <tr><th scope="row">{a}</th><td>{k}</td><td>{m}</td></tr>)}
+    </tbody></table></section><p>Se pueden cambiar en los ajustes, y hay opciones para reducir el movimiento de la cámara, agrandar los textos y poner subtítulos.</p></section>
+</Page>

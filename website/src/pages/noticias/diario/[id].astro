@@ -1,0 +1,10 @@
+---
+import Page from '../../../layouts/Page.astro';
+import { getCollection, render } from 'astro:content';
+import { date, to } from '../../../data/site';
+export const getStaticPaths = async () => (await getCollection('diario')).map(d => ({ params: { id: d.id }, props: { d } }));
+const { d } = Astro.props, { Content } = await render(d), iso = d.data.date.toISOString();
+---
+<Page title={`${d.data.title}. Puertollano: Open World`} description={d.data.summary} path={`noticias/diario/${d.id}`}>
+  <article class="note"><header class="title"><h1>{d.data.title}</h1><p>{d.data.summary}</p><p class="when"><time datetime={iso}>{date(iso)}</time></p></header><div class="prose"><Content /></div><p class="more"><a href={to('noticias')}>Todas las novedades</a></p></article>
+</Page>

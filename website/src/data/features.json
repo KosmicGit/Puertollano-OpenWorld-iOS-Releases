@@ -1,0 +1,16 @@
+{
+ "now": [
+  { "shot": "paseo", "t": "Una ciudad entera, sin pantallas de carga", "d": "Puertollano y la carretera hasta Argamasilla a escala real, con su relieve. Sal andando de una tienda, coge el coche y vete al campo." },
+  { "shot": "coche", "t": "Coches, motos y bicicletas", "d": "Más de veinte vehículos inventados, cada uno con su sonido, su peso y su interior. Gastan combustible, se averían y se reparan. Con la moto puedes hacer el caballito; con la bici, lo que te den las piernas." },
+  { "shot": "movil", "t": "Puerto Ride", "d": "Ponte en línea desde el móvil, mira cuánto pagan antes de aceptar y lleva a la gente a su sitio. Si frenas a lo bruto, te lo dirán en la reseña." },
+  { "shot": "lika", "t": "Lika", "d": "Corre rapeando por la ciudad, te trae el coche si lo llamas y te encarga cosas bastante raras. Es más fácil oírlo que verlo." },
+  { "shot": "personaje", "t": "Tu personaje, en cuatro pasos", "d": "Quién eres, cara y cuerpo, pelo y accesorios, y la ropa del primer día. Los textos del juego te hablan como corresponde." },
+  { "shot": "tienda", "t": "Tiendas en las que se entra", "d": "Ropa con miniaturas, colores y prueba delante del espejo antes de pagar. Bares, farmacias, estancos, bazares, gasolineras y hoteles." },
+  { "shot": "sparring", "t": "Gimnasio", "d": "Pesas, cinta y una zona de sparring a los puntos con cuatro rivales. Lo que entrenas se nota al correr." },
+  { "shot": "piscina", "t": "Al agua", "d": "Nada en las piscinas municipales, sal por la escalerilla o cruza una laguna si te queda aire." },
+  { "shot": "bus", "t": "Autobús urbano", "d": "Líneas con sus paradas de verdad. La gente espera, sube, se sienta y se baja. Tú también puedes." },
+  { "shot": "gente", "t": "La ciudad hace su vida", "d": "Vecinos con horarios, conversaciones, perros con correa y gatos sin dueño. A veces pasa algo: un golpe, una discusión, alguien que necesita ayuda." }
+ ],
+ "story": "La historia tiene cinco capítulos y doce encargos principales, y se puede terminar. Alrededor hay encargos secundarios, trabajos de reparto, autobús, bomberos y ambulancia, una carrera en la policía y una ciudad que recuerda lo que haces.",
+ "soon": ["Más fachadas hechas una a una, calle a calle", "Argamasilla de Calatrava con sus edificios principales", "Más interiores a partir de fotografías", "Más encargos y más gente con nombre"]
+}

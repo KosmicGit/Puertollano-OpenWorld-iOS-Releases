@@ -1,0 +1,12 @@
+---
+import Page from '../layouts/Page.astro';
+import { REPO, TIKTOK, to } from '../data/site';
+---
+<Page title="Comunidad. Puertollano: Open World" description="Cómo seguir el desarrollo de Puertollano: Open World, avisar de un fallo o echar una mano." path="comunidad">
+  <header class="title"><h1>Comunidad</h1><p>Dónde seguir el proyecto, cómo avisar de lo que falla y cómo participar.</p></header>
+  <div class="two">
+    <section class="prose"><h2>Avisar de un fallo</h2><p>Un muro donde no toca, un coche que se cae al vacío, una tienda que cerró hace años. Di dónde estabas, qué hacías y qué versión tienes: sale en la esquina del menú.</p><p><a class="btn" href={`${REPO}/issues/new`}>Abrir un aviso en GitHub</a></p><p>Necesitas una cuenta de GitHub, que es gratuita. No pongas datos personales: los avisos son públicos.</p></section>
+    <section class="prose"><h2>Echar una mano</h2><p>El código es abierto y se puede estudiar, probar y mejorar. Vienen bien correcciones de datos, fachadas, traducción al inglés y pruebas en equipos distintos.</p><ul><li><a href={`${REPO}/blob/main/CONTRIBUTING.md`}>Cómo colaborar</a> (en inglés)</li><li><a href={`${REPO}/blob/main/ROADMAP.md`}>Lo que viene</a> (en inglés)</li><li><a href={REPO}>Todo el código</a></li></ul></section>
+  </div>
+  <section class="prose"><h2>Seguir el desarrollo</h2><ul><li><a href={to('noticias')}>Novedades</a>, en esta misma web</li><li><a href={`${REPO}/releases`}>Versiones publicadas</a>, en GitHub</li>{TIKTOK && <li><a href={TIKTOK}>TikTok: Puertollano Open World</a></li>}</ul></section>
+</Page>

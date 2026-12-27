@@ -6,7 +6,7 @@ An open-world game set in Puertollano (Ciudad Real, Spain) and the road to Argam
 
 ![Terraces in a pedestrian street of the centre](Documentation/Screenshots/terrace.jpg)
 
-**Status: alpha, version 0.0.5. It is playable and unfinished.** [WORLD_STATUS.md](WORLD_STATUS.md) says what is tested, partial or planned.
+**Status: alpha, version 0.0.6. It is playable and unfinished.** [WORLD_STATUS.md](WORLD_STATUS.md) says what is tested, partial or planned.
 
 ## Download
 
@@ -26,7 +26,7 @@ All pictures are captures of the running game.
 
 | | |
 |---|---|
-| ![Coloured canopy of the underpass](Documentation/Screenshots/canopy.jpg) Coloured canopy of the pedestrian underpass | ![Lika](Documentation/Screenshots/lika.jpg) Lika and her slippers |
+| ![Coloured canopy of the underpass](Documentation/Screenshots/canopy.jpg) Coloured canopy of the pedestrian underpass | ![Lika](Documentation/Screenshots/lika.jpg) Lika and his slippers |
 | ![Paseo at night](Documentation/Screenshots/night_paseo.jpg) Paseo de San Gregorio at night | ![Pasaje del Bosque](Documentation/Screenshots/pasaje_inside.jpg) Pasaje del Bosque |
 | ![Plaza de la Constitución](Documentation/Screenshots/constitucion.jpg) Plaza de la Constitución | ![A message from Lika](Documentation/Screenshots/lika_message.jpg) A job by phone |
 | ![Paseo de San Gregorio](Documentation/Screenshots/paseo.jpg) Paseo de San Gregorio at six in the evening | ![Railway bridge over the N-420](Documentation/Screenshots/underpass.jpg) Railway bridges over the N-420, radio on |
@@ -43,17 +43,18 @@ All pictures are captures of the running game.
 - 464 shops, bars and services at a sourced position, nearly all under their real public name, and all of which can be entered. 82 more public buildings are named; the hospital, the fire station, sports halls and pools have invented interiors. [How each one was checked](Documentation/BUSINESS_VALIDATION.md).
 - Own models of three churches, the stadium, both hospitals, the Concha de la Música, the fountains of the Paseo, Las Pocitas, the red PUERTOLLANO letters and several monuments. [What each one is based on, and what is still wrong](Documentation/WorldDesign/REFERENCE_REGISTRY.md).
 - A story in five chapters with everyday goals, people who sit, talk and walk their dogs, coffee and tobacco with effects, two-door cars, gamepad support and a character editor.
-- A phone with fourteen apps, police that warn, fine or arrest, patrols and roadside incidents, an ambulance base and a station hall in scale with the building.
+- Puerto Ride, a driver's application with requests, fares in sight, passengers who use the doors, reviews and history. Swimming, a bicycle, sparring in the gym, city buses with people who get on and off, cats and telephone booths to find.
+- A phone with sixteen apps, police that warn, fine or arrest, patrols and roadside incidents, an ambulance base and a station hall in scale with the building.
 - 28 buildings rebuilt one by one from photographs so far, among them the central stretch of the Paseo de San Gregorio, with a [public count](Documentation/WorldDesign/ARCHITECTURE_PROGRESS.md) of what is left.
 - Six gyms with nine exercises that are played, and a physical condition that changes how you run, recover, fight and carry.
 - Events that start on their own: fender benders, breakdowns, arguments, somebody who feels faint. The local police, an ambulance or a tow truck come, and you can help.
 - 240 invented residents with a trade and a timetable among the passers-by. They talk to each other and to you, queue at the baker’s and are at work in the morning. Musicians, lost dogs, deliveries and other small events.
 - Lika, who runs in enormous bird slippers, talks too fast and sends jobs by phone.
 - The coloured underpass and the Pasaje del Bosque can be walked from end to end. They and other places were rebuilt from [photographs taken for the project](Data/References/owner_photo_registry.json).
-- 24 vehicles with damage by part, fuel and three driving presets; dealer, workshop, petrol stations; seven radio stations with original music.
+- 26 vehicles with damage by part, fuel and three driving presets; dealer, workshop, petrol stations; seven radio stations with original music.
 - Three bus lines to ride, with 134 real stops.
 - 16 homes to rent or buy, with free furniture placement, wall and floor colours.
-- Jobs with levels: courier, food delivery, bus, photography, guided walk, street maintenance, walking with the elderly, vehicle transfer, taxi, police, fire service, ambulance. Sixteen missions with optional objectives and checkpoints.
+- Jobs with levels: courier, food delivery, bus, photography, guided walk, street maintenance, walking with the elderly, vehicle transfer, driving passengers, police, fire service, ambulance. A story of twelve main missions that can be finished, side jobs, optional objectives and checkpoints.
 - The desktop game [updates itself](Documentation/TechnicalDesign/UPDATES.md) when you say yes, and goes back if something fails.
 - A character editor, six starting places, a two-minute guide, Spanish and English, keyboard and mouse or gamepad.
 
@@ -69,7 +70,9 @@ All pictures are captures of the running game.
 | I | Work, homes, vehicles, reputation |
 | M | Map |
 | R, comma, full stop | Radio on or off, previous and next station |
-| V, H, L, J, G | Camera, horn, lights, taxi, siren |
+| V, H, L, G | Camera, horn, lights, siren |
+| J | On foot, Lika brings your vehicle. In a car, Puerto Ride |
+| Right click, click | With empty hands, guard and push. In the ring, cover and hit |
 | Q, R | Draw or put away defence gear, reload |
 | F8 | Look for Lika |
 | U | Give yourself up |

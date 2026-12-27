@@ -1,4 +1,35 @@
-# Defect register, version 0.0.5
+# Defect register
+
+States: `REPORTED`, `CONFIRMED`, `INVESTIGATING`, `IMPLEMENTED`, `TESTED`, `VERIFIED`, `REOPENED`, `BLOCKED`. `TESTED` means an automated check covers it; `VERIFIED`, that the place or the action was seen again in the running game. Registers of earlier versions stay below as they were written.
+
+## Version 0.0.6
+
+Owner reports of 2026-12-27 on 0.0.5 (R9) and defects found during the work (F9).
+
+| ID | Place | Problem | Cause | Sev. | Correction | State | Evidence |
+|---|---|---|---|---|---|---|---|
+| R9-01 | Calle Bañiz Bajo, approach of the underpass | Retaining wall inside the asphalt | Levelled ground beside the wall reached over the street | A | Ground beside walls follows the street (`shelves`, override `ground`) | VERIFIED | Seen from the reported camera |
+| R9-02 | Same place | Hedge missing along the edge | Not modelled | C | Hedge placed | VERIFIED | Seen from the reported camera |
+| R9-03 | Dog garden | Shrubs on the carriageway | Planting ignored the street | B | Rule: nothing is planted on a paved surface | TESTED | Rule applied to the whole town; not visited again from the reported camera |
+| R9-04, 05 | Coloured underpass, both mouths | Openings and walls wrong | Lid and walls of the passage did not meet the ground | A | Gate, walls and roof rebuilt | VERIFIED | Seen, `phase6.mjs` |
+| R9-06 | Square of Ramón y Cajal | Empty ground | No individual work | B | Square with benches, planters and paving | VERIFIED | Seen |
+| R9-07 | Corner of the station | Pavement and heights wrong | Two sources with different heights | B | Override `ground` | VERIFIED | Seen from the reported camera |
+| R9-08, 09 | Beside the railway cover | Hole and pit in the ground | Gap between slab and terrain | A | Skirt on the slab, ground filled | VERIFIED | Seen |
+| R9-10 | School of Ramón y Cajal | Generic building | No individual work | B | Front, fence and yard | VERIFIED | Seen; the back is a proposal |
+| R9-11, 16 | Two streets | Dark patch like water | Cells of ten metres classed as water by a pool nearby | B | `dry()` takes water away where there is no body of water | VERIFIED | Seen, `phase9.mjs` |
+| R9-12 | Bench missing |  | Not in the source | C | Bench placed | VERIFIED | Seen |
+| R9-13 | Municipal pools, gate | No gate or opening hours | Not modelled | B | Gate with timetable, opens and closes by the clock | TESTED | `phase9.mjs` |
+| R9-14 | Municipal pools, services | Kiosk, toilets and steps missing | Not modelled | B | Built; the swimmer can go in | VERIFIED | Seen, `phase9.mjs` |
+| R9-15 | N-420 beside the cover | Broken carriageway | Retaining wall of the cover cut the street | A | Carriageway, kerb and slope corrected | VERIFIED | Seen from the reported camera |
+| R9-17 | Sports ground | Open enclosure | Not modelled | B | Fence and two gates with opening hours | VERIFIED | Seen |
+| F9-01 | Story | Chapters could not be closed | Everyday goals and Lika's jobs were required | A | Only main missions close a chapter | TESTED | `story.mjs`, from a new game to the end |
+| F9-02 | Vehicles | Heads through roofs, road through the floor, people through bodies | Solid bodies without inside; nobody walked round them | A | New bodies, seats by model, `around.js` | TESTED | 13,561 samples, none inside |
+| F9-03 | Drinking and smoking | Cup away from the mouth, smoke from the hand | Fixed arm angles | B | Two-bone arm to the lips, smoke from the tip | VERIFIED | Seen |
+| F9-04 | Municipal pools | Handrails coming out of the paving, ground through the wall of the basin | Steps were built on a footway over ground that had been cut away; the cut was narrower than the grid of the terrain | B | No steps over a basin; wider cut | VERIFIED | Seen |
+| F9-05 | Street events | Crews appeared beside the patient, a chair out of nowhere | Placed there | B | They leave by the doors and walk; whoever feels faint sits on the ground | TESTED | `phase9.mjs` |
+| F9-06 | Fires and accidents | Too frequent, in front of real shops | No memory between days | B | Days between two, one a day, 20 m from any shop | TESTED | `phase9.mjs` |
+
+## Version 0.0.5
 
 Reported by the owner while playing on 2026-12-27 (R) or found during the work (F). States: `Reported`, `Confirmed`, `Investigating`, `In progress`, `Implemented`, `Runtime verified`, `Blocked`, `Reopened`. `Runtime verified` means visited or used again in the running game from the reported viewpoint. The owner's pictures are not published.
 

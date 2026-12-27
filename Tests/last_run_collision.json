@@ -1,5 +1,5 @@
 {
- "date": "2026-12-27T05:25:43.025Z",
+ "date": "2026-12-27T12:32:05.074Z",
  "results": [
   {
    "name": "Player and walls: running at one, also with long frames, never goes in",
@@ -21,7 +21,7 @@
    "ok": true,
    "info": {
     "n": 6,
-    "min": 3.6
+    "min": 2.03
    }
   },
   {
@@ -36,13 +36,13 @@
    "name": "People and walls, people and people: ten minutes of an ordinary street",
    "ok": true,
    "info": {
-    "n": 9721,
-    "inn": 10,
-    "who": 3,
-    "over": 18,
+    "n": 9942,
+    "inn": 7,
+    "who": 5,
+    "over": 23,
     "share": [
-     0.1,
-     0.19
+     0.07,
+     0.23
     ]
    }
   },
@@ -50,18 +50,32 @@
    "name": "Cars and people: somebody hit is thrown and the car loses speed",
    "ok": true,
    "info": {
+    "tries": 1,
     "hit": 1,
-    "act": "walk",
-    "v": 0,
-    "min": 0.74
+    "v": 10.7,
+    "min": 2.27
    }
   },
   {
    "name": "Cars and walls: 40, 100 and 200 km/h with long frames, none goes through",
-   "ok": false,
-   "info": {
-    "error": "page.evaluate: TypeError: Assignment to constant variable.\n    at eval (eval at evaluate (:377:30), <anonymous>:1:237)\n    at UtilityScript.evaluate (<anonymous>:379:16)\n    at UtilityScript.<anonymous> (<anonymous>:1:47)"
-   }
+   "ok": true,
+   "info": [
+    [
+     3.42,
+     0,
+     76
+    ],
+    [
+     9.92,
+     0,
+     22
+    ],
+    [
+     21.57,
+     0,
+     0
+    ]
+   ]
   },
   {
    "name": "Cars and cars: a parked one is pushed, both are damaged and neither ends inside the other",
@@ -97,16 +111,16 @@
    "name": "Traffic: cars do not drive through each other or through walls",
    "ok": true,
    "info": {
-    "n": 2976,
-    "over": 0,
+    "n": 3159,
+    "over": 1,
     "inn": 0
    }
   },
   {
    "name": "Fallen street furniture: lies on the ground, blocks nobody and comes back",
-   "ok": false,
+   "ok": true,
    "info": {
-    "down": 3,
+    "down": 1,
     "past": 4.91,
     "after": 0
    }
@@ -115,10 +129,10 @@
    "name": "Dogs: beside their owner, out of walls and off other people",
    "ok": true,
    "info": {
-    "n": 836,
+    "n": 636,
     "inn": 0,
-    "over": 7,
-    "far": 2
+    "over": 5,
+    "far": 2.2
    }
   },
   {

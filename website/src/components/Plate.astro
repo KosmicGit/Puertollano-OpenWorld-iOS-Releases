@@ -1,0 +1,7 @@
+---
+/** A street plate like the ones in the game: the name of the place, and how far its reconstruction has got. */
+interface Props { name: string; state?: string; }
+const { name, state } = Astro.props, TXT: Record<string, string> = { referencias: 'Hecho con referencias', parcial: 'Hecho en parte', aproximado: 'Aproximado' };
+---
+<div class="plate"><h3>{name}</h3></div>
+{state && <p class={`state ${state}`}>{TXT[state]}</p>}

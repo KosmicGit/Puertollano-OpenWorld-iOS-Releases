@@ -1,0 +1,13 @@
+---
+import Page from '../layouts/Page.astro';
+import Shot from '../components/Shot.astro';
+import Plate from '../components/Plate.astro';
+import places from '../data/places.json';
+import { REPO } from '../data/site';
+---
+<Page title="La ciudad. Puertollano: Open World" description="Los lugares de Puertollano, Argamasilla de Calatrava y sus alrededores en el juego, con el estado de reconstrucción de cada uno." path="mundo">
+  <header class="title"><h1>La ciudad, sitio a sitio</h1><p>El plano, el relieve y la altura de los edificios salen de OpenStreetMap, el Instituto Geográfico Nacional y el Catastro. Lo demás se rehace a mano, y no todo va igual de avanzado.</p></header>
+  <dl class="legend"><div><dt class="state referencias">Hecho con referencias</dt><dd>Forma, colores y detalles comprobados con fotografías o documentos.</dd></div><div><dt class="state parcial">Hecho en parte</dt><dd>El sitio y la forma son los reales; hay partes propuestas por nosotros.</dd></div><div><dt class="state aproximado">Aproximado</dt><dd>Bien situado y con su tamaño, con una fachada tipo.</dd></div></dl>
+  <div class="places">{places.map((p, i) => <article id={p.id}><Shot id={p.shot ?? p.id} eager={i === 0} sizes="(min-width: 900px) 60vw, 100vw" /><div><Plate name={p.name} state={p.state} /><p>{p.text}</p></div></article>)}</div>
+  <section class="prose"><h2>¿Tu calle no se parece?</h2><p>Es lo más útil que nos puedes contar. <a href={`${REPO}/issues/new`}>Abre un aviso en GitHub</a> con el sitio y lo que falla. Si mandas una foto, que sea tuya y sin caras ni matrículas.</p></section>
+</Page>

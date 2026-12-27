@@ -1,0 +1,12 @@
+---
+import Page from '../../layouts/Page.astro';
+import { entries } from '../../data/notes';
+import { date, to } from '../../data/site';
+export const getStaticPaths = () => entries.map(e => ({ params: { version: e.version }, props: { e } }));
+const { e } = Astro.props;
+---
+<Page title={`Versión ${e.version}. Puertollano: Open World`} description={e.lead} path={`noticias/${e.version}`}>
+  <article class="note"><header class="title"><h1>Versión {e.version}</h1><p>{e.lead}</p>{e.date && <p class="when"><time datetime={e.date}>{date(e.date)}</time></p>}</header>
+  {e.blocks.map(b => <section class="prose"><h2>{b.h}</h2><ul>{b.items.map(i => <li>{i}</li>)}</ul></section>)}
+  <p class="more">{e.url && <a href={e.url}>Archivos de esta versión en GitHub</a>} <a href={to('noticias')}>Todas las novedades</a></p></article>
+</Page>

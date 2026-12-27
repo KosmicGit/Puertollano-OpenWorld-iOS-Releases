@@ -1,17 +1,23 @@
 {
- "date": "2026-12-27T05:32:31.781Z",
+ "date": "2026-12-27T12:37:20.386Z",
  "results": [
   {
    "name": "Coloured underpass: walked from Calle Bañiz Bajo to Plaza Ramón y Cajal and back",
-   "ok": true,
+   "ok": false,
    "info": {
     "go": {
-     "jump": 0.1,
-     "lo": 705.3,
-     "hi": 715.7
+     "stuck": [
+      -439.1,
+      -199.7,
+      706
+     ],
+     "want": [
+      -430,
+      -196.5
+     ]
     },
     "back": {
-     "jump": 0.1,
+     "jump": 0.11,
      "lo": 705.3,
      "hi": 715.7
     }
@@ -76,7 +82,7 @@
     "a": {
      "palo": 1,
      "equip": "palo",
-     "cond": 94.59999999999997
+     "cond": 93.69999999999996
     },
     "again": 1
    }
@@ -94,7 +100,7 @@
     ],
     "done": true,
     "guard": 23,
-    "pay": 60,
+    "pay": 55,
     "left": 0
    }
   },
@@ -182,7 +188,7 @@
     ],
     "done": true,
     "guard": 23,
-    "pay": 95,
+    "pay": 90,
     "left": 0
    }
   },
@@ -254,7 +260,7 @@
    "ok": true,
    "info": {
     "n": 4,
-    "pay": 22,
+    "pay": 59,
     "jobs": 1,
     "left": 0
    }
@@ -263,11 +269,11 @@
    "name": "Walking with the elderly: they keep to the pavements, talk, and arrive",
    "ok": true,
    "info": {
-    "secs": 346,
-    "far": 317,
+    "secs": 252,
+    "far": 242,
     "wall": 0,
     "talk": 0,
-    "pay": 29,
+    "pay": 24,
     "jobs": 1
    }
   },
@@ -277,7 +283,7 @@
    "info": [
     {
      "done": true,
-     "pay": 47,
+     "pay": 53,
      "own": false,
      "roof": false
     },
@@ -353,7 +359,7 @@
    "ok": true,
    "info": {
     "ok": true,
-    "d0": 55.967390310757615,
+    "d0": 32.92954271465151,
     "twice": true,
     "v": 5.4,
     "met": 1,
@@ -384,7 +390,7 @@
      "wall": false
     },
     {
-     "D": 38,
+     "D": 27,
      "wall": false
     },
     {
@@ -392,7 +398,7 @@
      "wall": false
     },
     {
-     "D": 14,
+     "D": 26,
      "wall": false
     }
    ]
@@ -413,13 +419,13 @@
    "name": "Street: residents among the passers-by, talking to them, overheard talk and queues at open shops only",
    "ok": true,
    "info": {
-    "n": 54,
-    "known": 13,
-    "q": 26,
+    "n": 51,
+    "known": 11,
+    "q": 15,
     "closed": 0,
     "talk": true,
     "chats": 0,
-    "res": 18
+    "res": 19
    }
   },
   {

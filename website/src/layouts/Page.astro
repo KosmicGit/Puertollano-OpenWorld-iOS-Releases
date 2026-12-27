@@ -1,0 +1,43 @@
+---
+import '@fontsource-variable/saira/wdth.css';
+import '../styles/site.css';
+import { NAV, REPO, TIKTOK, file, to } from '../data/site';
+interface Props { title: string; description: string; path: string; cls?: string; }
+const { title, description, path, cls = '' } = Astro.props, url = new URL(to(path), Astro.site).href, img = new URL(file('social.jpg'), Astro.site).href, home = !path;
+---
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{title}</title>
+  <meta name="description" content={description}>
+  <link rel="canonical" href={url}>
+  <link rel="icon" href={file('favicon.svg')} type="image/svg+xml">
+  <link rel="apple-touch-icon" href={file('icon.png')}>
+  <meta name="theme-color" content="#23282b">
+  <meta property="og:type" content="website"><meta property="og:locale" content="es_ES"><meta property="og:site_name" content="Puertollano: Open World">
+  <meta property="og:title" content={title}><meta property="og:description" content={description}><meta property="og:url" content={url}><meta property="og:image" content={img}><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="Las letras rojas de Puertollano en el juego">
+  <meta name="twitter:card" content="summary_large_image">
+</head>
+<body class={cls}>
+  <a class="skip" href="#contenido">Saltar al contenido</a>
+  <header class="top">
+    <a class="logo" href={to()} aria-label="Puertollano: Open World, inicio"><img src={file('mark.svg')} alt="" width="40" height="40"><span>Puertollano <b>Open World</b></span></a>
+    <button class="burger" type="button" aria-expanded="false" aria-controls="menu">Menú</button>
+    <nav id="menu" aria-label="Principal"><ul>{NAV.map(([p, t]) => <li><a href={to(p)} aria-current={path.split('/')[0] === p ? 'page' : undefined}>{t}</a></li>)}<li><a class="get" href={to('descargar')} aria-current={path === 'descargar' ? 'page' : undefined}>Descargar</a></li></ul></nav>
+  </header>
+  <main id="contenido" class={home ? 'home' : ''}><slot /></main>
+  <footer>
+    <div><p class="tag">Nuestra ciudad. Tu aventura.</p><p>Puertollano: Open World es un videojuego independiente y sin relación con el Ayuntamiento ni con las empresas que aparecen en él. Las calles salen de datos abiertos; los personajes, los precios, los interiores y todo lo que ocurre son inventados.</p></div>
+    <nav aria-label="Pie"><ul>{NAV.map(([p, t]) => <li><a href={to(p)}>{t}</a></li>)}<li><a href={to('descargar')}>Descargar</a></li><li><a href={REPO}>Código en GitHub</a></li>{TIKTOK && <li><a href={TIKTOK}>TikTok</a></li>}</ul></nav>
+    <p class="small">Datos del mapa © los colaboradores de OpenStreetMap (ODbL), Instituto Geográfico Nacional y Dirección General del Catastro.</p>
+  </footer>
+  <script>
+    const b = document.querySelector<HTMLButtonElement>('.burger')!, m = document.getElementById('menu')!;
+    const set = (o: boolean) => { b.setAttribute('aria-expanded', String(o)); m.classList.toggle('open', o); };
+    b.addEventListener('click', () => set(b.getAttribute('aria-expanded') !== 'true'));
+    addEventListener('keydown', e => { if (e.key === 'Escape' && b.getAttribute('aria-expanded') === 'true') { set(false); b.focus(); } });
+  </script>
+</body>
+</html>

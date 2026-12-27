@@ -207,11 +207,13 @@
   {"id": "TOWN-HALL-ROW-2", "line": [-368.6, 99.6, -370, 116.4], "yaw": 1.65, "mix": 1, "occ": 0.78, "why": "Second row, beside the ramp of the town hall"}
  ],
 "ground": [
-  {"id": "PLAZA-RAMON-Y-CAJAL", "p": [-447.2, -204.1, -396.3, -190, -387, -186.9, -388.7, -184.3, -406.1, -157.2, -412.5, -147, -458.4, -159.5, -447.2, -204.1], "plane": [[-447, -204, 706.5], [-387, -187, 706.4], [-409.5, -152, 707.3]], "blend": 4, "k": 10, "why": "Owner report of 2026-12-27 (085531): the square with its benches was a bare slope. Outline from OpenStreetMap"},
+  {"id": "PLAZA-RAMON-Y-CAJAL", "p": [-447.2, -204.1, -396.3, -190, -387, -186.9, -388.7, -184.3, -406.1, -157.2, -412.5, -147, -458.4, -159.5, -447.2, -204.1], "plane": [[-447, -204, 706.5], [-387, -187, 706.4], [-409.5, -152, 707.3]], "margin": 3.5, "blend": 4, "k": 10, "why": "Owner report of 2026-12-27 (085531): the square with its benches was a bare slope. Outline from OpenStreetMap"},
   {"id": "REAL-ESTACION-TIP", "p": [-509.6, -15, -510, -1, -505, 0.4, -500.4, 0.6, -497.9, -7, -499.6, -14, -503.5, -21, -509.6, -15], "streets": [1715, 1716, 2685, 2918], "blend": 0.8, "why": "Owner report of 2026-12-27 (090143): a pit with stairs between two ramps that meet at the same level"},
   {"id": "ESTACION-EDGE", "p": [-514.8, -1.8, -511.4, -0.8, -509.2, -12, -508.6, -23, -517.8, -26, -514.4, -13.2, -511.7, -12.2, -514.8, -1.8], "streets": [1715, 1716], "blend": 0.5, "why": "Owner report of 2026-12-27 (085815): open gap between the cover over the railway and the street"},
   {"id": "ESTACION-STEPS", "p": [-517.8, -2.4, -515, -1.6, -511.8, -12, -514.4, -13, -517.8, -2.4], "streets": [1716], "up": -0.5, "blend": 0.3, "why": "Same report: the ground beside the steps of the square did not match them"},
-  {"id": "SAN-SEBASTIAN-CORNER", "p": [-558, 22, -554.6, 23, -551.2, 35.9, -554.9, 36.6, -558, 22], "slab": "RED-BRIDGE", "blend": 2.2, "only": "min", "why": "Owner report of 2026-12-27 (085955): a hole beside the road where the cover over the railway ends"}
+  {"id": "RED-BRIDGE-FOOT", "p": [-547, -21, -540.6, -19.2, -539.6, -13.6, -546.4, -15.4], "at": [[-542, -16.8, 719.7], [-546.5, -18.3, 719.9]], "blend": 1.2, "only": "min", "why": "The footway left the slab of the red bridge over a step of 1.7 m"},
+    {"id": "FOOTWAY-5483", "p": [-142.4, -792.5, -137.6, -792.5, -138, -803, -143, -803], "at": [[-139.6, -793.2, 694.5], [-140.2, -797.6, 695.6], [-141, -803, 696.6]], "blend": 1.5, "why": "Bump of almost a metre across a footway"},
+    {"id": "SAN-SEBASTIAN-CORNER", "p": [-558, 22, -554.6, 23, -551.2, 35.9, -554.9, 36.6, -558, 22], "slab": "RED-BRIDGE", "blend": 2.2, "only": "min", "why": "Owner report of 2026-12-27 (085955): a hole beside the road where the cover over the railway ends"}
 ],
 "dry": [{"at": [-36, -1517], "why": "Owner report of 2026-12-27 (092706): no water there"}]
 }

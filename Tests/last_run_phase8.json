@@ -1,5 +1,5 @@
 {
- "date": "2026-12-27T06:49:18.139Z",
+ "date": "2026-12-27T12:42:12.149Z",
  "results": [
   {
    "name": "Gym: the pass is paid from its desk with one press and one charge",
@@ -61,12 +61,12 @@
   },
   {
    "name": "Cars: either front door lets you in, and you leave by one of them",
-   "ok": true,
+   "ok": false,
    "info": {
     "driver": {
-     "p": "FSubir al coche",
-     "inn": true,
-     "out": true
+     "p": "ESentarte",
+     "inn": false,
+     "out": false
     },
     "passenger": {
      "p": "FSubir al coche",
@@ -113,24 +113,19 @@
   },
   {
    "name": "Police: arrested without a fee, held in the cell, released at the end",
-   "ok": true,
+   "ok": false,
    "info": {
-    "t": 18,
-    "kind": "cell",
-    "m": 500,
-    "saved": true,
-    "held": 0.46,
-    "free": 3.93,
-    "jail": false,
-    "lv": 0
+    "t": 151,
+    "lv": 1,
+    "units": 1
    }
   },
   {
    "name": "Emergencies: fuego is attended and everybody leaves",
    "ok": true,
    "info": {
-    "t": 90,
-    "there": 49,
+    "t": 83,
+    "there": 21,
     "left": 0,
     "over": 1,
     "gave": 0
@@ -140,8 +135,8 @@
    "name": "Emergencies: caida is attended and everybody leaves",
    "ok": true,
    "info": {
-    "t": 93,
-    "there": 49,
+    "t": 130,
+    "there": 21,
     "left": 0,
     "over": 1,
     "gave": 0
@@ -191,7 +186,7 @@
    ]
   },
   {
-   "name": "Story: only the first job at the start; tasks and jobs open the next chapter and pay once",
+   "name": "Story: only the first job at the start; its jobs open the next chapter, extras never hold it, and each pays once",
    "ok": true,
    "info": {
     "a": [
@@ -200,6 +195,7 @@
     "ch": 1,
     "now": 2,
     "n": 4,
+    "extra": 45,
     "pay": 40,
     "twice": 0,
     "save": {
@@ -211,7 +207,12 @@
       "job": 1
      },
      "seen": 1,
-     "end": 0
+     "end": 0,
+     "paid": {
+      "coffee": 1,
+      "sit": 1,
+      "job": 1
+     }
     }
    }
   },
@@ -227,7 +228,7 @@
      "end": 0,
      "old": 1
     },
-    "n": 6,
+    "n": 7,
     "done": 3
    }
   },
@@ -246,7 +247,7 @@
     "skin": 1,
     "str": 12,
     "open": 5,
-    "jobs": 6,
+    "jobs": 7,
     "same": true,
     "again": 3
    }
@@ -292,7 +293,7 @@
    "name": "Animals: a walked dog stays with its owner and out of the walls",
    "ok": true,
    "info": {
-    "far": 1.07
+    "far": 1.06
    }
   },
   {

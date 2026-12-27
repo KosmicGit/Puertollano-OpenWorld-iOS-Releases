@@ -1,0 +1,32 @@
+---
+import Page from '../layouts/Page.astro';
+import { entries, latest, releases } from '../data/notes';
+import { REPO, date, size, to } from '../data/site';
+const SYS = [
+  { k: /Windows-x64\.zip$/, n: 'Windows', d: '10 y 11, 64 bits', how: 'Descomprime el .zip en una carpeta y abre PuertollanoOpenWorld.exe.' },
+  { k: /Linux-x64\.AppImage$/, n: 'Linux, AppImage', d: '64 bits', how: 'Dale permiso de ejecución y ábrelo.' },
+  { k: /Linux-x64\.tar\.gz$/, n: 'Linux, archivo', d: '64 bits', how: 'Descomprime y ejecuta PuertollanoOpenWorld.' },
+  { k: /macOS-arm64\.zip$/, n: 'macOS', d: 'Apple Silicon', how: 'Descomprime y abre la aplicación con clic derecho, Abrir.' },
+  { k: /macOS-x64\.zip$/, n: 'macOS', d: 'Intel', how: 'Descomprime y abre la aplicación con clic derecho, Abrir.' }
+], rows = SYS.map(s => ({ ...s, f: latest.files.find(f => s.k.test(f.name)) })).filter(s => s.f), main = rows[0], notes = entries.find(e => e.version === latest.version);
+---
+<Page title="Descargar. Puertollano: Open World" description={`Descarga gratis Puertollano: Open World ${latest.version} para Windows, Linux y macOS. Instalación, requisitos y sumas de comprobación.`} path="descargar">
+  <header class="title"><h1>Descargar</h1><p>Gratis, sin cuenta y sin anuncios. Es una versión alfa: se juega, pero tiene fallos y cambia mucho.</p></header>
+  <section class="dl" id="dl" data-repo="kazah-png/Puertollano-OpenWorld" data-tag={latest.tag}>
+    <div class="ver"><h2>Versión <span data-v>{latest.version}</span></h2><p><time datetime={latest.date} data-d>{date(latest.date)}</time></p>{main?.f && <a class="btn" data-main href={main.f.url}>Descargar para {main.n} <small>{size(main.f.size)}</small></a>}<p class="note" data-new hidden>Hay una versión más nueva en GitHub: <a data-link href={`${REPO}/releases`}>verla</a>.</p></div>
+    <section class="scroll" tabindex="0" aria-label="Archivos de la versión"><table><thead><tr><th scope="col">Sistema</th><th scope="col">Tamaño</th><th scope="col">Archivo</th></tr></thead><tbody>{rows.map(s => <tr><th scope="row">{s.n}<small>{s.d}</small></th><td>{size(s.f!.size)}</td><td><a href={s.f!.url}>{s.f!.name}</a></td></tr>)}</tbody></table></section>
+    <p>¿No funciona algún enlace? Todos los archivos están en la <a href={`${REPO}/releases`}>página de versiones de GitHub</a>.</p>
+  </section>
+  <div class="two">
+    <section class="prose"><h2>Instalarlo</h2><ol>{rows.filter((_, i) => i < 1).map(s => <li>{s.how}</li>)}<li>Windows avisará de que no conoce el programa, porque no lleva firma comercial. Pulsa «Más información» y «Ejecutar de todas formas».</li><li>Elige nueva partida, crea tu personaje y sal a la calle.</li></ol><p>En los demás sistemas:</p><ul>{rows.filter((_, i) => i > 0).map(s => <li><b>{s.n}, {s.d}.</b> {s.how}</li>)}</ul></section>
+    <section class="prose"><h2>Qué hace falta</h2><ul><li>Un ordenador de 64 bits con gráfica compatible con WebGL 2: casi cualquiera de los últimos ocho años.</li><li>8 GB de memoria y unos 500 MB de disco.</li><li>Teclado y ratón, o un mando.</li><li>Internet solo para buscar versiones nuevas.</li></ul><p>Son orientativos: no lo hemos podido medir en muchos equipos. Si va lento, baja la calidad en los ajustes. <a href={`${REPO}/issues`}>Cuéntanos cómo te va</a>.</p></section>
+  </div>
+  <section class="prose"><h2>Se actualiza solo</h2><p>Al abrir el juego, si hay una versión nueva, te lo dice encima del menú. Tú decides cuándo. Descarga solo lo que ha cambiado, comprueba la firma antes de tocar nada y, si algo sale mal, vuelve a la versión anterior. Las partidas se conservan. Desde la 0.0.2 y la 0.0.3 hay que bajarlo una vez a mano.</p></section>
+  {notes && <section class="prose"><h2>Qué trae la {latest.version}</h2><p>{notes.lead}</p><p><a href={to(`noticias/${latest.version}`)}>Leer todos los cambios</a></p></section>}
+  <section class="prose"><h2>Comprobar el archivo</h2><p>Sumas SHA-256 publicadas con la versión:</p><section class="scroll" tabindex="0" aria-label="Sumas de comprobación"><table class="sums"><thead><tr><th scope="col">Archivo</th><th scope="col">SHA-256</th></tr></thead><tbody>{latest.files.filter(f => f.sha256).map(f => <tr><th scope="row">{f.name}</th><td><code>{f.sha256}</code></td></tr>)}</tbody></table></section></section>
+  <section class="prose"><h2>Versiones anteriores</h2><ul>{releases.slice(1).map(r => <li><a href={r.url}>{r.version}</a>, {date(r.date)}</li>)}</ul></section>
+  <script>
+    // The page already works without this. It only looks whether something newer has come out since the site was built.
+    const D = document.getElementById('dl')!; fetch(`https://api.github.com/repos/${D.dataset.repo}/releases?per_page=5`, { headers: { accept: 'application/vnd.github+json' } }).then(r => r.ok ? r.json() : Promise.reject(r.status)).then((L: { tag_name: string; draft: boolean; html_url: string; assets: { name: string }[] }[]) => { const r = L.find(q => !q.draft && q.assets.some(a => /Windows-x64\.zip$/.test(a.name))); if (r && r.tag_name !== D.dataset.tag) { const n = D.querySelector<HTMLElement>('[data-new]')!; n.querySelector('a')!.href = r.html_url; n.hidden = false; } }).catch(() => { /* GitHub is not answering: the links of the page are still good */ });
+  </script>
+</Page>
