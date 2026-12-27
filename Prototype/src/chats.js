@@ -32,7 +32,7 @@ export const CHATS = [
   { l: [['El autobús pasa cada veinte minutos.', 'The bus comes every twenty minutes.'], ['Será por su reloj.', 'By its own clock, maybe.']] },
   { l: [['Han abierto otra tienda de móviles.', 'Another phone shop has opened.'], ['Pronto venderemos móviles unos a otros.', 'Soon we will be selling phones to each other.']] },
   { l: [['Te veo muy moreno.', 'You look tanned.'], ['Es que se fue la luz y me puse en el balcón.', 'The power went out, so I sat on the balcony.']] },
-  { l: [['¿Tú has entendido algo de lo que decía esa chica?', 'Did you understand anything that girl was saying?'], ['¿La de las zapatillas amarillas? «Hola». Lo demás, viento.', 'The one in yellow slippers? “Hello”. The rest was wind.']] },
+  { l: [['¿Tú has entendido algo de lo que decía ese chico?', 'Did you understand anything that girl was saying?'], ['¿La de las zapatillas amarillas? «Hola». Lo demás, viento.', 'The one in yellow slippers? “Hello”. The rest was wind.']] },
   { l: [['Las fiestas cada año llegan antes.', 'The fair comes earlier every year.'], ['Somos nosotros, que vamos más despacio.', 'It is us, going slower.']] },
   { l: [['Me duele aquí.', 'It hurts here.'], ['Pues no aprietes ahí.', 'Then do not press there.'], ['Gracias, doctora.', 'Thank you, doctor.']] }
 ];

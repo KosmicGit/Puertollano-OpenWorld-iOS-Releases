@@ -25,7 +25,12 @@ export function applyPersona(L, p, hair) {
 }
 // Only the forms that change with the character. Order matters: longer first.
 const ES = [[/\bNieves\b/g, 'NAME'], [/\bmi niña\b/g, 'mi niño'], [/, hija\b/g, ', hijo'], [/\bla nieta\b/g, 'el nieto'], [/\bSubinspectora\b/g, 'Subinspector'], [/\bInspectora\b/g, 'Inspector'], [/\bSuspendida\b/g, 'Suspendido'], [/\bComo nueva\b/g, 'Como nuevo'], [/\bRecién bajada\b/g, 'Recién bajado']], EN = [[/\bNieves\b/g, 'NAME'], [/\bmy girl\b/g, 'my boy'], [/\bgranddaughter\b/g, 'grandson']];
-export function voice(s, p, lang) { if (!p || typeof s !== 'string') return s; for (const [a, b] of lang === 'es' ? ES : EN) if (p.m || b === 'NAME') s = s.replace(a, b === 'NAME' ? p.name : b); return s; }
+/**
+ * Wording that agrees with the character. A line may carry both forms, {masculine|feminine}: "Bienvenid{o|a}", "{el nieto|la nieta}", "{he|she}". It is resolved
+ * here and nowhere else, in every language, and only for words that speak of the player. Lines without marks go through the older table below.
+ */
+export const gender = (s, m) => typeof s === 'string' && s.includes('{') ? s.replace(/\{([^{}|]*)\|([^{}|]*)\}/g, (_, a, b) => m ? a : b) : s;
+export function voice(s, p, lang) { if (typeof s !== 'string') return s; s = gender(s, p ? !!p.m : true); if (!p) return s; for (const [a, b] of lang === 'es' ? ES : EN) if (p.m || b === 'NAME') s = s.replace(a, b === 'NAME' ? p.name : b); return s; }
 
 /** Editor with a live figure. done(persona) continues. */
 export function editPersona(root, opt, start, done, back) {

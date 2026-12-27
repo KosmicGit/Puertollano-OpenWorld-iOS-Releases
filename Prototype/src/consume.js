@@ -2,7 +2,8 @@
 // The rules (which effect, how long, what is refused) have no rendering and are covered by Tests/unit.mjs.
 import * as THREE from 'three';
 import { ITEMS } from './economy.js';
-import { itemGeo } from './items3d.js';
+import { itemGeo, handGeo } from './items3d.js';
+import { inHand } from './people.js';
 
 /** Lasting effects. t: seconds of play. speed: factor on the running pace. drain: factor on the stamina spent when running. */
 export const EFFECT = {
@@ -23,7 +24,7 @@ export function fromPack(inv, open, id) { const n = ITEMS[id]?.smk?.n || 1; if (
 export function smokeRefusal(inv, id, inside, car) { if (inside) return ['Aquí dentro no se puede fumar', 'No smoking indoors']; if (car) return ['En el coche no', 'Not in the car']; if (id === 'picadura' && !inv.papel_liar) return ['Te falta papel de liar', 'You need rolling papers']; if (!inv.mechero && !inv.cerillas) return ['Te falta fuego: compra un mechero o cerillas', 'You need a light: buy a lighter or matches']; return null; }
 
 const smooth = k => k * k * (3 - 2 * k), cl = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v));
-const CIG = new THREE.Matrix4().makeRotationX(1.5).setPosition(-.012, -.1, .035), M = new THREE.Matrix4(), V = new THREE.Vector3(), S = new THREE.Vector3(1, 1, 1);
+const M = new THREE.Matrix4(), V = new THREE.Vector3(), S = new THREE.Vector3(1, 1, 1);
 
 export class Consume {
   /** h: {G, P, L, toast, audio, cam, first(), hand()} */
@@ -46,8 +47,8 @@ export class Consume {
   /** Values for the figure: how far the hand is on its way to the mouth. */
   pose() { const o = this.on; if (!o) return null; const u = o.k ? smooth(cl(o.k < .5 ? o.k / .32 : (1 - o.k) / .32)) : 0; if (o.light && o.wait > 0) { const a = smooth(cl(o.t / .45)) * (1 - smooth(cl((o.t - 1.45) / .4))); return { smokes: 1, sip: a, lights: a }; } return o.smk ? { smokes: 1, sip: u } : { carry: smooth(cl(o.t / .35)), sip: u }; }
   draw(J, first) {
-    const o = this.on, m = this.mesh; if (!o) { m.visible = this.tip.visible = false; return; } const u = this.pose().sip || 0; m.visible = true; m.geometry = itemGeo(o.id);
-    if (first) { const c = this.h.cam(); m.matrix.copy(c.matrixWorld).multiply(M.makeRotationX(u * .9).setPosition(.2 - u * .15, -.27 + u * .12, -.5 + u * .06)); } else m.matrix.copy(J).multiply(o.smk ? CIG : M.makeRotationX(1.62 + u * .95).setPosition(0, -.085, .034)); m.matrixWorldNeedsUpdate = true;
+    const o = this.on, m = this.mesh; if (!o) { m.visible = this.tip.visible = false; return; } const u = this.pose().sip || 0; m.visible = true; m.geometry = handGeo(o.id);
+    if (first) { const c = this.h.cam(); m.matrix.copy(c.matrixWorld).multiply(M.makeRotationX(u * .9).setPosition(.2 - u * .15, -.27 + u * .12, -.5 + u * .06)); } else { inHand(m.matrix, J[1], J[7], !!o.smk, u); if (!o.smk) { const b = m.geometry.boundingBox || (m.geometry.computeBoundingBox(), m.geometry.boundingBox); m.matrix.multiply(M.makeTranslation(0, .052 - b.max.y, 0)); } } m.matrixWorldNeedsUpdate = true;
     if (o.smk && o.lit) { const L = .078 * (1 - o.i / (o.n + 2)) + .004; V.set(0, L, 0).applyMatrix4(m.matrix); this.tip.position.copy(V); this.tip.visible = true; this.tip.material.color.setRGB(1.4 + u * 2, .42 + u * .5, .12); if (Math.random() < .08) this.add(V.x, V.y, V.z, .008, .16, .2); } else this.tip.visible = false;
   }
   /** Breath of smoke in front of the mouth. */

@@ -1,0 +1,100 @@
+{
+ "results": [
+  {
+   "n": "The main story goes from a new game to its end",
+   "ok": true,
+   "v": {
+    "id": "cap5_pleno",
+    "ch": 5,
+    "e": ""
+   }
+  },
+  {
+   "n": "It needs nothing from Lika",
+   "ok": true,
+   "v": 0
+  },
+  {
+   "n": "Its twelve missions are done once each",
+   "ok": true,
+   "v": 12
+  },
+  {
+   "n": "The end is kept after saving and loading, and is not paid again",
+   "ok": true,
+   "v": {
+    "end": 1,
+    "ch": 5,
+    "money": 2055,
+    "was": 2055
+   }
+  },
+  {
+   "n": "No page errors",
+   "ok": true,
+   "v": []
+  }
+ ],
+ "log": [
+  {
+   "id": "agua_agria",
+   "ch": 1,
+   "e": ""
+  },
+  {
+   "id": "cap1_vecina",
+   "ch": 1,
+   "e": ""
+  },
+  {
+   "id": "memoria_carbon",
+   "ch": 2,
+   "e": ""
+  },
+  {
+   "id": "cap2_rincones",
+   "ch": 2,
+   "e": ""
+  },
+  {
+   "id": "cap2_paseo",
+   "ch": 3,
+   "e": ""
+  },
+  {
+   "id": "cabezuelo",
+   "ch": 3,
+   "e": ""
+  },
+  {
+   "id": "cap3_furgoneta",
+   "ch": 3,
+   "e": ""
+  },
+  {
+   "id": "cap3_carpeta",
+   "ch": 4,
+   "e": ""
+  },
+  {
+   "id": "cap4_almacen",
+   "ch": 4,
+   "e": ""
+  },
+  {
+   "id": "cap4_lampara",
+   "ch": 4,
+   "e": ""
+  },
+  {
+   "id": "cap5_solar",
+   "ch": 5,
+   "e": ""
+  },
+  {
+   "id": "cap5_pleno",
+   "ch": 5,
+   "e": ""
+  }
+ ]
+}

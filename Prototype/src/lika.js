@@ -1,5 +1,5 @@
-// Lika: an original recurring character. Pink trousers, brown T-shirt and enormous yellow bird slippers of our own design. She runs everywhere, talks
-// faster than anybody can follow and sends the real instructions by phone. There is never more than one of her in the world.
+// Lika: an original recurring character. Pink trousers, brown T-shirt and enormous yellow bird slippers of our own design. He runs everywhere, talks
+// faster than anybody can follow and sends the real instructions by phone. There is never more than one of him in the world.
 import * as THREE from 'three';
 import { clamp, wrapPi, surfaceHeight, groundHeight, nearestEdge, edgePoint, edgesAround } from './data.js';
 import { Mesher } from './build3d.js';
@@ -7,13 +7,13 @@ import { track } from './gait.js';
 
 export const NAME = 'Lika';
 export const COOLDOWN = 45;
-/** Reasons why she cannot be called right now. Pure, covered by Tests/unit.mjs. */
+/** Reasons why he cannot be called right now. Pure, covered by Tests/unit.mjs. */
 export const blocked = c => c.active ? 'here' : c.room ? 'inside' : c.car ? 'car' : c.wanted ? 'police' : c.busy ? 'busy' : c.cool > 0 ? 'soon' : null;
 
-// [what the ear catches, readable version, readable English]. The first is what she really shouts, run together.
+// [what the ear catches, readable version, readable English]. The first is what he really shouts, run together.
 const RAP = {
   keys: [
-    ['¡Toma-toma-las-llaves-que-no-frena-raro-frena-normal-pero-yo-freno-raro!', '¡Toma las llaves! El coche frena bien. La que frena raro soy yo.', 'Here, the keys! It brakes fine. I am the one who brakes oddly.'],
+    ['¡Toma-toma-las-llaves-que-no-frena-raro-frena-normal-pero-yo-freno-raro!', '¡Toma las llaves! El coche frena bien. El que frena raro soy yo.', 'Here, the keys! It brakes fine. I am the one who brakes oddly.'],
     ['¡Entero-entero-te-lo-traigo-entero-y-con-un-pájaro-en-cada-pie!', '¡Te lo traigo entero! Y he conducido con las zapatillas puestas.', 'Here it is, in one piece! And I drove in my slippers.'],
     ['¡He-venido-por-lo-corto-que-era-lo-largo-pero-con-ganas-aquí-están-las-llaves!', '¡He venido por el atajo, que era más largo! Aquí tienes las llaves.', 'I took the shortcut, which was longer! Here are your keys.'],
     ['¡No-he-tocado-la-radio-bueno-un-poco-bueno-todo-el-rato-toma!', '¡No he tocado la radio! Bueno, un poco. Toma las llaves.', 'I did not touch the radio! Well, a bit. Here are the keys.']
@@ -59,7 +59,7 @@ export class Lika {
   state() { const x = this.s.x, G = x.G; return blocked({ active: !!this.a, room: !!G.room, car: !!x.P.car || !!this.s.ride, wanted: this.s.law.level > 0 || this.s.cuff || this.s.jail, busy: !!this.s.job || !!G.taxi || G.mission && !G.mission.m.lika, cool: this.cool }); }
   /** The encounter key. */
   call() {
-    const x = this.s.x, L = (a, b) => this.s.L(a, b), why = this.state(); if (why === 'here') return x.toast(L('¡Ya está aquí!', 'She is already here!'), L('Lika anda cerca. Ve a su encuentro.', 'Lika is close by. Go and meet her.')); if (why) { x.audio.ui('bad'); return x.toast(L('Lika no aparece', 'Lika does not show up'), { inside: L('Sal a la calle: dentro no entra.', 'Go outside: she does not come in.'), car: L('Bájate del vehículo.', 'Get out of the vehicle.'), police: L('Con la policía detrás, ni loca.', 'Not with the police after you.'), busy: L('Termina antes lo que tienes entre manos.', 'Finish what you are doing first.'), soon: L(`Dale un respiro: ${Math.ceil(this.cool)} s.`, `Give her a break: ${Math.ceil(this.cool)} s.`) }[why], true); }
+    const x = this.s.x, L = (a, b) => this.s.L(a, b), why = this.state(); if (why === 'here') return x.toast(L('¡Ya está aquí!', 'He is already here!'), L('Lika anda cerca. Ve a su encuentro.', 'Lika is close by. Go and meet him.')); if (why) { x.audio.ui('bad'); return x.toast(L('Lika no aparece', 'Lika does not show up'), { inside: L('Sal a la calle: dentro no entra.', 'Go outside: he does not come in.'), car: L('Bájate del vehículo.', 'Get out of the vehicle.'), police: L('Con la policía detrás, ni loco.', 'Not with the police after you.'), busy: L('Termina antes lo que tienes entre manos.', 'Finish what you are doing first.'), soon: L(`Dale un respiro: ${Math.ceil(this.cool)} s.`, `Give him a break: ${Math.ceil(this.cool)} s.`) }[why], true); }
     if (!this.spawn(22, 60, 'come')) { x.audio.ui('bad'); return x.toast(L('Lika no encuentra el camino', 'Lika cannot find the way'), L('Prueba en una calle o un parque.', 'Try in a street or a park.'), true); } this.cool = COOLDOWN; x.toast(L('Se oyen unas zapatillas…', 'You hear slippers…'), L('Lika viene corriendo.', 'Lika is running over.')); return true;
   }
   /** Out of sight, on a pavement or footpath, never in a wall. */
@@ -73,8 +73,8 @@ export class Lika {
   }
   offer(m) { const x = this.s.x, G = x.G; if (G.lika.offers.includes(m.id)) return; G.lika.offers.push(m.id); this.s.msg(NAME, `${m.title.es}. ${m.brief.es}`, `${m.title.en}. ${m.brief.en}`, { mission: m.id }); x.ping?.('Lika'); x.toast(this.s.L('Nuevo mensaje de Lika', 'New message from Lika'), this.s.L('Ábrelo en el móvil, en Mensajes.', 'Open it on your phone, under Messages.')); x.save?.('auto', true); }
   accept(id) { const x = this.s.x, G = x.G, m = x.story.byId(id); if (!m || G.mission || this.s.job || G.taxi || G.room && !m.inside) return false; G.lika.offers = G.lika.offers.filter(i => i !== id); x.story.start(m); return true; }
-  decline(id) { const G = this.s.x.G; G.lika.offers = G.lika.offers.filter(i => i !== id); this.s.msg(NAME, 'Vale-vale-no-pasa-nada-ya-te-lo-vuelvo-a-contar. (Puedes pedírselo otra vez cuando la veas.)', 'Fine-fine-no-problem-I-will-tell-you-again. (You can ask her again when you see her.)'); }
-  /** While one of her missions uses her as an actor she is not anywhere else. */
+  decline(id) { const G = this.s.x.G; G.lika.offers = G.lika.offers.filter(i => i !== id); this.s.msg(NAME, 'Vale-vale-no-pasa-nada-ya-te-lo-vuelvo-a-contar. (Puedes pedírselo otra vez cuando lo veas.)', 'Fine-fine-no-problem-I-will-tell-you-again. (You can ask him again when you see him.)'); }
+  /** While one of his missions uses him as an actor he is not anywhere else. */
   inMission() { return this.s.x.story.cast.some(a => a.L.lika); }
   tick(dt) {
     const x = this.s.x, P = x.P, G = x.G; if (x.press.F8 || x.press.KeyLika) { x.press.F8 = 0; this.call(); } this.cool = Math.max(0, this.cool - dt); if (G.room) return; if (this.a && this.inMission()) { this.a = null; return; }
@@ -90,10 +90,10 @@ export class Lika {
     if (!this.a) return; a.stuck = a.v > 1 && Math.hypot(a.x - ox, a.z - oz) < a.v * dt * .15 ? a.stuck + dt : 0; if (a.stuck > 2.5) { a.stuck = 0; const n = nearestEdge(a.x, a.z, x.crowd().ok, 1); if (n) { a.e = n.e; a.s = n.s; a.k *= -1; } if (!x.crowd().visible(a.x, a.y, a.z)) this.a = null; } if (this.a) { a.y = surfaceHeight(x.W, a.x, a.z, a.y + .5); track(a, dt); }
   }
   go(tx, tz, v, dt) { this.s.seek(this.a, tx, tz, v, dt); }
-  /** Pose: arms in the air and small hops when she runs, wild hands when she talks. */
+  /** Pose: arms in the air and small hops when he runs, wild hands when he talks. */
   pose(a, t) { const talk = a.mode === 'talk' || a.gab > 0 || this.s.x.G.speaker === NAME && this.s.x.talking(); return { phase: a.ph, v: a.av || 0, t: t * 1.7 + 3, talk, lika: a.av > 2.2 ? 1 : 0, rant: talk && !(a.av > 1) ? 1 : 0, wave: a.wave && !talk }; }
   draw(people, t) { const o = [], S = this.s.x.story; if (this.a) o.push(this.a); for (const c of S.cast) if (c.L.lika) o.push(c); this.sl.count = 0; for (const a of o) { if (a === this.a) people.add(a, a.L, this.pose(a, t)); } }
-  /** Slippers go on both feet. Called with the joints right after she has been added to the list. */
+  /** Slippers go on both feet. Called with the joints right after he has been added to the list. */
   feet(J) { for (const k of ['footL', 'footR']) if (this.sl.count < 8) { M.copy(J[k]).multiply(OFF); this.sl.setMatrixAt(this.sl.count++, M); } this.sl.instanceMatrix.needsUpdate = true; }
 }
 const pick = (i, x) => { const [raw, es, en] = RAP.none[i]; return { es: x.opt.likaClear ? es : raw, en: x.opt.likaClear ? en : en.replace(/[.,]? /g, '-') }; };
