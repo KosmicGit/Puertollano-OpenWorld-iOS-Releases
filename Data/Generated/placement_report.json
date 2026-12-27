@@ -1,10 +1,10 @@
 {
- "generated": "2026-12-27T14:26:51.320Z",
+ "generated": "2026-12-27T15:08:29.481Z",
  "tool": "Tests/placement.mjs",
  "frame": "metres, +X east, -Z north, origin E403713 N4282700 EPSG:25830",
  "surface": {
   "n": 368280,
-  "bad": 37,
+  "bad": 34,
   "worst": 1.71,
   "byStreet": {
    "2550": 5,
@@ -13,9 +13,8 @@
    "Calle Torrecilla": 4,
    "Calle Conde Valmaseda": 3,
    "Calle las Cruces": 4,
-   "Carretera Puertollano - Ciudad Real": 4,
+   "Carretera Puertollano - Ciudad Real": 3,
    "Carretera Córdoba a Tarragona por Cuenca": 1,
-   "N-420": 2,
    "PT-10": 6,
    "CM-4134": 2
   },
@@ -3962,8 +3961,8 @@
   {
    "kind": "override",
    "id": "EVEN-5687",
-   "x": -140.9,
-   "z": -764.5,
+   "x": -142.5,
+   "z": -760.3,
    "what": "Same report: spikes of earth on the edge of the carriageway beside the wall"
   },
   {
@@ -4155,7 +4154,7 @@
    "ok": true,
    "info": {
     "n": 368280,
-    "bad": 37,
+    "bad": 34,
     "worst": 1.71,
     "byStreet": {
      "2550": 5,
@@ -4164,9 +4163,8 @@
      "Calle Torrecilla": 4,
      "Calle Conde Valmaseda": 3,
      "Calle las Cruces": 4,
-     "Carretera Puertollano - Ciudad Real": 4,
+     "Carretera Puertollano - Ciudad Real": 3,
      "Carretera Córdoba a Tarragona por Cuenca": 1,
-     "N-420": 2,
      "PT-10": 6,
      "CM-4134": 2
     },

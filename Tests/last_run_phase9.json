@@ -1,5 +1,5 @@
 {
- "date": "2026-12-27T13:09:54.410Z",
+ "date": "2026-12-27T14:50:43.487Z",
  "results": [
   {
    "name": "Swimming: wade, swim, tire with a crawl, recover afloat and leave by the ladder",
@@ -35,11 +35,11 @@
   },
   {
    "name": "Bicycle: bought, ridden with the legs, braked, parked and kept in the save",
-   "ok": false,
+   "ok": true,
    "info": {
     "on": true,
-    "v": 0.1,
-    "w": 0.3,
+    "v": 2.9,
+    "w": 5.3,
     "spent": 32.3,
     "stop": 0,
     "off": true,
@@ -64,7 +64,7 @@
    "name": "Bus: whoever waits gets in by the open door, sits down and the bus goes on",
    "ok": true,
    "info": {
-    "on": 3,
+    "on": 2,
     "leaf": 1,
     "shut": 0,
     "seated": 11,
@@ -73,10 +73,11 @@
   },
   {
    "name": "Cyclists: one pulls over, gets off, leaves the bicycle and comes back for it",
-   "ok": false,
+   "ok": true,
    "info": {
     "parked": 1,
-    "away": 0
+    "away": 1,
+    "t": 37
    }
   },
   {
@@ -144,7 +145,7 @@
    "name": "Cats: never inside a wall, and one lets itself be stroked",
    "ok": true,
    "info": {
-    "seen": 3,
+    "seen": 2,
     "bad": 0,
     "pet": true,
     "done": true,
@@ -197,7 +198,7 @@
   },
   {
    "name": "No runtime errors",
-   "ok": false,
+   "ok": true,
    "info": 0
   }
  ]

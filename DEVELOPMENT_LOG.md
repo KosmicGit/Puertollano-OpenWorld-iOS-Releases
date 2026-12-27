@@ -1,5 +1,20 @@
 # Development log
 
+## 27 December 2026: 0.0.6
+
+- The seventeen reports of the owner were answered one by one from his own cameras, and looked at again after every later change to the ground. Two of them had come back: a rule for one street was filling the strip behind a wall of the ramp, and a rule for a footway left spikes on the edge of the N-420.
+- Lesson kept in the code: a rule that shapes the ground runs last beside what it could break. The bank behind the walls of a trench is held again at the end, streets and railways are never touched by a rule of another street, and trees are removed from passages.
+- The police never left their car because one name meant two things: the crew on foot and the people sitting inside. Found because everybody has to use the doors now.
+- The story could stop at two chapters that waited for everyday errands. There is a test that plays all of it with only the main missions.
+- Screenshots of the website come from a script that places the camera and saves what the game draws. Taking them showed defects that no test had seen, among them the two of the first point.
+
+### Decisions
+
+- The taxi key is gone: Puerto Ride does the same work from the phone, with one payment for each trip.
+- The bicycle uses stamina and no fuel.
+- Sparring is judged on points and never reported to anybody. Smoking still gives no benefit.
+- The website has no server, no cookies and no counters. It reads the list of versions when it is built and asks GitHub again in the browser.
+
 ## 26-27 December 2026: 0.0.4, updates that reach players
 
 - The first attempt to update a real computer failed: `net.fetch` of Electron cancels redirects in manual mode, and GitHub redirects every download. The tests had used another network function with their local feed, so they could not see it.

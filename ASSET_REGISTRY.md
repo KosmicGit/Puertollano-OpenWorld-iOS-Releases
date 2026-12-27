@@ -16,6 +16,10 @@ No third-party models, textures or recordings are included.
 | Engine, ambience, bell, voices | Synthesised at runtime, `audio.js` | MIT | Audio |
 | 24 radio tracks, seven stations | Original scores in code, `radio.js`. Station, artist and track names are invented | MIT | Radio |
 | 70 item models | Original, `items3d.js` | MIT | Inventory, hand |
+| Bicycle, cats, fire hose, telephone booths, swimming ladders | Original, `bicycle.js`, `cats.js`, `hose.js`, `booths.js`, `swim.js` | MIT | Player, streets, pools |
+| Sirens, knocks by material, purr, telephone bell | Synthesised at runtime, `sounds.js`, `audio.js` | MIT | Audio |
+| Pictures of the website and of these documents | Screenshots of the running game, `Tools/Media/shots.mjs` | MIT | Website, README |
+| Saira | Omnibus-Type, through Fontsource | SIL OFL 1.1 | Letters of the game and of the website |
 | Bridges, walls, track, overhead line, platforms, canopies | Original, `structures.js` | MIT | Infrastructure |
 | Fairground tent, mobile bank office | Original, `fictional.js` | MIT | Invented places |
 | Shop and public-building lettering | Real names in plain type; no logotypes. Trade names belong to their owners | | Signs |

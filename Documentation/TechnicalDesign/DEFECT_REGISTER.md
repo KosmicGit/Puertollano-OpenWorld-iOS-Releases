@@ -28,6 +28,11 @@ Owner reports of 2026-12-27 on 0.0.5 (R9) and defects found during the work (F9)
 | F9-04 | Municipal pools | Handrails coming out of the paving, ground through the wall of the basin | Steps were built on a footway over ground that had been cut away; the cut was narrower than the grid of the terrain | B | No steps over a basin; wider cut | VERIFIED | Seen |
 | F9-05 | Street events | Crews appeared beside the patient, a chair out of nowhere | Placed there | B | They leave by the doors and walk; whoever feels faint sits on the ground | TESTED | `phase9.mjs` |
 | F9-06 | Fires and accidents | Too frequent, in front of real shops | No memory between days | B | Days between two, one a day, 20 m from any shop | TESTED | `phase9.mjs` |
+| F9-07 | Ramp of the road under the railway | Teeth of earth on the panels of the wall | A later rule filled the strip behind the wall | A | The strip is held at the end of all ground rules (`holdBack`) | VERIFIED | Seen from four cameras; also present in 0.0.5 |
+| F9-08 | Calle Real, edge of the railway cover | Ridge in the carriageway | The cover and the street met at different levels | A | Slope of fifteen per cent at most beside the cover (`seams`) | VERIFIED | Seen from the camera of report 090143. A low kerb between both streets remains |
+| F9-09 | N-420 under the railway | Spikes on the edge of the carriageway | The smoothing of the bank left single points high | A | The road is levelled after the bank | VERIFIED | Seen from the camera of report 092450 |
+| F9-10 | Square of the miners | Grey patches through the coloured paving | Two surfaces almost level | C | The cover goes under the paving | VERIFIED | Seen |
+| F9-11 | Coloured underpass | Trees growing through the walls | Planting did not know the passage | B | Trees within 1.7 m of a passage are removed | VERIFIED | Seen |
 
 ## Version 0.0.5
 

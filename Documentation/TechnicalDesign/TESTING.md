@@ -15,6 +15,8 @@
 | Phase VI | `node ../Tests/phase6.mjs` | Underpass and passage walked both ways, gear, ten missions, retry and cancel, Lika, residents, street events, new jobs, directions on foot |
 | Phase VII | `node ../Tests/phase7.mjs` | Gym access and nine exercises, limits of training, effects, saves of 0.0.2, phone app, night merchant around the clock, world events from start to end, seeds, rebuilt fronts, news after an update |
 | Version 0.0.5 | `node ../Tests/phase8.mjs` | Gym desk, coffee, tobacco, sitting, talk, both doors, breakable furniture, wheelies, delivery, detention, fires and falls, clock, gamepad (simulated), plates, chapters, character, dogs, shop doors, a save written by 0.0.4 |
+| Story | `node ../Tests/story.mjs` | The chapters played from the first errand to the end, with only the main missions |
+| Version 0.0.6 | `node ../Tests/phase9.mjs` | Swimming and the walls of the pool, bicycle and cyclists, everybody through the doors, buses with people, hands and sparring, cats, telephone booths, frequency of accidents, sirens, a save written by 0.0.5 |
 | Collisions | `node ../Tests/collision.mjs` | Every pair of COLLISION_MATRIX.md, measured |
 | Architecture | `node ../Tests/architecture.mjs` | Identifiers and hand-made fronts after the world is rebuilt in another order. Needs no browser |
 | Roads | `node ../Tests/roads.mjs` | All 380 km of road: width, steps, slopes, tilt, junctions, one-way ends, false bridges, things on the carriageway. Fails when a count grows; `--write` accepts the new counts |
@@ -24,6 +26,8 @@
 | Updating from the real GitHub | `node ../Tests/updater-live.mjs` | This version, packaged with an older number, finds, downloads, checks and installs the release that is published, with no local feed. Runs on Windows and Linux in `desktop.yml` |
 | What the player sees about updates | `node ../Tests/update_ui.mjs` | The offer over the menu, the one that waits during a game, the line in the menu, a failed search |
 | Tour of the municipality | `node ../Tests/tour.mjs [--shots folder]` | Sixteen areas: one real drive with the keyboard and a walk in each; recoveries, walls, ground, page errors (about 18 minutes) |
+| Website | `npm run build`, `lint`, `links` and `test` in `website/` | Every page at three widths, links and files, menu, gallery and download page with GitHub out of reach, nothing private in the build |
+| Pictures | `node ../Tools/Media/shots.mjs` | Not a test: takes the screenshots of the website and of the documents from the running game |
 | Registries | `python ../Tools/Validation/registries.py` | References and shop fronts: fields, classes, dates; writes both pages |
 | Benchmark | `node ../Tools/Validation/benchmark.mjs` | Logic time per frame, draw calls and memory on four routes |
 | World | `python ../Tools/Validation/validate_world.py` | Geography against its sources |
