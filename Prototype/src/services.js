@@ -97,7 +97,11 @@ export const serviceMixin = {
   },
   lightFire(C) {
     const x = this.x; this.fire_ = C; if (C.kind === 1) { const q = x.roadside(C.x, C.z); C.x = q.x; C.z = q.z; C.y = groundHeight(q.x, q.z); this.burnt = { x: q.x, z: q.z, y: C.y, yaw: q.yaw, pitch: 0, roll: 0, type: 1, color: K('#1b1a19'), v: 0, parked: 1, gone: 0, fixed: 1 }; } const n = C.kind === 2 ? 9 : 5; for (let i = 0; i < n; i++) { const a = i * 2.4, r = C.kind === 2 ? .8 + Math.sqrt(i) * .9 : C.kind === 1 ? .5 + i * .2 : .2 + i * .1, X = C.x + Math.sin(a) * r, Z = C.z + Math.cos(a) * r; C.spots.push([X, groundHeight(X, Z) + [1.0, .95, .02][C.kind], Z]); }
-    if (C.kind === 0) { if (!this.binMesh) { this.binMesh = new THREE.Mesh(new Mesher().box('#2f4a3a', 0, .62, 0, 1.5, 1.05, .95).box('#1c1d1c', 0, 1.16, 0, 1.54, .08, 1).box('#1a1a1a', -.6, .06, 0, .16, .14, .8).box('#1a1a1a', .6, .06, 0, .16, .14, .8).build(), new THREE.MeshStandardMaterial({ vertexColors: true, roughness: .8 })); this.binMesh.castShadow = true; x.scene.add(this.binMesh); } this.binMesh.position.set(C.x, C.y, C.z); this.binMesh.rotation.y = C.yaw + Math.PI / 2; this.binMesh.visible = true; }
+    if (C.kind === 0) this.showBin([C.x, C.y, C.z, C.yaw]);
+  },
+  /** The rubbish container that burns, in a job or in a street event. */
+  showBin([bx, by, bz, yaw]) {
+    { const C = { x: bx, y: by, z: bz, yaw }, x = this.x; if (!this.binMesh) { this.binMesh = new THREE.Mesh(new Mesher().box('#2f4a3a', 0, .62, 0, 1.5, 1.05, .95).box('#1c1d1c', 0, 1.16, 0, 1.54, .08, 1).box('#1a1a1a', -.6, .06, 0, .16, .14, .8).box('#1a1a1a', .6, .06, 0, .16, .14, .8).build(), new THREE.MeshStandardMaterial({ vertexColors: true, roughness: .8 })); this.binMesh.castShadow = true; x.scene.add(this.binMesh); } this.binMesh.position.set(C.x, C.y, C.z); this.binMesh.rotation.y = C.yaw + Math.PI / 2; this.binMesh.visible = true; }
   },
 
   // ---- buses --------------------------------------------------------------------------------------------------------------
@@ -133,6 +137,6 @@ export const serviceMixin = {
   nearCoaches() { const P = this.x.P, F = this.x.G.inside ? this.x.G.door : P; return this.coaches.filter(b => b.y && Math.hypot(b.x - F.x, b.z - F.z) < 330); },
   /** Traffic cones of the roadside incident. */
   drawCones() { const I = this.patrol.incident; if (!this.cones) { const m = new Mesher().box('#1c1e20', 0, .02, 0, .4, .04, .4).cyl('#e2622a', 0, .04, 0, .15, .1, .24, 14).cyl('#f2f1ea', 0, .28, 0, .1, .075, .14, 14).cyl('#e2622a', 0, .42, 0, .075, .03, .26, 14); this.cones = new THREE.InstancedMesh(m.build(), new THREE.MeshStandardMaterial({ vertexColors: true, roughness: .7 }), 8); this.cones.frustumCulled = false; this.cones.castShadow = true; this.cones.count = 0; this.x.scene.add(this.cones); } if (I === this.coneFor) return; this.coneFor = I; const M = new THREE.Matrix4(); this.cones.count = I ? I.cones.length : 0; if (I) I.cones.forEach((c, i) => this.cones.setMatrixAt(i, M.makeTranslation(...c))); this.cones.instanceMatrix.needsUpdate = true; },
-  drawServices(cars, t) { this.drawCones(); for (const b of this.nearCoaches()) cars.add(b, this.x.sky().night > .25); if (this.burnt) cars.add(this.burnt, false); this.fx.draw(this.fire_, t, this.spray); },
+  drawServices(cars, t) { this.drawCones(); for (const b of this.nearCoaches()) cars.add(b, this.x.sky().night > .25); if (this.burnt) cars.add(this.burnt, false); { const E = this.fire_ ? null : this.events.list.find(e => e.fire || e.jet); this.fx.draw(this.fire_ || E?.fire, t, this.spray || E?.jet); const b = this.events.list.find(e => e.bin); if (b && !this.fire_) this.showBin(b.bin); else if (!this.fire_ && this.binMesh) this.binMesh.visible = false; } },
 };
 void paintFor; void look; void nearestEdge;
