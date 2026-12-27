@@ -1,5 +1,5 @@
-// Street name plates on the corner buildings. The names are those of the street registry (OpenStreetMap and CartoCiudad); the plate is a plain enamelled one drawn here,
-// because no open source shows the local model. Only the plates near the player exist: their places are worked out when somebody comes near and kept afterwards.
+// Street name plates on the corner buildings. The names are those of the street registry (OpenStreetMap and CartoCiudad); the plate follows the municipal model of the
+// owner's photograph M0135: dark navy with a thin white rim and white letters. The coat of arms it carries is left out. Only the plates near the player exist: their places are worked out when somebody comes near and kept afterwards.
 import * as THREE from 'three';
 import { groundHeight, edgePoint, edgesAround } from './data.js';
 const N = 32, CW = 256, CH = 128, COLS = 4, W = .62, H = .31, REACH = 62;
@@ -7,7 +7,7 @@ const KINDS = ['Calle', 'Avenida', 'Plaza', 'Paseo', 'Travesía', 'Ronda', 'Carr
 /** 'Calle de la Copa' -> ['CALLE', 'DE LA COPA']. Names without a known type go on one line. */
 export function lines(name) { const k = KINDS.find(k => name.toLowerCase().startsWith(k.toLowerCase() + ' ')); return k ? [k.toLocaleUpperCase('es'), name.slice(k.length + 1).toLocaleUpperCase('es')] : ['', name.toLocaleUpperCase('es')]; }
 export const townOf = (x, z) => Math.hypot(x - 2500, z + 4450) < 1500 ? 'argamasilla' : 'puertollano';
-const LOOK = { puertollano: { bg: '#1c4f8f', fg: '#ffffff', rim: '#ffffff' }, argamasilla: { bg: '#f3f0e6', fg: '#1d3f78', rim: '#1d3f78' } };
+const LOOK = { puertollano: { bg: '#17203f', fg: '#ffffff', rim: '#ffffff' }, argamasilla: { bg: '#f3f0e6', fg: '#1d3f78', rim: '#1d3f78' } };
 export class Plaques {
   constructor(world, scene) {
     this.W = world; this.done = new Map(); this.t = 0; this.slots = Array.from({ length: N }, () => null); const c = this.c = document.createElement('canvas'); c.width = CW * COLS; c.height = CH * N / COLS; this.x = c.getContext('2d'); this.tex = new THREE.CanvasTexture(c); this.tex.colorSpace = THREE.SRGBColorSpace; this.tex.anisotropy = 8;
