@@ -12,6 +12,12 @@ export const blocked = c => c.active ? 'here' : c.room ? 'inside' : c.car ? 'car
 
 // [what the ear catches, readable version, readable English]. The first is what she really shouts, run together.
 const RAP = {
+  keys: [
+    ['¡Toma-toma-las-llaves-que-no-frena-raro-frena-normal-pero-yo-freno-raro!', '¡Toma las llaves! El coche frena bien. La que frena raro soy yo.', 'Here, the keys! It brakes fine. I am the one who brakes oddly.'],
+    ['¡Entero-entero-te-lo-traigo-entero-y-con-un-pájaro-en-cada-pie!', '¡Te lo traigo entero! Y he conducido con las zapatillas puestas.', 'Here it is, in one piece! And I drove in my slippers.'],
+    ['¡He-venido-por-lo-corto-que-era-lo-largo-pero-con-ganas-aquí-están-las-llaves!', '¡He venido por el atajo, que era más largo! Aquí tienes las llaves.', 'I took the shortcut, which was longer! Here are your keys.'],
+    ['¡No-he-tocado-la-radio-bueno-un-poco-bueno-todo-el-rato-toma!', '¡No he tocado la radio! Bueno, un poco. Toma las llaves.', 'I did not touch the radio! Well, a bit. Here are the keys.']
+  ],
   hello: [
     ['¡Ay-ay-ay-que-te-estaba-buscando-que-llevo-tres-calles-y-un-susto-y-una-señora-que-no-eras-tú!', '¡Te estaba buscando! He recorrido tres calles y he saludado a una señora que no eras tú.', 'I was looking for you! Three streets, and I waved at a lady who was not you.'],
     ['¡Menos-mal-menos-mal-que-me-he-dejado-el-fuego-no-el-fuego-no-la-cabeza-bueno-escucha!', '¡Menos mal que apareces! Creí que me había dejado el fuego puesto, pero era la cabeza. Escucha.', 'Thank goodness! I thought I had left the stove on, but it was my head. Listen.'],
@@ -75,6 +81,7 @@ export class Lika {
     if (!this.a) { if ((this.next -= dt) < 0) { this.next = 150 + Math.random() * 210; if (!this.inMission() && G.hour > 7.5 && G.hour < 23 && !this.s.law.level && !this.s.jail && !P.car) { if (this.spawn(35, 85, 'stroll')) G.lika.seen++; } } return; }
     const a = this.a, d = Math.hypot(P.x - a.x, P.z - a.z); a.t += dt; a.gab = Math.max(0, (a.gab || 0) - dt); const ox = a.x, oz = a.z;
     if (a.mode === 'come') { if (P.car || d > 140) a.mode = 'stroll'; else if (d < 2.3) this.meet(); else this.go(P.x, P.z, d > 9 ? 5.4 : 3.6, dt); if (a.t > 40 && a.mode === 'come') { a.mode = 'leave'; a.t = 0; } }
+    else if (a.mode === 'keys') { const c = this.s.delivery.car; if (!a.said) { a.said = 1; this.talk([this.line('keys')]); } this.s.move(a, d < 14 ? Math.atan2(P.x - a.x, P.z - a.z) : a.yaw, 0, dt); a.wave = d < 14 && a.t > 1 ? 1 : 0; if (c) c.door = Math.max(0, 1 - Math.max(0, a.t - .5) * 2.2); if (a.t > 4.6 && !a.gab || a.t > 9) { if (c) c.door = 0; a.wave = 0; a.mode = 'leave'; a.t = 0; } }
     else if (a.mode === 'talk') { this.s.move(a, Math.atan2(P.x - a.x, P.z - a.z) + Math.sin(a.t * 5) * .12, 0, dt); if (a.t > 60 && !a.gab || d > 25) { a.mode = 'leave'; a.t = 0; } }
     else if (a.mode === 'leave' || a.mode === 'stroll') {
       const v = a.mode === 'leave' ? 5.2 : a.pause > 0 ? 0 : 3.9; if (a.pause > 0) { a.pause -= dt; this.s.move(a, a.yaw + Math.sin(a.t * 3) * dt * 2, 0, dt); } else { a.s += a.dir * v * dt; const C = x.crowd(); if (a.s < 0 || a.s > a.e.len) { const n = a.dir > 0 ? a.e.b : a.e.a, l = (C.out.get(n) || []).filter(([e]) => e !== a.e); if (!l.length) { a.dir *= -1; a.s = clamp(a.s, 0, a.e.len); } else { const [e, dr] = l.reduce((b, c) => { const m = c[0], q = edgePoint(m, c[1] > 0 ? m.len : 0, 1, 0, {}), r = Math.hypot(q.x - P.x, q.z - P.z) * (a.mode === 'leave' ? 1 : -.2) + Math.random() * 40; return !b || r > b[2] ? [...c, r] : b; }, null); a.e = e; a.dir = dr; a.s = dr > 0 ? 0 : e.len; if (a.mode === 'stroll' && Math.random() < .35) a.pause = 2 + Math.random() * 3; } } const q = edgePoint(a.e, a.s, 1, C.side(a.e, a.k), {}); this.go(q.x, q.z, v, dt); }
