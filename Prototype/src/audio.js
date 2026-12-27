@@ -1,6 +1,7 @@
 // All sound is synthesised at runtime. Seven buses with their own volume feed one limiter.
 import { EngineVoice, voiceOf } from './engine.js';
 import { clamp } from './data.js';
+import { Sirens, impact } from './sounds.js';
 import { STATIONS, TALK, LEVEL, Band, onAir, score } from './radio.js';
 export { STATIONS };
 export const BUSES = ['master', 'music', 'radio', 'vehicle', 'ambience', 'dialogue', 'interface'];
@@ -13,7 +14,7 @@ export class Audio {
     this.b = {}; for (const k of BUSES) { const g = this.b[k] = A.createGain(); g.gain.value = this.vols[k]; } for (const k of BUSES.slice(1)) this.b[k].connect(this.b.master); this.b.master.connect(lim); const V = this.b.vehicle, X = this.b.ambience; this.m = X;
     const nb = A.createBuffer(1, A.sampleRate * 2, A.sampleRate), d = nb.getChannelData(0); let b = 0; for (let i = 0; i < d.length; i++) { const w = Math.random() * 2 - 1; b = b * .96 + w * .04; d[i] = w * .35 + b * 2.2; } this.nb = nb; const noise = (type, f, q, to) => { const s = A.createBufferSource(); s.buffer = nb; s.loop = true; const fl = A.createBiquadFilter(); fl.type = type; fl.frequency.value = f; fl.Q.value = q; const g = A.createGain(); g.gain.value = 0; s.connect(fl).connect(g).connect(to); s.start(); return { g: g.gain, f: fl.frequency }; };
     this.wind = noise('lowpass', 380, .5, X); this.tyre = noise('bandpass', 900, .7, V); this.squeal = noise('bandpass', 2100, 9, V); this.rain = noise('highpass', 2600, .4, X); this.city = noise('lowpass', 170, .6, X);
-    this.eng = new EngineVoice(A, V, nb); this.eng.set('sedan'); this.eng.crack = ms => setTimeout(() => this.burst(170 + Math.random() * 90, .07, .28, .8, 'vehicle'), ms); this.near = [0, 1, 2].map(() => new EngineVoice(A, V, nb));
+    this.sir = new Sirens(A, V); this.eng = new EngineVoice(A, V, nb); this.eng.set('sedan'); this.eng.crack = ms => setTimeout(() => this.burst(170 + Math.random() * 90, .07, .28, .8, 'vehicle'), ms); this.near = [0, 1, 2].map(() => new EngineVoice(A, V, nb));
     // The clock of the broadcast is wall time, so stations keep going while nobody listens.
     this.epoch = Date.now() / 1000 % 1e5 - A.currentTime; this.nextBird = 2; this.tune(this.station, this.rOn);
   }
@@ -21,6 +22,10 @@ export class Audio {
   tone(f, t, dur, g, type = 'sine', out = this.b.interface, glide) { const A = this.c, o = A.createOscillator(), q = A.createGain(); o.type = type; o.frequency.setValueAtTime(f, t); if (glide) o.frequency.exponentialRampToValueAtTime(glide, t + dur); q.gain.setValueAtTime(0, t); q.gain.linearRampToValueAtTime(g, t + .008); q.gain.exponentialRampToValueAtTime(.0001, t + dur); o.connect(q).connect(out); o.start(t); o.stop(t + dur + .05); }
   burst(f, dur, g, q = 1, bus = 'ambience') { if (!this.on) return; const A = this.c, s = A.createBufferSource(), fl = A.createBiquadFilter(), v = A.createGain(), t = A.currentTime; s.buffer = this.nb; fl.type = 'bandpass'; fl.frequency.value = f; fl.Q.value = q; v.gain.setValueAtTime(g, t); v.gain.exponentialRampToValueAtTime(.0001, t + dur); s.connect(fl).connect(v).connect(this.b[bus]); s.start(t, Math.random()); s.stop(t + dur); }
   step(hard) { this.burst(hard ? 900 + Math.random() * 500 : 420, .09, .32, .8); }
+  /** Sirens of the vehicles about, each with its own signal, place and distance. */
+  sirens(dt, list, ear, shut) { if (this.on) this.sir.update(dt, list, ear, shut); }
+  /** Something hit by something: kind is the material (sounds.js). d: distance. The same thing does not sound twice in a row. */
+  impact(kind, v, d = 0, pan = 0) { if (!this.on) return; const t = this.c.currentTime, k = kind + (d | 0); if (this.last === k && t - this.lastT < .11) return; this.last = k; this.lastT = t; this.hits = (this.hits || 0) + 1; this.hitKind = kind; impact(this.c, this.b.vehicle, this.nb, kind, v, d, pan); }
   crash(v) { this.burst(500, .35, clamp(v * .12, .15, 1.2), .5, 'vehicle'); this.burst(2600, .22, clamp(v * .06, .05, .6), .8, 'vehicle'); }
   /**
    * A voice made here, with no recording: vowels are two filtered bands over a buzzing source, consonants are short breaths. It reads the vowels of the line it is given,

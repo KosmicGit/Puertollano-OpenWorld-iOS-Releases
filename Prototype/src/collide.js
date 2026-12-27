@@ -25,12 +25,12 @@ export function resolve(p, r, y, height, circles = true) {
       if (y > s.y1 - .35 || y + height < s.y0) continue;
       const dx = s.bx - s.ax, dz = s.bz - s.az, t = clamp(((p.x - s.ax) * dx + (p.z - s.az) * dz) / (dx * dx + dz * dz || 1), 0, 1);
       const nx = p.x - s.ax - dx * t, nz = p.z - s.az - dz * t, d = Math.hypot(nx, nz);
-      if (d < r && d > 1e-5) { const q = (r - d) / d; p.x += nx * q; p.z += nz * q; hit = hit || { x: 0, z: 0, d: 0 }; hit.x += nx / d; hit.z += nz / d; hit.d = Math.max(hit.d, r - d); }
+      if (d < r && d > 1e-5) { const q = (r - d) / d; p.x += nx * q; p.z += nz * q; hit = hit || { x: 0, z: 0, d: 0 }; hit.x += nx / d; hit.z += nz / d; if (r - d >= hit.d) hit.m = s.mat || (s.y1 - s.y0 < 2.35 && s.y1 - y < 1.7 ? 'rail' : 'wall'); hit.d = Math.max(hit.d, r - d); }
     }
     if (circles) for (let i = Math.floor((p.x - r - 2) / C); i <= Math.floor((p.x + r + 2) / C); i++) for (let j = Math.floor((p.z - r - 2) / C); j <= Math.floor((p.z + r + 2) / C); j++) {
       const l = hashC.get(key(i, j)); if (l) for (const c of l) {
         if (c.off || y > c.y1 || y + height < c.y0) continue; const nx = p.x - c.x, nz = p.z - c.z, d = Math.hypot(nx, nz), R = r + c.r;
-        if (d < R && d > 1e-5) { const q = (R - d) / d; p.x += nx * q; p.z += nz * q; hit = hit || { x: 0, z: 0, d: 0 }; hit.x += nx / d; hit.z += nz / d; hit.d = Math.max(hit.d, R - d); }
+        if (d < R && d > 1e-5) { const q = (R - d) / d; p.x += nx * q; p.z += nz * q; hit = hit || { x: 0, z: 0, d: 0 }; hit.x += nx / d; hit.z += nz / d; if (R - d >= hit.d) hit.m = c.mat || (c.y1 - c.y0 > 3 && c.r > .13 ? 'wood' : c.r < .2 ? 'post' : 'plastic'); hit.d = Math.max(hit.d, R - d); }
       }
     }
   }
