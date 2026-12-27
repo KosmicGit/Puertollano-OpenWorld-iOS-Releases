@@ -1,10 +1,10 @@
 {
- "generated": "2026-12-26T06:58:31.528Z",
+ "generated": "2026-12-27T03:01:10.837Z",
  "tool": "Tests/placement.mjs",
  "frame": "metres, +X east, -Z north, origin E403713 N4282700 EPSG:25830",
  "surface": {
   "n": 368280,
-  "bad": 33,
+  "bad": 35,
   "worst": 1.71,
   "byStreet": {
    "2550": 5,
@@ -14,8 +14,9 @@
    "Calle Conde Valmaseda": 3,
    "Calle Estación": 1,
    "Calle las Cruces": 4,
+   "Carretera Puertollano - Ciudad Real": 3,
+   "Carretera Córdoba a Tarragona por Cuenca": 1,
    "PT-10": 6,
-   "Carretera Puertollano - Ciudad Real": 2,
    "CM-4134": 2
   },
   "ex": [
@@ -89,7 +90,7 @@
     "Calle Estación",
     -517,
     27,
-    0.41
+    0.42
    ]
   ]
  },
@@ -156,7 +157,7 @@
    "length": 19.8,
    "style": "generic",
    "under": "class 10",
-   "clearance": 2.6,
+   "clearance": 3.4,
    "source": "OpenStreetMap"
   },
   {
@@ -252,7 +253,7 @@
    "length": 26.8,
    "style": "generic",
    "under": "Calle Estación",
-   "clearance": 6,
+   "clearance": 2.5,
    "source": "OpenStreetMap"
   },
   {
@@ -791,8 +792,8 @@
    "z": -215,
    "length": 22.3,
    "style": "generic",
-   "under": "class 10",
-   "clearance": 2.7,
+   "under": "class 6",
+   "clearance": 4.7,
    "source": "OpenStreetMap"
   },
   {
@@ -1494,6 +1495,24 @@
    "note": "P02"
   },
   {
+   "name": "Helados Romero (Avenida Primero de Mayo, 1)",
+   "x": 80,
+   "z": 102,
+   "fidelity": "REFERENCE_BASED",
+   "note": {
+    "d": 3.4
+   }
+  },
+  {
+   "name": "Havana Restaurante (Paseo de San Gregorio)",
+   "x": 4,
+   "z": -42,
+   "fidelity": "REFERENCE_BASED",
+   "note": {
+    "d": 0.9
+   }
+  },
+  {
    "name": "Nakama (Calle Vía Crucis, 19)",
    "x": -56,
    "z": 381,
@@ -1697,6 +1716,34 @@
    "z": -368,
    "fidelity": "REFERENCE_BASED",
    "note": "school photographs, Catastro, PNOA"
+  },
+  {
+   "name": "Plaza del Minero",
+   "x": -532,
+   "z": 4,
+   "fidelity": "PARTIALLY_RECONSTRUCTED",
+   "note": "PNOA outline; monument is an original design"
+  },
+  {
+   "name": "Zona canina",
+   "x": -558,
+   "z": -290,
+   "fidelity": "PARTIALLY_RECONSTRUCTED",
+   "note": "planted triangle from PNOA; position from the report"
+  },
+  {
+   "name": "Piscinas municipales María Luisa Cabañero",
+   "x": -20,
+   "z": -520,
+   "fidelity": "PARTIALLY_RECONSTRUCTED",
+   "note": "OpenStreetMap, PNOA"
+  },
+  {
+   "name": "Pasaje Edificio Tauro",
+   "x": 90,
+   "z": 77,
+   "fidelity": "PARTIALLY_RECONSTRUCTED",
+   "note": "OpenStreetMap way 779355954; finishes not verified"
   }
  ],
  "routes": [
@@ -1791,20 +1838,21 @@
   "ex": []
  },
  "totals": {
-  "buildings": 43929,
+  "buildings": 43932,
   "trees": 60994,
   "stops": 134,
   "roundabouts": 49
  },
  "counts": {
-  "override": 108,
+  "override": 123,
   "false_bridge": 16,
   "stop_duplicate": 111,
   "stop_moved": 47,
-  "crossing_removed": 57,
-  "sign_no_room": 283,
-  "sign_duplicate": 100,
-  "tree_removed": 1309,
+  "crossing_moved": 138,
+  "crossing_removed": 56,
+  "sign_no_room": 270,
+  "sign_duplicate": 101,
+  "tree_removed": 1310,
   "gate_opened": 12,
   "furniture_moved": 5
  },
@@ -3145,6 +3193,13 @@
  "overrides": [
   {
    "kind": "override",
+   "id": "POOLS-HALL",
+   "x": 25.9,
+   "z": -546.3,
+   "what": "One flat block. The aerial photograph shows a long low building with a dark roof and a large hall with a light blue metal roof beside it"
+  },
+  {
+   "kind": "override",
    "id": "STADIUM",
    "x": 1583.2,
    "z": 521.2,
@@ -3212,6 +3267,48 @@
    "x": -505.6,
    "z": -2034.9,
    "what": "One low block. The aerial photograph shows two parallel bars with a gap between them and an entrance court towards the avenue"
+  },
+  {
+   "kind": "override",
+   "id": "TOWN-HALL-SQUARE-GAP",
+   "x": -318.7,
+   "z": 81.9,
+   "what": "Owner report of 2026-12-27: empty gap between the houses and the museum. The PNOA aerial photograph shows a building with a tiled roof there that the cadastral outlines do not have. Height and front are not verified"
+  },
+  {
+   "kind": "override",
+   "id": "PASEO-CHURCH-NO-BAYS",
+   "x": -193.3,
+   "z": -646.7,
+   "what": "Owner report of 2026-12-27: parking bays that do not exist beside the church roundabout"
+  },
+  {
+   "kind": "override",
+   "id": "PASEO-CHURCH-NO-BAYS",
+   "x": -193.5,
+   "z": -694.5,
+   "what": "Owner report of 2026-12-27: parking bays that do not exist beside the church roundabout"
+  },
+  {
+   "kind": "override",
+   "id": "PASEO-CHURCH-NO-BAYS",
+   "x": -201.9,
+   "z": -696.1,
+   "what": "Owner report of 2026-12-27: parking bays that do not exist beside the church roundabout"
+  },
+  {
+   "kind": "override",
+   "id": "PASEO-CHURCH-NO-BAYS",
+   "x": -198.3,
+   "z": -659,
+   "what": "Owner report of 2026-12-27: parking bays that do not exist beside the church roundabout"
+  },
+  {
+   "kind": "override",
+   "id": "PASEO-CHURCH-NO-BAYS",
+   "x": -190.7,
+   "z": -713.4,
+   "what": "Owner report of 2026-12-27: parking bays that do not exist beside the church roundabout"
   },
   {
    "kind": "override",
@@ -3852,10 +3949,66 @@
   },
   {
    "kind": "override",
+   "id": "EVEN-2372",
+   "x": -517.2,
+   "z": -298.1,
+   "what": "Owner reports of 2026-12-27: the way down to the underpass is a ramp with a steady slope; the 5 m grid had broken it into steps and holes"
+  },
+  {
+   "kind": "override",
+   "id": "EVEN-4268",
+   "x": -447.4,
+   "z": -202.9,
+   "what": "Owner report of 2026-12-27: exit of the underpass level with the footway beside the road"
+  },
+  {
+   "kind": "override",
    "id": "PASEO-CHURCH-ROUNDABOUT",
    "x": -170,
    "z": -745,
    "what": "Owner report: sharp drops and vertical steps in the ground around the roundabout by the church (2736 points, up to 4.47 m)"
+  },
+  {
+   "kind": "override",
+   "id": "CHURCH-ROUNDABOUT-ROADS",
+   "x": -205,
+   "z": -725,
+   "what": "Owner report of 2026-12-27: carriageways that meet at the roundabout had different heights and ripples (up to 3.82 m)"
+  },
+  {
+   "kind": "override",
+   "id": "POOLS",
+   "x": -15.6,
+   "z": -517.7,
+   "what": "Municipal pools of Calle de la Copa: outlines from OpenStreetMap ways 154773168, 154773175 and 785620374, level read from the 5 m elevation model"
+  },
+  {
+   "kind": "override",
+   "id": "COURT-A",
+   "x": 59.5,
+   "z": -550.5,
+   "what": "Tennis court of the municipal sports ground, OpenStreetMap and PNOA"
+  },
+  {
+   "kind": "override",
+   "id": "COURT-B",
+   "x": 61.5,
+   "z": -502.9,
+   "what": "Tennis court of the municipal sports ground, OpenStreetMap and PNOA"
+  },
+  {
+   "kind": "override",
+   "id": "COURT-C",
+   "x": 75,
+   "z": -454,
+   "what": "Tennis court of the municipal sports ground, OpenStreetMap and PNOA"
+  },
+  {
+   "kind": "override",
+   "id": "COURT-D",
+   "x": 33.8,
+   "z": -437.5,
+   "what": "Tennis court of the municipal sports ground, OpenStreetMap and PNOA"
   },
   {
    "kind": "override",
@@ -3907,7 +4060,7 @@
    "info": {
     "nt": 60994,
     "nl": 9760,
-    "ns": 2645,
+    "ns": 2659,
     "trees": 0,
     "lamps": 0,
     "signs": 0,
@@ -3926,8 +4079,8 @@
    "name": "Parking bays keep clear of junctions, roundabouts and pedestrian streets",
    "ok": true,
    "info": {
-    "n": 8042,
-    "lot": 3092,
+    "n": 8031,
+    "lot": 3107,
     "junction": 0,
     "ring": 0,
     "ped": 0,
@@ -3948,7 +4101,7 @@
    "ok": true,
    "info": {
     "n": 368280,
-    "bad": 33,
+    "bad": 35,
     "worst": 1.71,
     "byStreet": {
      "2550": 5,
@@ -3958,8 +4111,9 @@
      "Calle Conde Valmaseda": 3,
      "Calle Estación": 1,
      "Calle las Cruces": 4,
+     "Carretera Puertollano - Ciudad Real": 3,
+     "Carretera Córdoba a Tarragona por Cuenca": 1,
      "PT-10": 6,
-     "Carretera Puertollano - Ciudad Real": 2,
      "CM-4134": 2
     },
     "ex": [
@@ -4033,7 +4187,7 @@
       "Calle Estación",
       -517,
       27,
-      0.41
+      0.42
      ]
     ]
    }
@@ -4056,13 +4210,6 @@
      "RED-BRIDGE"
     ],
     "low": [
-     [
-      "BR-005",
-      -453,
-      -209,
-      2.6,
-      "class 10"
-     ],
      [
       "BR-006",
       -539,
@@ -4089,13 +4236,6 @@
       -470,
       -218,
       2.5,
-      "class 10"
-     ],
-     [
-      "BR-058",
-      -462,
-      -215,
-      2.7,
       "class 10"
      ],
      [
@@ -4545,6 +4685,24 @@
      "note": "P02"
     },
     {
+     "name": "Helados Romero (Avenida Primero de Mayo, 1)",
+     "x": 80,
+     "z": 102,
+     "fidelity": "REFERENCE_BASED",
+     "note": {
+      "d": 3.4
+     }
+    },
+    {
+     "name": "Havana Restaurante (Paseo de San Gregorio)",
+     "x": 4,
+     "z": -42,
+     "fidelity": "REFERENCE_BASED",
+     "note": {
+      "d": 0.9
+     }
+    },
+    {
      "name": "Nakama (Calle Vía Crucis, 19)",
      "x": -56,
      "z": 381,
@@ -4748,6 +4906,34 @@
      "z": -368,
      "fidelity": "REFERENCE_BASED",
      "note": "school photographs, Catastro, PNOA"
+    },
+    {
+     "name": "Plaza del Minero",
+     "x": -532,
+     "z": 4,
+     "fidelity": "PARTIALLY_RECONSTRUCTED",
+     "note": "PNOA outline; monument is an original design"
+    },
+    {
+     "name": "Zona canina",
+     "x": -558,
+     "z": -290,
+     "fidelity": "PARTIALLY_RECONSTRUCTED",
+     "note": "planted triangle from PNOA; position from the report"
+    },
+    {
+     "name": "Piscinas municipales María Luisa Cabañero",
+     "x": -20,
+     "z": -520,
+     "fidelity": "PARTIALLY_RECONSTRUCTED",
+     "note": "OpenStreetMap, PNOA"
+    },
+    {
+     "name": "Pasaje Edificio Tauro",
+     "x": 90,
+     "z": 77,
+     "fidelity": "PARTIALLY_RECONSTRUCTED",
+     "note": "OpenStreetMap way 779355954; finishes not verified"
     }
    ]
   },

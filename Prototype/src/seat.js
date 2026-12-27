@@ -12,23 +12,30 @@ export function places(type) {
   if (!D) return { front: 1, door: [-(T.W / 2 + .55), T.L / 2 - .95], seat: [T.W * .2, T.L / 2 - 1.1, .55], handle: [-(T.W / 2 + .02), T.L / 2 - .7, 1.15] };
   const sill = T.wr * .62 + .09; return { door: [T.W / 2 + .6, D.z0 + .1], seat: [T.W * .21, D.z0 + .34, sill - .22], sill, handle: [T.W / 2 + .03, D.z0 + .13, T.belt - .1], hinge: [D.x, D.z1] };
 }
+/** The same places on the passenger's side. */
+export const across = L => { const f = ([a, ...r]) => [-a, ...r]; return { ...L, right: 1, door: f(L.door), seat: f(L.seat), handle: f(L.handle), hinge: f(L.hinge), home: L.seat }; };
 export const world = (c, [l, f]) => ({ x: c.x + Math.cos(c.yaw) * l + Math.sin(c.yaw) * f, z: c.z - Math.sin(c.yaw) * l + Math.cos(c.yaw) * f });
 /** Handle position with the door open by k (0..1). in: the inner side, used to pull it shut from the seat. */
-export function handleAt(L, k, inn = 0) { if (!L.hinge) return L.handle || L.bar; const a = k * SWING, x = L.handle[0] - L.hinge[0] - inn * .1, z = L.handle[1] - L.hinge[1] + inn * .22; return [L.hinge[0] + x * Math.cos(a) - z * Math.sin(a), L.hinge[1] + x * Math.sin(a) + z * Math.cos(a), L.handle[2] - inn * .06]; }
+export function handleAt(L, k, inn = 0) { if (!L.hinge) return L.handle || L.bar; const a = k * SWING * (L.right ? -1 : 1), x = L.handle[0] - L.hinge[0] - inn * .1 * (L.right ? -1 : 1), z = L.handle[1] - L.hinge[1] + inn * .22; return [L.hinge[0] + x * Math.cos(a) - z * Math.sin(a), L.hinge[1] + x * Math.sin(a) + z * Math.cos(a), L.handle[2] - inn * .06]; }
 export class Seat {
   constructor(h) { this.h = h; this.on = null; }                    // h: {P, W, sound(kind), take(c), board(c)}
   /** Free standing room beside the driver's door? */
-  room(c, W) { const p = world(c, places(c.type).door), q = { ...p }; resolve(q, .3, c.y, 1.7); return Math.hypot(q.x - p.x, q.z - p.z) < .35 && Math.abs(surfaceHeight(W, p.x, p.z, c.y + .5) - c.y) < .9; }
-  start(c) { const { P, W } = this.h; if (this.on || !this.room(c, W)) return false; this.on = { m: 'in', s: 0, t: 0, c, L: places(c.type) }; return true; }
-  leave(c) { const { P, W } = this.h; if (this.on || !this.room(c, W)) return false; this.on = { m: 'out', s: 0, t: 0, c, L: places(c.type) }; P.v = 0; return true; }
-  stop() { if (this.on) this.on.c.door = 0; this.on = null; this.h.P.pose = null; }
+  room(c, W, L = places(c.type)) { const p = world(c, L.door), q = { ...p }; resolve(q, .3, c.y, 1.7); return Math.hypot(q.x - p.x, q.z - p.z) < .35 && Math.abs(surfaceHeight(W, p.x, p.z, c.y + .5) - c.y) < .9; }
+  start(c) { const { P, W } = this.h; if (this.on) return false; const L = this.pick(c, (P.x - c.x) * Math.cos(c.yaw) - (P.z - c.z) * Math.sin(c.yaw) < -.1); if (!L) return false; this.on = { m: 'in', s: 0, t: 0, c, L }; return true; }
+  leave(c) { const { P } = this.h; if (this.on) return false; const L = this.pick(c, false); if (!L) return false; this.on = { m: 'out', s: L.right ? -1 : 0, t: 0, c, L }; P.v = 0; return true; }
+  /** Which door: the side the player stands on, or the other one when a wall or another car is in the way. */
+  pick(c, right) { const W = this.h.W, L = places(c.type), R = L.hinge ? across(L) : null; for (const q of right && R ? [R, L] : [L, R]) if (q && this.room(c, W, q)) return q; return null; }
+  stop() { if (this.on) this.on.c.door = this.on.c.doorR = 0; this.on = null; this.h.P.pose = null; }
   /** 0 on foot, 1 seated: the camera moves with it. */
-  get blend() { const S = this.on; if (!S) return 0; if (S.m === 'in') return S.s < 2 ? 0 : S.s === 2 ? ease(S.k || 0) : 1; return S.s === 0 ? 1 : S.s === 1 ? 1 - ease(S.k || 0) : 0; }
-  hand(L, c, k, inn, w) { const [l, f, u] = handleAt(L, k, inn), p = world(c, [l, f]); return { [inn || L.front ? 'L' : 'R']: [p.x, c.y + u, p.z], k: w }; }
+  get blend() { const S = this.on; if (!S) return 0; if (S.m === 'in') return S.s < 2 ? 0 : S.s === 2 ? ease(S.k || 0) : 1; return S.s <= 0 ? 1 : S.s === 1 ? 1 - ease(S.k || 0) : 0; }
+  hand(L, c, k, inn, w) { const [l, f, u] = handleAt(L, k, inn), p = world(c, [l, f]); return { [!!(inn || L.front) !== !!L.right ? 'L' : 'R']: [p.x, c.y + u, p.z], k: w }; }
   tick(dt) {
-    const S = this.on, { P, W } = this.h; if (!S) return; const c = S.c, L = S.L, T = TYPES[c.type], side = Math.sign(L.door[0]), door = world(c, L.door), face = c.yaw - Math.PI / 2 * side, ground = () => surfaceHeight(W, P.x, P.z, P.y + .5), turn = (a, r) => { const d = wrapPi(a - P.yaw); P.yaw = wrapPi(P.yaw + clamp(d * Math.min(1, dt * 11), -r * dt, r * dt)); }; S.t += dt;
+    const S = this.on, { P, W } = this.h; if (!S) return; const c = S.c, L = S.L, T = TYPES[c.type], side = Math.sign(L.door[0]), door = world(c, L.door), dk = L.right ? 'doorR' : 'door', face = c.yaw - Math.PI / 2 * side, ground = () => surfaceHeight(W, P.x, P.z, P.y + .5), turn = (a, r) => { const d = wrapPi(a - P.yaw); P.yaw = wrapPi(P.yaw + clamp(d * Math.min(1, dt * 11), -r * dt, r * dt)); }; S.t += dt;
     // Standing place to seat: over the sill, turning to face forward and lowering the head under the roof.
     const step = k => { S.k = k; const e = ease(k), m = [side * (T.W / 2 + .12), lerp(L.door[1], L.seat[1], .75)], q = 1 - e, l = q * q * L.door[0] + 2 * q * e * m[0] + e * e * L.seat[0], f = q * q * L.door[1] + 2 * q * e * m[1] + e * e * L.seat[1], w = world(c, [l, f]); P.x = w.x; P.z = w.z; const g = surfaceHeight(W, door.x, door.z, c.y + .5); P.y = lerp(g, c.y + L.seat[2], ease((k - .2) / .7)); P.yaw = wrapPi(face + wrapPi(c.yaw - face) * ease((k - .12) / .6)); const duck = Math.sin(Math.PI * clamp(k * 1.05, 0, 1)); P.v = 0; P.pose = L.bike ? { ride: { ...rideOf(c, T, S.t), c, w: ease((k - .1) / .9) }, crouch: duck * .1 } : { sit: ease((k - .3) / .6), crouch: duck * (T.roof < 1.6 ? .75 : .4), headPitch: duck * (T.roof < 1.6 ? .35 : .12) }; };
+    // Over the handbrake, from one front seat to the other.
+    const shift = k => { const e = ease(k), q = [lerp(L.seat[0], L.home[0], e), lerp(L.seat[1], L.home[1], e)], w = world(c, q); P.x = w.x; P.z = w.z; P.y = c.y + L.seat[2] - Math.sin(Math.PI * k) * .1; P.yaw = c.yaw; P.v = 0; P.pose = { sit: 1, headPitch: .55 * Math.sin(Math.PI * k), headYaw: .4 * Math.sin(Math.PI * k) }; };
+    if (S.m === 'in' && S.s === 4) { const k = clamp(S.t / .72, 0, 1); shift(k); if (k >= 1) { this.on = null; P.pose = null; this.h.board(c); } return; }
     if (S.m === 'in') {
       if (S.s === 0) {
         // Walk round the corners of the vehicle, slow down on arrival and end up facing the handle.
@@ -37,14 +44,15 @@ export class Seat {
         if (last && d < .05 && Math.abs(wrapPi(face - P.yaw)) < .2 || S.t > 5) { S.s = 1; S.t = 0; S.c = this.h.take(c) || c; P.v = 0; } return;
       }
       if (S.s === 1) {
-        if (L.bike) { S.s = 2; S.t = 0; return; } P.v = 0; turn(face, 6); const k = clamp((S.t - .2) / .42, 0, 1), o = ease(k); if (k > 0 && !S.snd) { S.snd = 1; this.h.sound('open'); } c.door = o; const back = world(c, [L.door[0] + Math.sin(o * Math.PI) * .07 * side, L.door[1] - Math.sin(o * Math.PI) * .14]); P.x += (back.x - P.x) * Math.min(1, dt * 12); P.z += (back.z - P.z) * Math.min(1, dt * 12); P.pose = { reach: this.hand(L, c, o, 0, ease(S.t / .2) * (1 - ease((k - .75) / .25) * .5)) }; if (k >= 1) { S.s = 2; S.t = 0; S.from = { x: P.x - door.x, z: P.z - door.z }; } return;
+        if (L.bike) { S.s = 2; S.t = 0; return; } P.v = 0; turn(face, 6); const k = clamp((S.t - .2) / .42, 0, 1), o = ease(k); if (k > 0 && !S.snd) { S.snd = 1; this.h.sound('open'); } c[dk] = o; const back = world(c, [L.door[0] + Math.sin(o * Math.PI) * .07 * side, L.door[1] - Math.sin(o * Math.PI) * .14]); P.x += (back.x - P.x) * Math.min(1, dt * 12); P.z += (back.z - P.z) * Math.min(1, dt * 12); P.pose = { reach: this.hand(L, c, o, 0, ease(S.t / .2) * (1 - ease((k - .75) / .25) * .5)) }; if (k >= 1) { S.s = 2; S.t = 0; S.from = { x: P.x - door.x, z: P.z - door.z }; } return;
       }
       if (S.s === 2) { const k = clamp(S.t / (L.bike ? .5 : .78), 0, 1); step(k); if (S.from) { const q = 1 - ease(k * 3); P.x += S.from.x * q; P.z += S.from.z * q; } if (!L.bike && !L.front) P.pose.reach = this.hand(L, c, 1, 1, ease((k - .55) / .4)); if (k >= 1) { S.s = 3; S.t = 0; } return; }
-      const k = clamp(S.t / (L.bike ? .05 : .4), 0, 1); step(1); c.door = L.bike ? 0 : 1 - ease(k); if (!L.bike && !L.front) P.pose.reach = this.hand(L, c, c.door, 1, 1 - ease((k - .8) / .2)); if (k >= 1) { c.door = 0; if (!L.bike) this.h.sound('close'); this.on = null; P.pose = null; this.h.board(c); } return;
+      const k = clamp(S.t / (L.bike ? .05 : .4), 0, 1); step(1); c[dk] = L.bike ? 0 : 1 - ease(k); if (!L.bike && !L.front) P.pose.reach = this.hand(L, c, c[dk], 1, 1 - ease((k - .8) / .2)); if (k >= 1) { c[dk] = 0; if (!L.bike) this.h.sound('close'); if (L.right) { S.s = 4; S.t = 0; return; } this.on = null; P.pose = null; this.h.board(c); } return;
     }
-    if (S.s === 0) { step(1); const k = clamp((S.t - .08) / (L.bike ? .05 : .36), 0, 1); if (k > 0 && !S.snd && !L.bike) { S.snd = 1; this.h.sound('open'); } c.door = L.bike ? 0 : ease(k); if (!L.bike && !L.front) P.pose.reach = this.hand(L, c, c.door, 1, ease(S.t / .1)); if (k >= 1) { S.s = 1; S.t = 0; } return; }
+    if (S.s === -1) { shift(1 - clamp(S.t / .7, 0, 1)); if (S.t >= .7) { S.s = 0; S.t = 0; } return; }
+    if (S.s === 0) { step(1); const k = clamp((S.t - .08) / (L.bike ? .05 : .36), 0, 1); if (k > 0 && !S.snd && !L.bike) { S.snd = 1; this.h.sound('open'); } c[dk] = L.bike ? 0 : ease(k); if (!L.bike && !L.front) P.pose.reach = this.hand(L, c, c[dk], 1, ease(S.t / .1)); if (k >= 1) { S.s = 1; S.t = 0; } return; }
     if (S.s === 1) { const k = clamp(S.t / (L.bike ? .45 : .74), 0, 1); step(1 - k); if (k >= 1) { S.s = 2; S.t = 0; P.pose = null; } return; }
     // Outside: push the door shut with the near hand, then hand control back without turning the body round.
-    const k = clamp(S.t / (L.bike ? .05 : .4), 0, 1); c.door = L.bike ? 0 : 1 - ease(k); P.v = 0; P.pose = L.bike ? null : { reach: this.hand(L, c, c.door, 0, Math.sin(Math.PI * clamp(k * 1.1, 0, 1))) }; if (k >= 1) { c.door = 0; if (!L.bike) this.h.sound('close'); this.on = null; P.pose = null; }
+    const k = clamp(S.t / (L.bike ? .05 : .4), 0, 1); c[dk] = L.bike ? 0 : 1 - ease(k); P.v = 0; P.pose = L.bike ? null : { reach: this.hand(L, c, c[dk], 0, Math.sin(Math.PI * clamp(k * 1.1, 0, 1))) }; if (k >= 1) { c[dk] = 0; if (!L.bike) this.h.sound('close'); this.on = null; P.pose = null; }
   }
 }

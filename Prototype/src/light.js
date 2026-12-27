@@ -49,7 +49,7 @@ export class LampField {
     const L = this.spot = new THREE.SpotLight(0xffffff, 0, 26, 1.2, .55, 2); L.color.setRGB(...LED); L.castShadow = true; L.shadow.mapSize.set(1024, 1024); L.shadow.camera.near = .4; L.shadow.camera.far = 24; L.shadow.bias = -.0006; L.shadow.normalBias = .03; L.shadow.radius = 3; L.shadow.autoUpdate = false; scene.add(L, L.target); this.own = null; this.f = 0;
   }
   /** Lamps in a square around a point. */
-  *around(x, z, r) { for (let i = Math.floor((x - r) / 65); i <= Math.floor((x + r) / 65); i++) for (let j = Math.floor((z - r) / 65); j <= Math.floor((z + r) / 65); j++) for (const l of this.cells.get(i * 9973 + j) || []) yield l; }
+  *around(x, z, r) { for (let i = Math.floor((x - r) / 65); i <= Math.floor((x + r) / 65); i++) for (let j = Math.floor((z - r) / 65); j <= Math.floor((z + r) / 65); j++) for (const l of this.cells.get(i * 9973 + j) || []) if (!l.dead) yield l; }
   open(s) { const h = this.hour; return h >= s.open && h < s.close || s.close > 24 && h < s.close - 24; }
   put(n, x, z, y, h, c, i, r) { if (n >= MAX) return n; const a = this.A.array, b = this.B.array, k = n * 4; a[k] = x; a[k + 1] = z; a[k + 2] = y - DATA[4]; a[k + 3] = Math.max(.6, h); b[k] = c[0] * i; b[k + 1] = c[1] * i; b[k + 2] = c[2] * i; b[k + 3] = r; return n + 1; }
   /** moving: [{x, z, y, h, c, i, r}] for this frame. inside switches the whole field off. */

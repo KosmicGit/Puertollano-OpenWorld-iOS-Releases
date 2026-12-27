@@ -50,16 +50,16 @@ function bikeBody(T) {
   else { dark.box('#34383b', 0, .46, .02, .3, .34, .44).bar('#202326', [0, y, -f], [0, .52, -.05], .035).bar('#8c9296', [.14, .3, .2], [.17, .42, -f + .02], .045).box('#25282b', 0, .28, .05, .24, .1, .5); paint.ball(W, 0, k === 3 ? .92 : .86, .16, .2, .68, .82, 1.5).box(W, 0, k === 3 ? .9 : .82, -T.L / 2 + .22, .2, .07, .34, 0, .22).box(W, 0, y + (k === 3 ? .42 : r + .06), f, .12, .035, .4, 0, .12); if (k === 2) paint.box(W, 0, .78, f - .3, .32, .34, .3, 0, -.35).box(W, .15, .52, .12, .03, .34, .52).box(W, -.15, .52, .12, .03, .34, .52); else paint.box(W, 0, .98, f - .28, .22, .26, .06, 0, -.3); }
   if (k !== 3) glass.box([.02, .025, .03], 0, k === 1 ? 1.14 : 1.05, f - .36, .3, .22, .015, 0, -.5); else glass.box([.02, .025, .03], 0, 1.1, f - .3, .16, .05, .015);
   dark.box('#cfd8dc', 0, k === 3 ? 1.0 : .86, f - (k === 1 ? .24 : .15), .16, .11, .05).box('#5e0f0b', 0, .68, -T.L / 2 + .07, .16, .06, .04); lamps.box([1.6, 1.5, 1.25], 0, k === 3 ? 1.0 : .86, f - (k === 1 ? .21 : .12), .13, .09, .03).box([1.1, .03, .02], 0, .68, -T.L / 2 + .045, .14, .045, .02);
-  return { paint: paint.build(), dark: dark.build(), glass: glass.build(), lamps: lamps.build(), door: null };
+  return { paint: paint.build(), dark: dark.build(), glass: glass.build(), lamps: lamps.build(), door: null, doorR: null };
 }
-const PARTSK = ['paint', 'dark', 'glass', 'lamps', 'wheel', 'door'];
+const PARTSK = ['paint', 'dark', 'glass', 'lamps', 'wheel', 'door', 'doorR'];
 export class CarModels {
   constructor(scene, cap = 48) {
     this.scene = scene; this.mats = { paint: new THREE.MeshPhysicalMaterial({ vertexColors: true, roughness: .36, metalness: .25, clearcoat: .85, clearcoatRoughness: .1, side: THREE.DoubleSide }), dark: new THREE.MeshStandardMaterial({ vertexColors: true, roughness: .55, metalness: .1, side: THREE.DoubleSide }), glass: new THREE.MeshStandardMaterial({ vertexColors: true, roughness: .06, metalness: .6, side: THREE.DoubleSide }), lamps: new THREE.MeshBasicMaterial({ vertexColors: true, toneMapped: true, side: THREE.DoubleSide }) };
     this.geo = TYPES.map(T => ({ ...(T.bike ? bikeBody(T) : carBody(T)), wheel: wheelGeo(T.wr, T.bike ? .11 : T.cls === 'bus' ? .28 : .2, T.bike ? 2 : T.cls === 'bus' || T.van ? 1 : 0) })); this.doors = TYPES.map(doorOf); this.peak = 0;
     this.sets = TYPES.map((T, i) => { const o = {}; for (const k of PARTSK) if (this.geo[i][k]) o[k] = this.make(i, k, cap); return o; }); const bg = new THREE.BoxGeometry(.42, .1, .2); this.beacon = new THREE.InstancedMesh(bg, new THREE.MeshBasicMaterial({ toneMapped: false }), 24); this.beacon.frustumCulled = false; this.beacon.count = 0; scene.add(this.beacon);
   }
-  make(i, k, n) { const im = new THREE.InstancedMesh(this.geo[i][k], this.mats[k === 'wheel' ? 'dark' : k === 'door' ? 'paint' : k], n * (k === 'wheel' ? 4 : 1)); im.count = 0; im.frustumCulled = false; im.castShadow = k !== 'lamps' && k !== 'glass' && k !== 'dark'; im.receiveShadow = k !== 'lamps'; im.cap = n; this.scene.add(im); return im; }
+  make(i, k, n) { const im = new THREE.InstancedMesh(this.geo[i][k], this.mats[k === 'wheel' ? 'dark' : k === 'door' || k === 'doorR' ? 'paint' : k], n * (k === 'wheel' ? 4 : 1)); im.count = 0; im.frustumCulled = false; im.castShadow = k !== 'lamps' && k !== 'glass' && k !== 'dark'; im.receiveShadow = k !== 'lamps'; im.cap = n; this.scene.add(im); return im; }
   /** Room for more vehicles of a type. A fixed limit used to drop the last ones, the player's own car among them. */
   grow(i) { const s = this.sets[i]; for (const k in s) { const o = s[k], n = this.make(i, k, o.cap * 2); n.instanceMatrix.array.set(o.instanceMatrix.array); n.count = o.count; if (o.instanceColor) { n.setColorAt(0, BLU); n.instanceColor.array.set(o.instanceColor.array); } this.scene.remove(o); o.dispose(); s[k] = n; } }
   meshes() { return this.all ||= [this.beacon, ...this.sets.flatMap(s => Object.values(s))]; }
@@ -67,7 +67,7 @@ export class CarModels {
   add(c, lights) {
     let s = this.sets[c.type]; const n = s.paint.count; if (n >= s.paint.cap) { this.grow(c.type); s = this.sets[c.type]; } this.drawn++; const T = TYPES[c.type]; M.makeRotationFromEuler(EU.set(c.pitch || 0, c.yaw, c.roll || 0, 'YXZ')).setPosition(c.x, c.y + (c.heave || 0) + (c.lift || 0) + (T.bike && c.roll > 1 ? .12 : 0), c.z);
     for (const k of ['paint', 'dark', 'glass']) { s[k].setMatrixAt(n, M); s[k].count = n + 1; } s.paint.setColorAt(n, c.color); if (lights) { const q = s.lamps.count; s.lamps.setMatrixAt(q, M); s.lamps.count = q + 1; }
-    const D = this.doors[c.type]; if (D && s.door) { M2.makeRotationY(-(c.door || 0) * 1.15).setPosition(D.x, 0, D.z1).premultiply(M); s.door.setMatrixAt(n, M2); s.door.setColorAt(n, c.color); s.door.count = n + 1; }
+    const D = this.doors[c.type]; if (D && s.door) { M2.makeRotationY(-(c.door || 0) * 1.15).setPosition(D.x, 0, D.z1).premultiply(M); s.door.setMatrixAt(n, M2); s.door.setColorAt(n, c.color); s.door.count = n + 1; M2.makeRotationY((c.doorR || 0) * 1.15).setPosition(-D.x, 0, D.z1).premultiply(M); s.doorR.setMatrixAt(n, M2); s.doorR.setColorAt(n, c.color); s.doorR.count = n + 1; }
     if ((T.pol || T.svc) && c.siren) for (const sd of [-1, 1]) { const q = this.beacon.count++; if (q > 22) break; M2.makeTranslation(sd * .34, T.roof + .12, T.pol ? -.55 : T.top[1] - .25).premultiply(M); this.beacon.setMatrixAt(q, M2); this.beacon.setColorAt(q, (Math.floor(performance.now() / 130) + (sd > 0 ? 1 : 0)) % 2 ? BLU : OFF); }
     // Wheels stand on the ground plane; the body moves over them on its springs.
     let G = M; if (!T.bike && c.gp !== undefined) G = MG.makeRotationFromEuler(EU.set(c.gp, c.yaw, c.gr, 'YXZ')).setPosition(c.x, c.y, c.z); const st = clamp(c.steer || 0, -.52, .52);
