@@ -1,9 +1,9 @@
 # Architectural progress
 
-Written by `node Tools/Architecture/registry.mjs` from the world, the reconstruction records and the review records. Every number is counted; nothing is estimated. Version 0.0.3.
+Written by `node Tools/Architecture/registry.mjs` from the world, the reconstruction records and the review records. Every number is counted; nothing is estimated. Version 0.0.5-rc.1.
 
 - Unique buildings: **15983** (8 more entries of the world package have no geometry left, because they repeated a neighbour). Building parts are not counted as buildings.
-- Fronts that face a street: **27481**. Fronts of rebuilt buildings: **164**.
+- Fronts that face a street: **27483**. Fronts of rebuilt buildings: **164**.
 - Buildings rebuilt from references: **33** (0.21 %). Everything else still has a front composed by rules from cadastral data. It is an approximation, not a portrait.
 
 | Class | Buildings | Meaning |
