@@ -57,7 +57,7 @@ export class Fitness {
   constructor(x, sys) { this.x = x; this.sys = sys; this.on = null; this.fx = null; }
   get f() { const G = this.x.G; return G.fitness ||= freshFitness(G.fit); }
   now() { const G = this.x.G; return G.day * 24 + G.hour; }
-  reset(d, old) { this.stop(true); const f = freshFitness(old); this.x.G.fitness = d ? { ...f, ...d, today: { ...f.today, ...d.today }, last: { ...d.last }, pass: { ...d.pass }, hist: [...(d.hist || [])] } : f; }
+  reset(d, old) { this.stop(true); const f = freshFitness(old); this.x.G.fitness = d ? { ...f, ...d, today: { ...f.today, ...d.today }, last: { ...d.last }, ...(d.spar ? { spar: { ...d.spar } } : null), pass: { ...d.pass }, hist: [...(d.hist || [])] } : f; }
   snapshot() { const f = this.f; return JSON.parse(JSON.stringify(f)); }
   effects() { return effects(this.f); }
   slept(h) { recover(this.f, this.now(), h); }
