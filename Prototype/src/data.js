@@ -31,6 +31,8 @@ function path(d) {
 export async function loadWorld(worldB64, demB64, fix = {}) {
   const [wj, dem] = await Promise.all([gunzip(worldB64), gunzip(demB64)]);
   const raw = JSON.parse(new TextDecoder().decode(wj));
+  // Misspelt in the source map.
+  { const fix = t => t?.replace('Gregorío', 'Gregorio'); raw.names = raw.names.map(fix); for (const p of raw.pois) p[0] = fix(p[0]); }
   let p = 0;
   const grid = g => {
     const n = g.nc * g.nr, h = new Float32Array(n);

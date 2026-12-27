@@ -1,0 +1,204 @@
+{
+ "date": "2026-12-27T13:09:54.410Z",
+ "results": [
+  {
+   "name": "Swimming: wade, swim, tire with a crawl, recover afloat and leave by the ladder",
+   "ok": true,
+   "info": {
+    "swim": true,
+    "v": 1.04,
+    "deep": -1.3,
+    "crawl": 1.8,
+    "spent": 25.8,
+    "back": 20.2,
+    "out": 0.14,
+    "pose": null
+   }
+  },
+  {
+   "name": "Swimming: the walls of the pool hold the swimmer, and the shallow end is walked",
+   "ok": true,
+   "info": {
+    "v": 10.29,
+    "inside": true,
+    "stands": true
+   }
+  },
+  {
+   "name": "Water is only where there is water: every pool inside its deck and no patch on a street",
+   "ok": true,
+   "info": {
+    "n": 33074,
+    "wet": 0,
+    "pools": 2
+   }
+  },
+  {
+   "name": "Bicycle: bought, ridden with the legs, braked, parked and kept in the save",
+   "ok": false,
+   "info": {
+    "on": true,
+    "v": 0.1,
+    "w": 0.3,
+    "spent": 32.3,
+    "stop": 0,
+    "off": true,
+    "saved": true,
+    "full": 16
+   }
+  },
+  {
+   "name": "Everybody uses the doors: a crew leaves an ambulance, attends, gets back in and nobody walks through it",
+   "ok": true,
+   "info": {
+    "seen": 1,
+    "doors": 1,
+    "near": 0,
+    "inn": 0,
+    "chair": false,
+    "left": 0,
+    "over": true
+   }
+  },
+  {
+   "name": "Bus: whoever waits gets in by the open door, sits down and the bus goes on",
+   "ok": true,
+   "info": {
+    "on": 3,
+    "leaf": 1,
+    "shut": 0,
+    "seated": 11,
+    "gone": true
+   }
+  },
+  {
+   "name": "Cyclists: one pulls over, gets off, leaves the bicycle and comes back for it",
+   "ok": false,
+   "info": {
+    "parked": 1,
+    "away": 0
+   }
+  },
+  {
+   "name": "Jumping out: a hop at low speed, a fall at high speed and a refusal with no room",
+   "ok": true,
+   "info": [
+    [
+     true,
+     false,
+     0
+    ],
+    [
+     true,
+     true,
+     23
+    ]
+   ]
+  },
+  {
+   "name": "Empty hands: guard with the right button, a push that moves somebody and costs standing, and nothing indoors or seated",
+   "ok": true,
+   "info": {
+    "g": 0.98,
+    "moved": true,
+    "civ": -1.5,
+    "car": null
+   }
+  },
+  {
+   "name": "Sparring: covering and answering wins, standing still loses, and neither the police nor the health bar notice",
+   "ok": true,
+   "info": {
+    "out": [
+     [
+      50,
+      0,
+      32,
+      0
+     ],
+     [
+      0,
+      38,
+      0,
+      38
+     ]
+    ],
+    "k": {
+     "tec": 4,
+     "coo": 0,
+     "def": 3.5,
+     "con": 4.13,
+     "top": 1,
+     "won": 1,
+     "lost": 1,
+     "day": 1,
+     "n": 2
+    },
+    "heat": 0,
+    "hp": 100,
+    "money": 215,
+    "saved": 1
+   }
+  },
+  {
+   "name": "Cats: never inside a wall, and one lets itself be stroked",
+   "ok": true,
+   "info": {
+    "seen": 3,
+    "bad": 0,
+    "pet": true,
+    "done": true,
+    "pose": null
+   }
+  },
+  {
+   "name": "Telephone booths: five on the pavement, found one by one and kept",
+   "ok": true,
+   "info": {
+    "n": 5,
+    "road": 0,
+    "got": 5,
+    "prize": 50,
+    "saved": 5
+   }
+  },
+  {
+   "name": "Accidents and fires: at most one a day, days between two of the same, and away from real shops",
+   "ok": true,
+   "info": {
+    "door": 24,
+    "today": 0,
+    "keep": "{\"fuego\":1,\"bad\":1}",
+    "next": false,
+    "later": true
+   }
+  },
+  {
+   "name": "Sirens and knocks: only with the lights on, and each thing sounds like what it is",
+   "ok": true,
+   "info": {
+    "quiet": 0,
+    "loud": 1,
+    "after": 0,
+    "kind": "wood"
+   }
+  },
+  {
+   "name": "A save of the previous version opens with everything it had",
+   "ok": true,
+   "info": {
+    "money": 321,
+    "done": true,
+    "pride": 0,
+    "booths": 0,
+    "spar": 0,
+    "top": true
+   }
+  },
+  {
+   "name": "No runtime errors",
+   "ok": false,
+   "info": 0
+  }
+ ]
+}

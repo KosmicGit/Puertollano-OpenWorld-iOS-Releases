@@ -1,10 +1,10 @@
 {
- "generated": "2026-12-27T12:48:40.794Z",
+ "generated": "2026-12-27T13:57:18.433Z",
  "tool": "Tests/placement.mjs",
  "frame": "metres, +X east, -Z north, origin E403713 N4282700 EPSG:25830",
  "surface": {
   "n": 368280,
-  "bad": 35,
+  "bad": 34,
   "worst": 1.71,
   "byStreet": {
    "2550": 5,
@@ -14,7 +14,6 @@
    "Calle Conde Valmaseda": 3,
    "Calle las Cruces": 4,
    "Carretera Puertollano - Ciudad Real": 3,
-   "Calle Ancha": 1,
    "Carretera Córdoba a Tarragona por Cuenca": 1,
    "PT-10": 6,
    "CM-4134": 2
@@ -1828,7 +1827,7 @@
   "roundabouts": 49
  },
  "counts": {
-  "override": 130,
+  "override": 132,
   "false_bridge": 16,
   "stop_duplicate": 111,
   "stop_moved": 47,
@@ -4031,6 +4030,20 @@
   },
   {
    "kind": "override",
+   "id": "RED-BRIDGE-FOOT",
+   "x": -543.3,
+   "z": -17.3,
+   "what": "The footway left the slab of the red bridge over a step of 1.7 m"
+  },
+  {
+   "kind": "override",
+   "id": "FOOTWAY-5483",
+   "x": -140.3,
+   "z": -797.8,
+   "what": "Bump of almost a metre across a footway"
+  },
+  {
+   "kind": "override",
    "id": "SAN-SEBASTIAN-CORNER",
    "x": -554.6,
    "z": 29.3,
@@ -4134,7 +4147,7 @@
    "ok": true,
    "info": {
     "n": 368280,
-    "bad": 35,
+    "bad": 34,
     "worst": 1.71,
     "byStreet": {
      "2550": 5,
@@ -4144,7 +4157,6 @@
      "Calle Conde Valmaseda": 3,
      "Calle las Cruces": 4,
      "Carretera Puertollano - Ciudad Real": 3,
-     "Calle Ancha": 1,
      "Carretera Córdoba a Tarragona por Cuenca": 1,
      "PT-10": 6,
      "CM-4134": 2

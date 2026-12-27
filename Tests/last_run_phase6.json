@@ -1,23 +1,17 @@
 {
- "date": "2026-12-27T12:37:20.386Z",
+ "date": "2026-12-27T14:02:04.419Z",
  "results": [
   {
    "name": "Coloured underpass: walked from Calle Bañiz Bajo to Plaza Ramón y Cajal and back",
-   "ok": false,
+   "ok": true,
    "info": {
     "go": {
-     "stuck": [
-      -439.1,
-      -199.7,
-      706
-     ],
-     "want": [
-      -430,
-      -196.5
-     ]
+     "jump": 0.1,
+     "lo": 705.3,
+     "hi": 715.7
     },
     "back": {
-     "jump": 0.11,
+     "jump": 0.1,
      "lo": 705.3,
      "hi": 715.7
     }
@@ -82,7 +76,7 @@
     "a": {
      "palo": 1,
      "equip": "palo",
-     "cond": 93.69999999999996
+     "cond": 96.39999999999998
     },
     "again": 1
    }
@@ -260,9 +254,9 @@
    "ok": true,
    "info": {
     "n": 4,
-    "pay": 59,
+    "pay": 37,
     "jobs": 1,
-    "left": 0
+    "left": 1
    }
   },
   {
@@ -283,13 +277,13 @@
    "info": [
     {
      "done": true,
-     "pay": 53,
+     "pay": 52,
      "own": false,
      "roof": false
     },
     {
      "done": true,
-     "pay": 23,
+     "pay": 22,
      "own": false,
      "roof": false
     }
@@ -359,7 +353,7 @@
    "ok": true,
    "info": {
     "ok": true,
-    "d0": 32.92954271465151,
+    "d0": 28.462540855596437,
     "twice": true,
     "v": 5.4,
     "met": 1,
@@ -386,19 +380,19 @@
    "ok": true,
    "info": [
     {
-     "D": 39,
+     "D": 30,
      "wall": false
     },
     {
-     "D": 27,
-     "wall": false
-    },
-    {
-     "D": 39,
+     "D": 21,
      "wall": false
     },
     {
      "D": 26,
+     "wall": false
+    },
+    {
+     "D": 20,
      "wall": false
     }
    ]
@@ -419,21 +413,21 @@
    "name": "Street: residents among the passers-by, talking to them, overheard talk and queues at open shops only",
    "ok": true,
    "info": {
-    "n": 51,
-    "known": 11,
-    "q": 15,
+    "n": 30,
+    "known": 10,
+    "q": 9,
     "closed": 0,
     "talk": true,
     "chats": 0,
-    "res": 19
+    "res": 16
    }
   },
   {
    "name": "Street events: in 150 kickabouts and circles of friends nobody stands in a wall",
    "ok": true,
    "info": {
-    "n": 119,
-    "none": 31,
+    "n": 120,
+    "none": 30,
     "wall": 0
    }
   },

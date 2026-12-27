@@ -1,6 +1,6 @@
 // Ground worked by hand: pieces of turf laid over a cut, holes where a tunnel meets the open air, and the retaining walls of sunken streets.
 // Turf is drawn with the material of the terrain itself, so grass and paving go on over it without a visible patch.
-import { INNER, groundHeight, edgePoint, profileY, clamp } from './data.js';
+import { INNER, groundHeight, edgePoint, profileY, clamp, nearestEdge } from './data.js';
 const TILE = 250, tileOf = (x, z) => Math.floor((x - INNER.x0 - 2.5) / TILE) + ',' + Math.floor((z - INNER.z0 - 2.5) / TILE);
 /** One quad of turf, corners in order. */
 export function sod(W, a, b, c, d) { const M = W.sod ||= new Map(), k = tileOf((a[0] + c[0]) / 2, (a[2] + c[2]) / 2); let l = M.get(k); if (!l) M.set(k, l = []); const up = (b[2] - a[2]) * (c[0] - a[0]) - (b[0] - a[0]) * (c[2] - a[2]); l.push(up > 0 ? [a, b, c, d] : [a, d, c, b]); }
@@ -17,6 +17,13 @@ export function trench(W, o, carve, passages = []) {
   for (let i = 0; i < S.length - 1; i++) { const a = S[i], b = S[i + 1]; void b; if (i % 6 === 0) { const L = S.slice(i, i + 8), cx = L.reduce((m, q) => m + q.x, 0) / L.length, cz = L.reduce((m, q) => m + q.z, 0) / L.length; void a; carve(cx, cz, 9, (x, z, h) => { let d = 1e9, q = null; for (const s of L) { const t = Math.hypot(s.x - x, s.z - z); if (t < d) { d = t; q = s; } } if (!q || d > 5) return h; const u = ((x - q.x) * (q.bx - q.x) + (z - q.z) * (q.bz - q.z)) / q.B, B = q.B; if (u < 0) return Math.min(h, q.y + .02); if (q.open) return u < 1 ? Math.min(h, q.y + .02) : h; if (u > B - .4 && q.level > h) return d < 5 ? q.level : h; if (u > B + .1 || d > 3.6) return h; return u < 1.35 ? Math.min(h, q.y) : Math.min(h, q.y + (q.top - q.y) * (u - 1.35) / (B - 1.35)); }); } }
   for (let i = 0; i < S.length - 1; i++) { const a = S[i], b = S[i + 1]; if (a.open || b.open || Math.hypot(a.x - b.x, a.z - b.z) > 3.2) continue; const y = q => Math.max(q.top - .02, Math.min(q.g + .03, q.roof)); sod(W, [a.x, a.top - .02, a.z], [b.x, b.top - .02, b.z], [b.bx, y(b), b.bz], [a.bx, y(a), a.bz]); }
   (W.trenches ||= []).push({ id: o.id, S, side: o.side }); return S;
+}
+/**
+ * Ground rules that run after a trench (an even street above it, a smoothed corner) can fill the strip behind the wall again, and the bank then shows through the panels
+ * as teeth of earth. The strip under the lid goes down once more, and nothing else changes.
+ */
+export function holdBack(T, carve) {
+  const S = T.S, own = new Set(S.map(q => q.e)); for (let i = 0; i < S.length - 1; i += 6) { const L = S.slice(i, i + 8), cx = L.reduce((m, q) => m + q.x, 0) / L.length, cz = L.reduce((m, q) => m + q.z, 0) / L.length; carve(cx, cz, 9, (x, z, h) => { let d = 1e9, q = null; for (const s of L) { const t = Math.hypot(s.x - x, s.z - z); if (t < d) { d = t; q = s; } } if (!q || q.open || q.h < 1.6 || q.level > 0 || d > 3.4) return h; const B = q.B, u = ((x - q.x) * (q.bx - q.x) + (z - q.z) * (q.bz - q.z)) / B; if (u < -.8 || u > B - .3) return h; const n = nearestEdge(x, z, e => e.c < 9 && !(e.f & 1) && !own.has(e), 0); if (n && n.d < n.e.w / 2 + 1) return h; return u < 1.35 ? Math.min(h, q.y + (u < 0 ? .02 : 0)) : Math.min(h, q.y + (q.top - q.y) * (u - 1.35) / (B - 1.35)); }); }
 }
 const K0 = p => p.level[p.level.length - 1][1];
 function nearDeck(d, x, z) { const e = d.w, p = e.pts; let b = null; for (let i = 0; i < p.length - 2; i += 2) { const dx = p[i + 2] - p[i], dz = p[i + 3] - p[i + 1], L = dx * dx + dz * dz || 1, t = clamp(((x - p[i]) * dx + (z - p[i + 1]) * dz) / L, 0, 1), q = Math.hypot(p[i] + dx * t - x, p[i + 1] + dz * t - z); if (!b || q < b[0]) b = [q, e.cum[i / 2] + t * Math.sqrt(L)]; } return b && b[0] < d.hw + .4 && b[1] > d.s0 - .5 && b[1] < d.s1 + .5 ? profileY(e, b[1]) : null; }

@@ -1,5 +1,5 @@
 {
- "date": "2026-12-27T12:32:05.074Z",
+ "date": "2026-12-27T13:25:40.132Z",
  "results": [
   {
    "name": "Player and walls: running at one, also with long frames, never goes in",
@@ -21,7 +21,7 @@
    "ok": true,
    "info": {
     "n": 6,
-    "min": 2.03
+    "min": 2.73
    }
   },
   {
@@ -37,12 +37,12 @@
    "ok": true,
    "info": {
     "n": 9942,
-    "inn": 7,
+    "inn": 10,
     "who": 5,
-    "over": 23,
+    "over": 13,
     "share": [
-     0.07,
-     0.23
+     0.1,
+     0.13
     ]
    }
   },
@@ -52,7 +52,7 @@
    "info": {
     "tries": 1,
     "hit": 1,
-    "v": 10.7,
+    "v": 10.8,
     "min": 2.27
    }
   },
@@ -111,8 +111,8 @@
    "name": "Traffic: cars do not drive through each other or through walls",
    "ok": true,
    "info": {
-    "n": 3159,
-    "over": 1,
+    "n": 3349,
+    "over": 0,
     "inn": 0
    }
   },
@@ -129,10 +129,10 @@
    "name": "Dogs: beside their owner, out of walls and off other people",
    "ok": true,
    "info": {
-    "n": 636,
+    "n": 464,
     "inn": 0,
-    "over": 5,
-    "far": 2.2
+    "over": 1,
+    "far": 1.8
    }
   },
   {
