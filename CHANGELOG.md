@@ -10,6 +10,7 @@ A town with more life in its streets: people who get in and out by the doors, bi
 - Bodies of vehicles have real window openings, glass, roof lining and a closed first-person cabin. The road no longer shows through the floor, and nobody's head goes through a roof.
 - People walk round vehicles instead of through them (13,561 samples in five places, none inside).
 - Drinking and smoking: the hand reaches the mouth with the cup upright, and smoke leaves the tip.
+- The E key belongs to the mission while it offers something: a neighbour standing beside the person you had to meet could take it, again and again. Nobody greets you in the middle of a conversation, and a guide held by a bench finds his way round.
 - The police no longer stand waiting for ever beside a stopped car when a step or a low wall keeps them a few metres away.
 - Handrails of steps no longer appear on level paving over ground that had been cut away.
 

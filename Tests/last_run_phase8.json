@@ -1,5 +1,5 @@
 {
- "date": "2026-12-27T16:58:49.025Z",
+ "date": "2026-12-27T18:00:51.198Z",
  "results": [
   {
    "name": "Gym: the pass is paid from its desk with one press and one charge",
@@ -115,7 +115,7 @@
    "name": "Police: arrested without a fee, held in the cell, released at the end",
    "ok": true,
    "info": {
-    "t": 19,
+    "t": 24,
     "kind": "cell",
     "m": 500,
     "saved": true,
@@ -287,7 +287,7 @@
    "name": "Reactions: a bump and a car too close get an answer, not the same from everybody, and a blocked driver uses the horn",
    "ok": true,
    "info": {
-    "bump": 6,
+    "bump": 7,
     "looked": 6,
     "horn": 1,
     "said": 6,

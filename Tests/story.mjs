@@ -8,15 +8,15 @@ await page.goto('file://' + join(here, '../Prototype/dist/Puertollano-OpenWorld.
 await page.evaluate(() => {
   PT.manual(); PT.opt.q = 0; PT.applyOptions(); PT.newGame(); PT.tut()?.stop?.(false); PT.G.mode = 'play'; window.S = () => PT.sys(); window.ST = () => PT.story();
   window.step = (s, dt = 1 / 20) => { for (let t = 0; t < s; t += dt) { if (PT.G.mode === 'pause') PT.G.mode = 'play'; PT.G.hour = Math.min(Math.max(PT.G.hour, 9), 20); PT.P.hp = 100; S().law.clear?.(); PT.frame(dt, false); } };
-  window.at = (x, z) => { if (PT.P.car) PT.leaveCar(); PT.teleport(x, z); step(.15); };
+  window.at = (x, z) => { if (PT.G.room) S().leave(); if (PT.P.car) PT.leaveCar(); PT.teleport(x, z); step(.15); };
   window.wheel = () => { if (PT.P.car) return; const o = PT.own; o.fuel = Math.max(o.fuel ?? 40, 20); PT.teleport(o.x + 1.6, o.z); PT.enterCar(o); step(1.5); };
   /** One mission from the moment it starts. Returns '' or where it got stuck. */
   window.solve = (reload = true) => {
     const G = PT.G, id = G.mission?.m.id; let n = 0, last = '', same = 0;
     while (PT.G.mission && n++ < 900) {
       const M = PT.G.mission, s = ST().step(), k = M.i + ':' + M.cp; if (k === last) same++; else { same = 0; last = k; if (reload && M.i === 2) { reload = false; const j = JSON.parse(JSON.stringify(PT.snapshot())); PT.newGame(j); PT.G.mode = 'play'; step(.3); if (PT.G.mission?.m.id !== id) return `${id}: lost on loading`; continue; } }
-      if (same > 160) return `${id}: stuck at step ${M.i} (${s?.type})`; if (S().sheet.open_) { const B = [...document.querySelectorAll('#sheet button')].filter(e => /Elegir|Choose/.test(e.textContent)); B[0]?.click(); step(.2); continue; }
-      if (document.querySelector('#sub').textContent) { PT.press.KeyE = 1; step(.2); continue; } if (!s) { step(.2); continue; } const t = ST().target();
+      if (same > (s?.type === 'lead' ? 420 : 160)) return `${id}: stuck at step ${M.i} (${s?.type}) ${JSON.stringify({ room: PT.G.room?.kind, car: !!PT.P.car, lock: PT.G.lock, at: [PT.P.x | 0, PT.P.z | 0], to: ST().target(), mode: PT.G.mode, talk: document.querySelector('#sub').textContent.slice(0, 60), jail: !!S().jail, tum: !!PT.P.tumble })}`; if (S().sheet.open_) { const B = [...document.querySelectorAll('#sheet button')].filter(e => /Elegir|Choose/.test(e.textContent)); B[0]?.click(); step(.2); continue; }
+      if (S().x.talking()) { PT.press.KeyE = 1; step(.2); continue; } if (!s) { step(.2); continue; } const t = ST().target();
       if (s.type === 'enter_vehicle') wheel(); else if (s.type === 'have') PT.G.inv[s.item] = 1; else if (s.type === 'goto' && t) { if (s.vehicle) wheel(); else if (s.onfoot && PT.P.car) PT.leaveCar(); PT.teleport(t.x, t.z); if (PT.P.car) PT.P.car.vx = 0; } else if (s.type === 'race' && t) { if (s.vehicle) wheel(); PT.teleport(t.x, t.z); } else if (s.type === 'lead' && t) at(t.x + 2, t.z); else if (t) { at(t.x + .7, t.z); PT.key.KeyE = 1; PT.press.KeyE = 1; step(3); PT.key.KeyE = 0; }
       step(.4);
     } return PT.G.mission ? `${id}: did not end` : ST().lost ? `${id}: failed` : '';

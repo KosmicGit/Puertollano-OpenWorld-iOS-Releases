@@ -1,5 +1,5 @@
 {
- "date": "2026-12-27T15:10:47.352Z",
+ "date": "2026-12-27T17:59:45.018Z",
  "results": [
   {
    "name": "Coloured underpass: walked from Calle Bañiz Bajo to Plaza Ramón y Cajal and back",
@@ -76,7 +76,7 @@
     "a": {
      "palo": 1,
      "equip": "palo",
-     "cond": 96.39999999999998
+     "cond": 93.69999999999996
     },
     "again": 1
    }
@@ -94,7 +94,7 @@
     ],
     "done": true,
     "guard": 23,
-    "pay": 55,
+    "pay": 60,
     "left": 0
    }
   },
@@ -182,7 +182,7 @@
     ],
     "done": true,
     "guard": 23,
-    "pay": 90,
+    "pay": 95,
     "left": 0
    }
   },
@@ -254,7 +254,7 @@
    "ok": true,
    "info": {
     "n": 4,
-    "pay": 70,
+    "pay": 75,
     "jobs": 1,
     "left": 0
    }
@@ -277,13 +277,13 @@
    "info": [
     {
      "done": true,
-     "pay": 56,
+     "pay": 44,
      "own": false,
      "roof": false
     },
     {
      "done": true,
-     "pay": 23,
+     "pay": 24,
      "own": false,
      "roof": false
     }
@@ -353,7 +353,7 @@
    "ok": true,
    "info": {
     "ok": true,
-    "d0": 44.10632766221048,
+    "d0": 53.93801040640046,
     "twice": true,
     "v": 5.4,
     "met": 1,
@@ -380,19 +380,19 @@
    "ok": true,
    "info": [
     {
-     "D": 30,
-     "wall": false
-    },
-    {
      "D": 19,
      "wall": false
     },
     {
-     "D": 27,
+     "D": 18,
      "wall": false
     },
     {
-     "D": 38,
+     "D": 24,
+     "wall": false
+    },
+    {
+     "D": 26,
      "wall": false
     }
    ]
@@ -413,21 +413,21 @@
    "name": "Street: residents among the passers-by, talking to them, overheard talk and queues at open shops only",
    "ok": true,
    "info": {
-    "n": 36,
-    "known": 9,
-    "q": 8,
+    "n": 15,
+    "known": 13,
+    "q": 4,
     "closed": 0,
     "talk": true,
     "chats": 0,
-    "res": 17
+    "res": 21
    }
   },
   {
    "name": "Street events: in 150 kickabouts and circles of friends nobody stands in a wall",
    "ok": true,
    "info": {
-    "n": 120,
-    "none": 30,
+    "n": 119,
+    "none": 31,
     "wall": 0
    }
   },
