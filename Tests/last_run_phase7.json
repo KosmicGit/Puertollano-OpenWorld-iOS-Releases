@@ -1,5 +1,5 @@
 {
- "date": "2026-12-27T04:47:14.804Z",
+ "date": "2026-12-27T05:36:01.734Z",
  "results": [
   {
    "name": "Gym: closed gate without paying, day pass, membership and their prices",
@@ -201,7 +201,7 @@
   },
   {
    "name": "News: a new player sees the menu, an updated player sees the news once",
-   "ok": true
+   "ok": false
   }
  ]
 }

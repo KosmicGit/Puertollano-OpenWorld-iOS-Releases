@@ -1,5 +1,5 @@
 {
- "date": "2026-12-27T04:48:24.080Z",
+ "date": "2026-12-27T05:36:56.401Z",
  "results": [
   {
    "name": "Gym: the pass is paid from its desk with one press and one charge",
@@ -20,7 +20,7 @@
     "held": "cafe_llevar",
     "left": 284.66666666665446,
     "on": 6.83,
-    "saved": "{\"coffee\":281.43333333331856}",
+    "saved": "{\"coffee\":281.19999999998504}",
     "after": 0,
     "off": 6.1,
     "inv": 0
@@ -28,9 +28,9 @@
   },
   {
    "name": "Tobacco: needs a lighter, counts the pack and never helps",
-   "ok": false,
+   "ok": true,
    "info": {
-    "none": 0,
+    "none": 6.1,
     "refused": true,
     "held": true,
     "slow": 5.37,
@@ -105,7 +105,7 @@
    "info": {
     "called": true,
     "twice": 1,
-    "t": 20,
+    "t": 40,
     "d": 1.7,
     "garage": 1,
     "why": "near"
@@ -115,7 +115,7 @@
    "name": "Police: arrested without a fee, held in the cell, released at the end",
    "ok": true,
    "info": {
-    "t": 19,
+    "t": 41,
     "kind": "cell",
     "m": 500,
     "saved": true,
@@ -133,7 +133,7 @@
     "there": 49,
     "left": 0,
     "over": 1,
-    "gave": 1
+    "gave": 0
    }
   },
   {
@@ -144,7 +144,7 @@
     "there": 49,
     "left": 0,
     "over": 1,
-    "gave": 1
+    "gave": 0
    }
   },
   {
@@ -229,6 +229,26 @@
     },
     "n": 6,
     "done": 3
+   }
+  },
+  {
+   "name": "Saves: a game saved by the real 0.0.4 opens with everything it had",
+   "ok": true,
+   "info": {
+    "money": 1234.5,
+    "day": 6,
+    "hour": 17.2,
+    "inv": true,
+    "worn": true,
+    "garage": true,
+    "done": 3,
+    "name": "Paco",
+    "skin": 1,
+    "str": 12,
+    "open": 5,
+    "jobs": 6,
+    "same": true,
+    "again": 3
    }
   },
   {

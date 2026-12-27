@@ -1,23 +1,17 @@
 {
- "date": "2026-12-27T04:43:06.123Z",
+ "date": "2026-12-27T05:32:31.781Z",
  "results": [
   {
    "name": "Coloured underpass: walked from Calle Bañiz Bajo to Plaza Ramón y Cajal and back",
-   "ok": false,
+   "ok": true,
    "info": {
     "go": {
-     "stuck": [
-      -446.9,
-      -202.5,
-      705.9
-     ],
-     "want": [
-      -444,
-      -201.5
-     ]
+     "jump": 0.1,
+     "lo": 705.3,
+     "hi": 715.7
     },
     "back": {
-     "jump": 0.19,
+     "jump": 0.1,
      "lo": 705.3,
      "hi": 715.7
     }
@@ -38,7 +32,7 @@
   },
   {
    "name": "Pasaje del Bosque: open from Calle Ancha to the Paseo through the buildings",
-   "ok": false,
+   "ok": true,
    "info": {
     "go": {
      "jump": 0.04,
@@ -50,7 +44,7 @@
      "lo": 701,
      "hi": 704.1
     },
-    "path": false
+    "path": true
    }
   },
   {
@@ -82,7 +76,7 @@
     "a": {
      "palo": 1,
      "equip": "palo",
-     "cond": 93.69999999999996
+     "cond": 94.59999999999997
     },
     "again": 1
    }
@@ -260,7 +254,7 @@
    "ok": true,
    "info": {
     "n": 4,
-    "pay": 60,
+    "pay": 22,
     "jobs": 1,
     "left": 0
    }
@@ -269,11 +263,11 @@
    "name": "Walking with the elderly: they keep to the pavements, talk, and arrive",
    "ok": true,
    "info": {
-    "secs": 252,
-    "far": 242,
+    "secs": 346,
+    "far": 317,
     "wall": 0,
     "talk": 0,
-    "pay": 24,
+    "pay": 29,
     "jobs": 1
    }
   },
@@ -289,7 +283,7 @@
     },
     {
      "done": true,
-     "pay": 26,
+     "pay": 23,
      "own": false,
      "roof": false
     }
@@ -356,17 +350,19 @@
   },
   {
    "name": "Lika: comes running from out of sight, talks, sends the job by phone; there is only one of her",
-   "ok": false,
+   "ok": true,
    "info": {
     "ok": true,
-    "d0": 41.50670131578289,
+    "d0": 55.967390310757615,
     "twice": true,
     "v": 5.4,
     "met": 1,
     "offer": [],
-    "who": "Eusebio Cobo",
-    "acc": false,
-    "slip": 0
+    "who": "Lika",
+    "mission": "lika_1",
+    "acc": true,
+    "cur": "lika_1",
+    "slip": 2
    }
   },
   {
@@ -384,19 +380,19 @@
    "ok": true,
    "info": [
     {
+     "D": 39,
+     "wall": false
+    },
+    {
      "D": 38,
      "wall": false
     },
     {
-     "D": 23,
+     "D": 39,
      "wall": false
     },
     {
-     "D": 20,
-     "wall": false
-    },
-    {
-     "D": 26,
+     "D": 14,
      "wall": false
     }
    ]
@@ -417,21 +413,21 @@
    "name": "Street: residents among the passers-by, talking to them, overheard talk and queues at open shops only",
    "ok": true,
    "info": {
-    "n": 50,
-    "known": 12,
-    "q": 12,
+    "n": 54,
+    "known": 13,
+    "q": 26,
     "closed": 0,
     "talk": true,
     "chats": 0,
-    "res": 20
+    "res": 18
    }
   },
   {
    "name": "Street events: in 150 kickabouts and circles of friends nobody stands in a wall",
    "ok": true,
    "info": {
-    "n": 123,
-    "none": 27,
+    "n": 119,
+    "none": 31,
     "wall": 0
    }
   },

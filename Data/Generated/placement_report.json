@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-27T04:37:41.574Z",
+ "generated": "2026-12-27T05:26:07.864Z",
  "tool": "Tests/placement.mjs",
  "frame": "metres, +X east, -Z north, origin E403713 N4282700 EPSG:25830",
  "surface": {
@@ -1771,7 +1771,7 @@
   "roundabouts": 49
  },
  "counts": {
-  "override": 123,
+  "override": 124,
   "false_bridge": 16,
   "stop_duplicate": 111,
   "stop_moved": 47,
@@ -3887,6 +3887,13 @@
    "x": -447.4,
    "z": -202.9,
    "what": "Owner report of 2026-12-27: exit of the underpass level with the footway beside the road"
+  },
+  {
+   "kind": "override",
+   "id": "EVEN-4269",
+   "x": -435.4,
+   "z": -199.3,
+   "what": "Same report: the footway went on lower than the ground it leaves from"
   },
   {
    "kind": "override",
