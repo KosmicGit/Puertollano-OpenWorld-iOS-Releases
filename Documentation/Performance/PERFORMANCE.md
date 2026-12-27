@@ -120,3 +120,16 @@ Shaders are now built for the pipeline while loading. Before that fix, ten progr
 | Open road | 0.8 / 3.7 / 5.9 | 0.9 / 4.2 / 6.6 | 1389 / 4.94 | 1415 / 4.89 |
 
 The logic costs the same within the noise of this server. The scene has up to 8 % more draw calls and 6 % more triangles in the centre: shop fronts, plates and furniture that can fall. The page uses about 100 MB more. Loading took 19.3 s before and 24.2 s now, in single runs. **Frames per second were not measured: there was no graphics card.**
+
+## Version 0.0.6: before and after
+
+`Tools/Validation/benchmark.mjs`, one build after the other on the same server without a graphics card: 2,400 steps per route at 18:00, High preset. "Before" is the published 0.0.5. Logic in milliseconds, median / 95th / 99th percentile. Scene: draw calls / million triangles.
+
+| Route | Logic before | Logic now | Scene before | Scene now |
+|---|---|---|---|---|
+| Walking down the Paseo | 2.4 / 6.6 / 9.8 | 2.4 / 7.8 / 12.9 | 1441 / 7.26 | 1550 / 7.49 |
+| Driving through the centre | 2.1 / 6.4 / 10.2 | 2.3 / 7.1 / 11.3 | 2314 / 8.19 | 2410 / 8.43 |
+| Driving north | 1.3 / 4.7 / 8.0 | 1.5 / 7.1 / 10.8 | 1618 / 7.07 | 1733 / 7.14 |
+| Open road | 0.7 / 3.9 / 6.5 | 1.2 / 6.4 / 8.4 | 1422 / 4.95 | 1568 / 5.08 |
+
+The logic costs more than in 0.0.5: the slow steps (95th percentile) take between 0.7 and 2.5 ms longer, and the median on the open road went from 0.7 to 1.2 ms. That is above the noise seen on this server for the two last routes. Cyclists, cats, people at the stops, drivers in sight and the walk round vehicles are new work in every step. All of it still fits in a frame of 16.7 ms except in 22 of 9,600 steps (15 before). Draw calls went up between 4 and 10 %, triangles up to 3 %, and the page uses about 30 MB more. Loading took 28 s before and 24 s now, in single runs. **Frames per second were not measured: there was no graphics card.**
