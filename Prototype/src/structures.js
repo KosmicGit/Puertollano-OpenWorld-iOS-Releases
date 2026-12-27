@@ -1,5 +1,5 @@
 // Civil works: railway track and overhead line, bridge decks, viaducts, retaining walls and stairs.
-import { inRing } from './placement.js';
+import { inRing, ringDist } from './placement.js';
 import * as THREE from 'three';
 import { groundHeight, nearestEdge, profileY, deckAt, edgeY, rng , INNER } from './data.js';
 import { addSegment, addCircle } from './collide.js';
@@ -63,7 +63,7 @@ export class Structures {
   slab(o) {
     const S = this.S, { c, a, hu, hv } = o, b = [a[1], -a[0]], P = (u, v) => [c[0] + a[0] * u + b[0] * v, c[1] + a[1] * u + b[1] * v], Y = o.Y, N = Math.round(hu / .75), M = Math.round(hv / .75), G = []; for (let i = 0; i <= N; i++) { G.push([]); for (let j = 0; j <= M; j++) { const [x, z] = P(-hu + 2 * hu * i / N, -hv + 2 * hv * j / M); G[i].push([x, Y(x, z), z]); } }
     // The slab itself dips a little under each carriageway so that its own bumps never show through the asphalt.
-    const D = G.map(r => r.map(p => { const n = nearestEdge(p[0], p[2], e => e.c < 9 && !(e.f & 4), 0); return n && n.d < n.e.w / 2 + .1 ? [p[0], p[1] - .2, p[2]] : p; }));
+    const F = o.flat && [...o.flat.p, o.flat.p[0], o.flat.p[1]], D = G.map(r => r.map(p => { const n = nearestEdge(p[0], p[2], e => e.c < 9 && !(e.f & 4), 0); if (F && inRing(F, p[0], p[2]) && ringDist(F, p[0], p[2]) > .4) return [p[0], p[1] - .14, p[2]]; return n && n.d < n.e.w / 2 + .1 ? [p[0], p[1] - .2, p[2]] : p; }));
     for (let i = 0; i < N; i++) for (let j = 0; j < M; j++) { if (o.open.length && this.opened(o, (G[i][j][0] + G[i + 1][j + 1][0]) / 2, (G[i][j][2] + G[i + 1][j + 1][2]) / 2, G[i][j][1])) continue; S.quad(D[i][j], D[i + 1][j], D[i + 1][j + 1], D[i][j + 1], COL.walk, [0, 1, 0]); const L = p => [p[0], p[1] - .85, p[2]]; S.quad(L(G[i][j]), L(G[i][j + 1]), L(G[i + 1][j + 1]), L(G[i + 1][j]), COL.dark, [0, -1, 0]); }
     // Carriageways are ribbons along the real street lines, with a pale edge, so their borders are clean.
     // Where the ground comes close under the edge the gap is closed with masonry, so nobody looks under the cover from the pavement.

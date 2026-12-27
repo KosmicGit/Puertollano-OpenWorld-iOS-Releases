@@ -1,10 +1,10 @@
 {
- "generated": "2026-12-27T13:57:18.433Z",
+ "generated": "2026-12-27T14:26:51.320Z",
  "tool": "Tests/placement.mjs",
  "frame": "metres, +X east, -Z north, origin E403713 N4282700 EPSG:25830",
  "surface": {
   "n": 368280,
-  "bad": 34,
+  "bad": 37,
   "worst": 1.71,
   "byStreet": {
    "2550": 5,
@@ -13,8 +13,9 @@
    "Calle Torrecilla": 4,
    "Calle Conde Valmaseda": 3,
    "Calle las Cruces": 4,
-   "Carretera Puertollano - Ciudad Real": 3,
+   "Carretera Puertollano - Ciudad Real": 4,
    "Carretera Córdoba a Tarragona por Cuenca": 1,
+   "N-420": 2,
    "PT-10": 6,
    "CM-4134": 2
   },
@@ -1822,12 +1823,12 @@
  },
  "totals": {
   "buildings": 43932,
-  "trees": 60994,
+  "trees": 60989,
   "stops": 134,
   "roundabouts": 49
  },
  "counts": {
-  "override": 132,
+  "override": 133,
   "false_bridge": 16,
   "stop_duplicate": 111,
   "stop_moved": 47,
@@ -1835,7 +1836,7 @@
   "crossing_removed": 56,
   "sign_no_room": 270,
   "sign_duplicate": 101,
-  "tree_removed": 1310,
+  "tree_removed": 1315,
   "gate_opened": 12,
   "furniture_moved": 5
  },
@@ -3960,6 +3961,13 @@
   },
   {
    "kind": "override",
+   "id": "EVEN-5687",
+   "x": -140.9,
+   "z": -764.5,
+   "what": "Same report: spikes of earth on the edge of the carriageway beside the wall"
+  },
+  {
+   "kind": "override",
    "id": "CHURCH-ROUNDABOUT-ROADS",
    "x": -205,
    "z": -725,
@@ -4104,7 +4112,7 @@
    "name": "Carriageways are free of trees, lamps and signs",
    "ok": true,
    "info": {
-    "nt": 60994,
+    "nt": 60989,
     "nl": 9760,
     "ns": 2659,
     "trees": 0,
@@ -4147,7 +4155,7 @@
    "ok": true,
    "info": {
     "n": 368280,
-    "bad": 34,
+    "bad": 37,
     "worst": 1.71,
     "byStreet": {
      "2550": 5,
@@ -4156,8 +4164,9 @@
      "Calle Torrecilla": 4,
      "Calle Conde Valmaseda": 3,
      "Calle las Cruces": 4,
-     "Carretera Puertollano - Ciudad Real": 3,
+     "Carretera Puertollano - Ciudad Real": 4,
      "Carretera Córdoba a Tarragona por Cuenca": 1,
+     "N-420": 2,
      "PT-10": 6,
      "CM-4134": 2
     },

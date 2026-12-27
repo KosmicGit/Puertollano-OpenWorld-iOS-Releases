@@ -38,7 +38,7 @@
   [-527.2, -374.5, 1]
  ],
 "slabs": [
-  {"id": "RED-BRIDGE", "name": "Puente de Calle Estación, Calle Real y Calle Torrecilla", "c": [-533, 11], "a": [0.2707, 0.9627], "hu": 29.5, "hv": 25, "min": 717, "color": "#a3281e", "flat": {"p": [-540, -20, -515, -14, -518.8, 0, -525.5, 27, -549.5, 21, -547.5, 2], "edge": 4.5, "up": 0.12}, "status": "PARTIALLY_RECONSTRUCTED", "why": "Three separate decks were drawn over the tracks. OpenStreetMap maps one 64 m cover over three tracks here. Red from the owner's report"}
+  {"id": "RED-BRIDGE", "seams": [[-512, -4, -496, 14]], "name": "Puente de Calle Estación, Calle Real y Calle Torrecilla", "c": [-533, 11], "a": [0.2707, 0.9627], "hu": 29.5, "hv": 25, "min": 717, "color": "#a3281e", "flat": {"p": [-540, -20, -515, -14, -518.8, 0, -525.5, 27, -549.5, 21, -547.5, 2], "edge": 4.5, "up": 0.12}, "status": "PARTIALLY_RECONSTRUCTED", "why": "Three separate decks were drawn over the tracks. OpenStreetMap maps one 64 m cover over three tracks here. Red from the owner's report"}
  ],
 "decks": [
   {"id": "CORDOBA-STEEL", "near": [-1324, 689], "r": 45, "style": "steel", "status": "REFERENCE_REQUIRED", "why": "Railway bridge over the Córdoba road. Steel girders are an assumption until the owner confirms"},
@@ -183,6 +183,7 @@
   {"id": "RAMP-NORTH", "side": 1, "runs": [[5120, 34, 72, -1.3], [2205, 0, 14], [2205, 15, 70, 0, 708.5], [2205, 71, 75], [2204, 2, 12]], "why": "Same reports, north side"}
  ],
 "even": [
+  {"edge": 5687, "late": 1, "s0": 6, "s1": 44, "pad": 0.9, "blend": 0.8, "r": 5, "why": "Same report: spikes of earth on the edge of the carriageway beside the wall"},
   {"edge": 3198, "pad": 1.7, "why": "Calle las Cruces runs along the retaining wall of the sunken ramp; the 5 m grid left ripples of half a metre"},
   {"edge": 2204, "s0": 0, "s1": 24, "r": 6, "why": "Foot of the ramp beside the new pedestrian entrance"},
   {"edge": 2372, "y": [[0, 713.5], [14, 713.3], [50, 711.4], [106, 708.8], [114.4, 708.2]], "pad": 0.5, "blend": 1.6, "why": "Owner reports of 2026-12-27: the way down to the underpass is a ramp with a steady slope; the 5 m grid had broken it into steps and holes"},
@@ -212,7 +213,7 @@
   {"id": "ESTACION-EDGE", "p": [-514.8, -1.8, -511.4, -0.8, -509.2, -12, -508.6, -23, -517.8, -26, -514.4, -13.2, -511.7, -12.2, -514.8, -1.8], "streets": [1715, 1716], "blend": 0.5, "why": "Owner report of 2026-12-27 (085815): open gap between the cover over the railway and the street"},
   {"id": "ESTACION-STEPS", "p": [-517.8, -2.4, -515, -1.6, -511.8, -12, -514.4, -13, -517.8, -2.4], "streets": [1716], "up": -0.5, "blend": 0.3, "why": "Same report: the ground beside the steps of the square did not match them"},
   {"id": "RED-BRIDGE-FOOT", "p": [-547, -21, -540.6, -19.2, -539.6, -13.6, -546.4, -15.4], "at": [[-542, -16.8, 719.7], [-546.5, -18.3, 719.9]], "blend": 1.2, "only": "min", "why": "The footway left the slab of the red bridge over a step of 1.7 m"},
-    {"id": "FOOTWAY-5483", "p": [-142.4, -792.5, -137.6, -792.5, -138, -803, -143, -803], "at": [[-139.6, -793.2, 694.5], [-140.2, -797.6, 695.6], [-141, -803, 696.6]], "blend": 1.5, "why": "Bump of almost a metre across a footway"},
+    {"id": "FOOTWAY-5483", "margin": 1.4, "p": [-142.4, -792.5, -137.6, -792.5, -138, -803, -143, -803], "at": [[-139.6, -793.2, 694.5], [-140.2, -797.6, 695.6], [-141, -803, 696.6]], "blend": 1.5, "why": "Bump of almost a metre across a footway"},
     {"id": "SAN-SEBASTIAN-CORNER", "p": [-558, 22, -554.6, 23, -551.2, 35.9, -554.9, 36.6, -558, 22], "slab": "RED-BRIDGE", "blend": 2.2, "only": "min", "why": "Owner report of 2026-12-27 (085955): a hole beside the road where the cover over the railway ends"}
 ],
 "dry": [{"at": [-36, -1517], "why": "Owner report of 2026-12-27 (092706): no water there"}]
