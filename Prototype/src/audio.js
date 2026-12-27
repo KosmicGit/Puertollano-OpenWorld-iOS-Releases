@@ -26,6 +26,10 @@ export class Audio {
   sirens(dt, list, ear, shut) { if (this.on) this.sir.update(dt, list, ear, shut); }
   /** Something hit by something: kind is the material (sounds.js). d: distance. The same thing does not sound twice in a row. */
   impact(kind, v, d = 0, pan = 0) { if (!this.on) return; const t = this.c.currentTime, k = kind + (d | 0); if (this.last === k && t - this.lastT < .11) return; this.last = k; this.lastT = t; this.hits = (this.hits || 0) + 1; this.hitKind = kind; impact(this.c, this.b.vehicle, this.nb, kind, v, d, pan); }
+  /** A cat that is pleased: a low flutter, in and out with the breath. */
+  purr() { if (!this.on) return; const A = this.c, t = A.currentTime, o = A.createOscillator(), l = A.createOscillator(), lg = A.createGain(), f = A.createBiquadFilter(), g = A.createGain(); o.type = 'sawtooth'; o.frequency.value = 27; f.type = 'lowpass'; f.frequency.value = 260; g.gain.value = 0; l.frequency.value = .9; lg.gain.value = .05; l.connect(lg).connect(g.gain); g.gain.setTargetAtTime(.13, t, .25); g.gain.setTargetAtTime(0, t + 3, .3); o.connect(f).connect(g).connect(this.b.ambience); o.start(t); l.start(t); o.stop(t + 4.4); l.stop(t + 4.4); }
+  /** Picking up an old receiver: a click and the dialling tone. */
+  ring() { if (!this.on) return; const t = this.c.currentTime; this.burst(2400, .03, .16, 2); this.tone(425, t + .15, 1.1, .05, 'sine', this.b.ambience); }
   crash(v) { this.burst(500, .35, clamp(v * .12, .15, 1.2), .5, 'vehicle'); this.burst(2600, .22, clamp(v * .06, .05, .6), .8, 'vehicle'); }
   /**
    * A voice made here, with no recording: vowels are two filtered bands over a buzzing source, consonants are short breaths. It reads the vowels of the line it is given,
