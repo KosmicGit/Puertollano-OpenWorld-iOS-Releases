@@ -145,7 +145,11 @@
   {"id": "PLAZA-CERVANTES", "k": 10, "p": [-549.4, -365, -525, -358.6, -533, -350.8, -539.4, -349.4, -548.2, -342.6, -555.8, -338.2, -556, -357], "why": "Owner report of 2026-12-26. The square in front of the school is paved with light slabs in the school's photographs and in the aerial photograph; the land-cover grid gave grass"},
   {"id": "GARDEN-CERVANTES", "k": 4, "p": [-527.5, -455, -512.5, -452, -519.8, -409, -522.5, -395.5, -526.5, -377, -531.5, -363.5, -533, -366, -527.5, -383, -521.5, -401, -520.5, -407.5, -531.5, -410, -533.5, -421.5, -532, -435], "why": "Owner report of 2026-12-26. Planted strip between the school yard and the main road, from the aerial photograph"}
  ],
+"renameShops": [
+  {"id": "LIBERBANK", "name": "Cajeros Liberbank y Unicaja", "near": [-18, -169], "to": "Unicaja Banco", "why": "Both were merged in 2021 and the first name disappeared; the map source still had it"}
+],
 "dropShops": [
+  {"id": "BANESTO", "name": "Banesto", "near": [-76, -126], "r": 14, "why": "The brand disappeared in 2013, when it was merged into another bank; the map source still had it"},
   {"id": "ROMERO-OLD", "name": "Helados Romero", "near": [64.3, 85.4], "r": 12, "why": "Owner report of 2026-12-27: placed on the wrong front"},
   {"id": "HAVANA-OLD", "name": "Havana Restaurante", "near": [-66.9, -88.7], "r": 14, "why": "Owner report of 2026-12-27: it is the pavilion beside the bandstand"},
   {"id": "ESTANCO-MACRINO", "name": "Estanco Macrino", "near": [2431, -4369], "r": 20, "why": "Same shop as code 130065 of the official list"},

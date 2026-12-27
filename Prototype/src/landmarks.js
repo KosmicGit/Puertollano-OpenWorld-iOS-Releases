@@ -106,8 +106,16 @@ export class Landmarks {
   /** Shops that only the owner's description places. They carry a plain sign and stay marked as unverified until a photo or an address arrives. */
   extraShops() {
     const drop = this.O.dropShops || []; this.W.shops = this.W.shops.filter(s => !drop.some(o => o.name === s.name && Math.hypot(s.x - o.near[0], s.z - o.near[1]) < o.r));
+    for (const o of this.O.renameShops || []) { const s = this.W.shops.find(s => s.name === o.name && Math.hypot(s.x - o.near[0], s.z - o.near[1]) < 6); if (s) s.name = o.to; }
     for (const o of this.O.moveShops || []) { const s = this.W.shops.find(s => s.name === o.name && Math.hypot(s.x - o.near[0], s.z - o.near[1]) < 4); if (s) { s.x = o.to[0]; s.z = o.to[1]; if (o.yaw !== undefined) s.yaw = o.yaw; } }
     for (const o of this.O.shops || []) { const w = this.frontage(...o.near, o.r || 14); if (!w) { this.info.push([o.name + ' (' + o.street + ')', ...o.near, 'NOT_PLACED']); continue; } this.W.shops.push({ i: this.W.shops.length, kind: o.kind, k: o.kind, x: w.x, z: w.z, yaw: w.yaw, name: o.name, sign: o.sign, src: (o.source || 'owner') + ':' + o.id, open: o.open ?? 9.5, close: o.close ?? 21.5, L: Math.min(w.L, o.kind === 'tobacco' ? 4.2 : 7), sub: '', ok: o.status === 'VERIFIED' ? 1 : 0 }); this.info.push([o.name + ' (' + o.street + ')', w.x, w.z, o.status || 'UNVERIFIED', { d: +w.d.toFixed(1) }]); }
+    this.unbury();
+  }
+  /** Some buildings have a body of their own in front of the wall that the source gives for a door. The door goes to the wall that is seen. */
+  unbury() {
+    const B = this.W.buildings.map(b => { const r = b.ring; let x0 = 1e9, x1 = -1e9, z0 = 1e9, z1 = -1e9; for (let i = 0; i < r.length; i += 2) { x0 = Math.min(x0, r[i]); x1 = Math.max(x1, r[i]); z0 = Math.min(z0, r[i + 1]); z1 = Math.max(z1, r[i + 1]); } return [x0, x1, z0, z1, r]; }), cell = new Map(); B.forEach((b, i) => { for (let a = Math.floor(b[0] / 40); a <= Math.floor(b[1] / 40); a++) for (let c = Math.floor(b[2] / 40); c <= Math.floor(b[3] / 40); c++) { const k = a * 73856 + c; let l = cell.get(k); if (!l) cell.set(k, l = []); l.push(i); } });
+    const inside = (x, z) => { for (const i of cell.get(Math.floor(x / 40) * 73856 + Math.floor(z / 40)) || []) { const [x0, x1, z0, z1, r] = B[i]; if (x < x0 || x > x1 || z < z0 || z > z1) continue; let c = false; for (let i = 0, j = r.length - 2; i < r.length; j = i, i += 2) if ((r[i + 1] > z) !== (r[j + 1] > z) && x < (r[j] - r[i]) * (z - r[i + 1]) / (r[j + 1] - r[i + 1]) + r[i]) c = !c; if (c) return true; } return false; };
+    this.moved = 0; for (const s of [...this.W.shops, ...this.W.homes]) { if (s.inside) continue; const n = Math.sin(s.yaw), c = Math.cos(s.yaw); if (!inside(s.x + n * .3, s.z + c * .3)) continue; let d = .3; while (d < 2.7 && inside(s.x + n * d, s.z + c * d)) d += .05; if (d >= 2.7) continue; s.x += n * (d - .02); s.z += c * (d - .02); this.moved++; }
   }
   /** Point on a street wall closest to an address, at least three metres from every other door. */
   frontage(x, z, r) {
