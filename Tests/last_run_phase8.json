@@ -1,5 +1,5 @@
 {
- "date": "2026-12-27T04:01:28.944Z",
+ "date": "2026-12-27T04:48:24.080Z",
  "results": [
   {
    "name": "Gym: the pass is paid from its desk with one press and one charge",
@@ -30,10 +30,10 @@
    "name": "Tobacco: needs a lighter, counts the pack and never helps",
    "ok": false,
    "info": {
-    "none": 6.1,
+    "none": 0,
     "refused": true,
-    "held": false,
-    "slow": 4.28,
+    "held": true,
+    "slow": 5.37,
     "packs": {
      "cig_pozo": 19
     }
@@ -90,15 +90,13 @@
    }
   },
   {
-   "name": "Motorbike: a wheelie rises, can be held and comes down; the rider stays on the saddle",
-   "ok": false,
+   "name": "Motorbike: a wheelie rises, is held and comes down with the rider on",
+   "ok": true,
    "info": {
-    "top": 0.146469023545311,
+    "top": 0.75,
     "end": 0,
-    "on": false,
-    "keys": [
-     "wh"
-    ]
+    "on": true,
+    "body": 100
    }
   },
   {
@@ -107,7 +105,7 @@
    "info": {
     "called": true,
     "twice": 1,
-    "t": 16,
+    "t": 20,
     "d": 1.7,
     "garage": 1,
     "why": "near"
@@ -115,15 +113,15 @@
   },
   {
    "name": "Police: arrested without a fee, held in the cell, released at the end",
-   "ok": false,
+   "ok": true,
    "info": {
-    "t": 26,
+    "t": 19,
     "kind": "cell",
     "m": 500,
     "saved": true,
     "held": 0.46,
     "free": 3.93,
-    "jail": true,
+    "jail": false,
     "lv": 0
    }
   },
@@ -135,7 +133,7 @@
     "there": 49,
     "left": 0,
     "over": 1,
-    "gave": 0
+    "gave": 1
    }
   },
   {
@@ -146,7 +144,7 @@
     "there": 49,
     "left": 0,
     "over": 1,
-    "gave": 0
+    "gave": 1
    }
   },
   {
@@ -159,27 +157,32 @@
    }
   },
   {
-   "name": "Gamepad: recognised, walks, menus, own names of its buttons, and the keyboard returns",
-   "ok": false,
+   "name": "Gamepad: recognised, walks, and opens the menu",
+   "ok": true,
    "info": {
     "d": 4,
     "fam": "xbox",
     "drift": 0,
-    "mode": "play",
+    "mode": "pause",
     "dev": "pad"
    }
   },
   {
+   "name": "Gamepad: a key hands the game back to the keyboard",
+   "ok": true,
+   "info": "keys"
+  },
+  {
    "name": "Street plates: there are names on the corners around the player and none repeats on one spot",
-   "ok": false,
+   "ok": true,
    "info": [
     [
      7,
      7
     ],
     [
-     0,
-     0
+     1,
+     1
     ],
     [
      4,
@@ -258,8 +261,22 @@
    "name": "Animals: a walked dog stays with its owner and out of the walls",
    "ok": true,
    "info": {
-    "far": 1.17
+    "far": 1.06
    }
+  },
+  {
+   "name": "Shops: no door is buried in a wall, and brands that no longer exist are gone",
+   "ok": true,
+   "info": {
+    "bad": [],
+    "banks": 15,
+    "old": 0
+   }
+  },
+  {
+   "name": "No runtime errors",
+   "ok": true,
+   "info": 0
   }
  ]
 }

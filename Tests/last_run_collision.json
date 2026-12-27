@@ -1,0 +1,114 @@
+{
+ "date": "2026-12-27T04:54:45.050Z",
+ "results": [
+  {
+   "name": "Player and walls: running at one, also with long frames, never goes in",
+   "ok": false,
+   "info": {
+    "error": "page.evaluate: TypeError: Cannot read properties of null (reading 'x')\n    at eval (eval at evaluate (:377:30), <anonymous>:1:110)\n    at UtilityScript.evaluate (<anonymous>:379:16)\n    at UtilityScript.<anonymous> (<anonymous>:1:47)"
+   }
+  },
+  {
+   "name": "Player and people: pushed apart, nobody is stood upon",
+   "ok": false,
+   "info": {
+    "n": 0,
+    "min": 9
+   }
+  },
+  {
+   "name": "Player and a parked car: stops at its side",
+   "ok": true,
+   "info": {
+    "d": 1.17,
+    "y": 0
+   }
+  },
+  {
+   "name": "People and walls, people and people: ten minutes of an ordinary street",
+   "ok": true,
+   "info": {
+    "n": 9352,
+    "inn": 2,
+    "who": 2,
+    "over": 17,
+    "share": [
+     0.02,
+     0.18
+    ]
+   }
+  },
+  {
+   "name": "Cars and people: somebody hit is thrown and the car loses speed",
+   "ok": false,
+   "info": {
+    "hit": 0,
+    "act": "walk",
+    "v": -0.8,
+    "min": 4.89
+   }
+  },
+  {
+   "name": "Cars and walls: 40, 100 and 200 km/h with long frames, none goes through",
+   "ok": false,
+   "info": {
+    "error": "page.evaluate: TypeError: Cannot read properties of null (reading 'x')\n    at eval (eval at evaluate (:377:30), <anonymous>:1:136)\n    at UtilityScript.evaluate (<anonymous>:379:16)\n    at UtilityScript.<anonymous> (<anonymous>:1:47)"
+   }
+  },
+  {
+   "name": "Cars and cars: a parked one is pushed, both are damaged and neither ends inside the other",
+   "ok": false,
+   "info": {
+    "error": "page.evaluate: TypeError: Cannot read properties of null (reading 'nz')\n    at eval (eval at evaluate (:377:30), <anonymous>:1:62)\n    at UtilityScript.evaluate (<anonymous>:379:16)\n    at UtilityScript.<anonymous> (<anonymous>:1:47)"
+   }
+  },
+  {
+   "name": "Motorbikes and cars: the bike stops, its rider falls and nobody stays inside",
+   "ok": false,
+   "info": {
+    "error": "page.evaluate: TypeError: Cannot read properties of null (reading 'nz')\n    at eval (eval at evaluate (:377:30), <anonymous>:1:62)\n    at UtilityScript.evaluate (<anonymous>:379:16)\n    at UtilityScript.<anonymous> (<anonymous>:1:47)"
+   }
+  },
+  {
+   "name": "Traffic: cars do not drive through each other or through walls",
+   "ok": true,
+   "info": {
+    "n": 3104,
+    "over": 0,
+    "inn": 0
+   }
+  },
+  {
+   "name": "Fallen street furniture: lies on the ground, blocks nobody and comes back",
+   "ok": true,
+   "info": {
+    "down": 1,
+    "past": 4.91,
+    "after": 0
+   }
+  },
+  {
+   "name": "Dogs: beside their owner, out of walls and off other people",
+   "ok": true,
+   "info": {
+    "n": 816,
+    "inn": 1,
+    "over": 6,
+    "far": 1.7
+   }
+  },
+  {
+   "name": "Ground: nobody falls through it, on foot or by car, along a long route",
+   "ok": true,
+   "info": {
+    "lo": 0,
+    "car": 0
+   }
+  },
+  {
+   "name": "No runtime errors",
+   "ok": true,
+   "info": 0
+  }
+ ]
+}

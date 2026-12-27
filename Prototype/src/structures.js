@@ -32,7 +32,7 @@ function trackTexture() {
 export class Structures {
   constructor(W, group) {
     this.W = W; this.S = new Chunks(); this.B = new Chunks(); this.stats = { decks: 0, piers: 0, stairs: 0, masts: 0, walls: 0 };
-    this.tracks(); this.flights(); for (const o of W.slabs || []) this.slab(o); this.rowsOfTrack(); for (const d of W.decks) if (!d.slab) this.deck(d); for (const r of W.rwalls) this.wall(r); for (const e of W.edges) if (e.c >= 10 && !e.passage) this.stairs(e);
+    this.tracks(); this.flights(); for (const o of W.slabs || []) this.slab(o); this.rowsOfTrack(); for (const d of W.decks) if (!d.slab) this.deck(d); for (const r of W.rwalls) { this.foot(r); this.wall(r); } for (const e of W.edges) if (e.c >= 10 && !e.passage) this.stairs(e);
     for (const p of W.plats) this.platform(p); for (const c of W.canopies) this.canopy(c);
     this.mat = new THREE.MeshStandardMaterial({ vertexColors: true, roughness: .86, side: THREE.DoubleSide }); this.S.build(group, this.mat); this.B.build(group, new THREE.MeshStandardMaterial({ map: trackTexture(), roughness: .95 }), false); this.S = this.B = null;
   }
@@ -114,6 +114,8 @@ export class Structures {
   dRail(r, x, z) { let b = 1e9; const p = r.pts; for (let k = 0; k < p.length - 2; k += 2) { const dx = p[k + 2] - p[k], dz = p[k + 3] - p[k + 1], t = Math.max(0, Math.min(1, ((x - p[k]) * dx + (z - p[k + 1]) * dz) / (dx * dx + dz * dz || 1))); b = Math.min(b, Math.hypot(x - p[k] - dx * t, z - p[k + 1] - dz * t)); } return b; }
   /** The passages of passages.js bring their own walls. */
   inPassage(x, z) { return (this.W.passages || []).some(p => p.within(x, z, .9)); }
+  /** The ground may have been worked since the wall was measured: its foot goes down to whatever ground there is now on either side. */
+  foot(r) { for (let i = 1; i < r.length; i += 4) { const x = r[i], z = r[i + 1], j = i + 4 < r.length ? i + 4 : i - 4, L = Math.hypot(r[j] - x, r[j + 1] - z) || 1, nx = -(r[j + 1] - z) / L, nz = (r[j] - x) / L; let y = r[i + 2]; for (const k of [-.9, 0, .9]) y = Math.min(y, groundHeight(x + nx * k, z + nz * k) - .15); r[i + 2] = Math.max(y, r[i + 2] - 3.5); } }
   wall(r) {
     const S = this.S, plain = r[0]; r = r.slice(1); this.stats.walls++;
     for (let k = 0; k + 4 < r.length; k += 4) {
