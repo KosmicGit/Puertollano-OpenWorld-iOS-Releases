@@ -35,6 +35,7 @@ import { startScreen, Tutorial, homeFor } from './start.js';
 import { ITEMS } from './economy.js';
 import { T as TEXT, KEYS } from './text.js';
 import MISSIONS_A from './missions.json';
+import { MISSIONS7 } from './chapters.js';
 import { MISSIONS6 } from './missions6.js';
 import { Story } from './story.js';
 import { SAVE_V, migrate } from './saves.js';
@@ -56,7 +57,7 @@ import { Inspector } from './inspect.js';
 const $ = s => document.querySelector(s), SAVE = 'puertollano-ow';
 // The points of the first missions were placed by hand and stay where they are.
 for (const m of MISSIONS_A.missions) for (const q of m.steps) if (q.at) q.snap ??= 0;
-const MISSIONS = { missions: [...MISSIONS_A.missions, ...MISSIONS6] }; let story, bits, upd;
+const MISSIONS = { missions: [...MISSIONS_A.missions, ...MISSIONS6, ...MISSIONS7] }; let story, bits, upd;
 const HELM = new THREE.Color('#23272b'), BAGC = new THREE.Color('#e8e2d2'), HOLD = new THREE.Matrix4().makeRotationX(1.25).setPosition(0, -.075, .03);
 const DESK = window.desktop, store = DESK ? { get: k => DESK.load(k), set: (k, v) => DESK.save(k, JSON.parse(JSON.stringify(v))) } : { get(k) { try { return JSON.parse(localStorage.getItem(SAVE + k)); } catch { return undefined; } }, set(k, v) { try { localStorage.setItem(SAVE + k, JSON.stringify(v)); return true; } catch { return false; } } };
 const PLAYED = ['-opt', '-auto', '-1', '-2'].some(k => store.get(k));                       // asked before anything is written
