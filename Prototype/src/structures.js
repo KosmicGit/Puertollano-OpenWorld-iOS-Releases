@@ -1,4 +1,5 @@
 // Civil works: railway track and overhead line, bridge decks, viaducts, retaining walls and stairs.
+import { inRing } from './placement.js';
 import * as THREE from 'three';
 import { groundHeight, nearestEdge, profileY, deckAt, edgeY, rng , INNER } from './data.js';
 import { addSegment, addCircle } from './collide.js';
@@ -126,11 +127,13 @@ export class Structures {
       addSegment(ax, az, bx, bz, Math.min(a0, b0) - .5, Math.max(a1, b1) + 1.3);
     }
   }
+  /** Ground cut away under a pool deck: the paving stays level, so a path across it has no steps. */
+  overBasin(q) { for (const k in this.W.terraces || {}) { const T = this.W.terraces[k]; if (T.pits?.length && (inRing(T.p, q.x, q.z) || T.pits.some(p => inRing(p.p, q.x, q.z)))) return true; } return false; }
   /** Steps on steep footways. Nothing is built where a carriageway or another path crosses, and every handrail is solid. */
   stairs(e) {
     const steps = e.c === 13, Y = (s, q) => e.ramp ? e.ramp[0] + (e.ramp[1] - e.ramp[0]) * s / e.len : deckAt(e, s) ? profileY(e, s) + .04 : groundHeight(q.x, q.z), n0 = Math.max(1, Math.round(e.len / 2)), h = e.w / 2; let any = false; const onRoad = (x, z, m) => { const n = nearestEdge(x, z, r => r.c < 9 && !(r.f & 5), 0); return !!n && n.d < n.e.w / 2 + m; };
     for (let i = 0; i < n0; i++) {
-      const s = e.len * i / n0, t = e.len * (i + 1) / n0, a = line(e, s), b = line(e, t), ya = Y(s, a), yb = Y(t, b), sl = Math.abs(yb - ya) / (t - s); if (this.inPassage(a.x, a.z) || this.inPassage(b.x, b.z)) continue; if (sl < (steps ? .1 : .3)) continue; if ([a, b].some(q => [-h, 0, h].some(o => onRoad(q.x - a.dz * o, q.z + a.dx * o, .25)))) { this.stats.stairsCut = (this.stats.stairsCut || 0) + 1; continue; } any = true;
+      const s = e.len * i / n0, t = e.len * (i + 1) / n0, a = line(e, s), b = line(e, t), ya = Y(s, a), yb = Y(t, b), sl = Math.abs(yb - ya) / (t - s); if (this.inPassage(a.x, a.z) || this.inPassage(b.x, b.z) || this.overBasin(a) || this.overBasin(b)) continue; if (sl < (steps ? .1 : .3)) continue; if ([a, b].some(q => [-h, 0, h].some(o => onRoad(q.x - a.dz * o, q.z + a.dx * o, .25)))) { this.stats.stairsCut = (this.stats.stairsCut || 0) + 1; continue; } any = true;
       const n = Math.max(1, Math.round(Math.abs(yb - ya) / .165)), S = this.S;
       for (let k = 0; k < n; k++) { const u0 = k / n, u1 = (k + 1) / n, y = Math.max(ya + (yb - ya) * u0, ya + (yb - ya) * u1) + .02, A = [a.x + (b.x - a.x) * u0, a.z + (b.z - a.z) * u0], B = [a.x + (b.x - a.x) * u1, a.z + (b.z - a.z) * u1], c = (p, o, v) => [p[0] - a.dz * o, v, p[1] + a.dx * o]; S.loft([c(A, -h, y - .45), c(A, -h, y), c(A, h, y), c(A, h, y - .45)], [c(B, -h, y - .45), c(B, -h, y), c(B, h, y), c(B, h, y - .45)], k % 2 ? COL.walk : COL.kerb); }
       if (!deckAt(e, (s + t) / 2)) for (const o of [-h, h]) { const p = (q, y) => [q.x - a.dz * o, y, q.z + a.dx * o], m = p({ x: (a.x + b.x) / 2, z: (a.z + b.z) / 2 }, 0), x = nearestEdge(m[0], m[2], r => r !== e && r.c >= 9, 0); if (x && x.d < x.e.w / 2 + .5) continue; S.bar(p(a, ya + .95), p(b, yb + .95), .03, COL.iron); S.bar(p(a, ya + .5), p(b, yb + .5), .018, COL.iron); S.bar(p(a, ya), p(a, ya + .95), .025, COL.iron); const A = p(a, 0), B = p(b, 0); addSegment(A[0], A[2], B[0], B[2], Math.min(ya, yb) - .5, Math.max(ya, yb) + 1.3); this.stats.rails = (this.stats.rails || 0) + 1; }

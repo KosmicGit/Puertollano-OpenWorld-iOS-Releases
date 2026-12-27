@@ -21,7 +21,7 @@ export function seatsOf(T) {
 }
 const noseY = T => { const boxy = T.van || T.cls === 'offroad' || T.cls === 'utility' || T.cls === 'bus', van = T.van || T.cls === 'suv' || T.cls === 'offroad', sill = T.wr * .62 + .03; return { yf: lerp(sill, T.hood - (boxy ? .05 : .17), .3), yR: boxy && T.van ? T.belt * .82 : lerp(sill, T.belt - (van ? 0 : .06), .66) }; };
 /** Places of the number plates: [x, y, z, width, height, yaw, pitch]. */
-export function plateSpots(T) { const h = T.L / 2; if (T.bike === 9) return []; if (T.bike) return [[0, .55, -h + .065, .2, .13, Math.PI]]; const { yf, yR } = noseY(T); return [[0, yf, h + .076, .5, .105, 0], [0, T.van ? yR - .12 : yR + .03, -h - .072, .5, .105, Math.PI]]; }
+export function plateSpots(T) { const h = T.L / 2; if (T.bike === 4) return []; if (T.bike) return [[0, .55, -h + .065, .2, .13, Math.PI]]; const { yf, yR } = noseY(T); return [[0, yf, h + .076, .5, .105, 0], [0, T.van ? yR - .12 : yR + .03, -h - .072, .5, .105, Math.PI]]; }
 /** Places of the word that says what a service vehicle is. */
 export function wordSpots(T) { const w = T.W / 2 + .012, S = (y, z, l, q) => [[w, y, z, l, q, Math.PI / 2], [-w, y, z, l, q, -Math.PI / 2]]; if (T.pol) return S(T.pol === 2 ? .52 : .76, T.pol === 1 ? -.3 : T.pol === 2 ? -.1 : -.35, T.pol === 1 ? 1.25 : 1.5, T.pol === 2 ? .17 : .2); if (T.id === 'ambulance') { const x = T.W / 2 * .872 + .02; return [[x, 1.62, .0, 1.5, .24, Math.PI / 2], [-x, 1.62, .0, 1.5, .24, -Math.PI / 2]]; } if (T.id === 'firetruck') return S(.8, -.6, 2.4, .24); if (T.cls === 'bus') return S(1.02, -.4, 2.6, .24); return S(T.belt - .2, -.25, 1.3, .18); }
 const crease = (m, a = .62) => { const g = toCreasedNormals(m.build(), a); return g; };

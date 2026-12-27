@@ -35,18 +35,18 @@ const sat = x => Math.sin(1.45 * Math.atan(x * 8.5));
  * Changes c in place and returns the longitudinal force divided by the mass.
  */
 export function motion(c, T, inp, E, P, dt) {
-  const L = T.wb, v = Math.abs(c.vx), fx = effects(c), mu = T.gr * E.mu * P.grip * fx.grip * (1 + .05 * (c.mods?.tyre || 0)), empty = c.fuel <= 0, run = !fx.dead && !empty; c.running = run;
+  const L = T.wb, v = Math.abs(c.vx), fx = effects(c), mu = T.gr * E.mu * P.grip * fx.grip * (1 + .05 * (c.mods?.tyre || 0)), bici = T.bike === 4, empty = !bici && c.fuel <= 0, run = bici || !fx.dead && !empty; c.running = run;
   c.steer = steerTo(c.steer, clamp(inp.steer + fx.pull * Math.sign(Math.sin(c.odo * .05 + 1)) * 6 * Math.min(1, v / 10), -1, 1), v, L, mu, P, T.st * fx.steer, dt);
   const thr = run ? inp.throttle : 0, brk = inp.brake, g = T.g, share = T.drv === 'a' ? .98 : T.bike ? .74 : T.drv === 'r' ? .6 : .57; let F = 0, drive = 0;
   if (c.vx > -.5 && !(brk > 0 && c.vx < .6)) {
     c.gear = clamp(c.gear, 1, T.n); const wr = v / T.wr * T.fd * g[c.gear - 1] * 9.55; if (wr > T.red * .86 && c.gear < T.n) c.gear++; else if (wr < T.red * .34 && c.gear > 1) c.gear--;
     c.rpm += ((run ? Math.min(T.red * 1.02, Math.max(T.red * .15 + thr * T.red * .26, wr)) : wr * .6) - c.rpm) * Math.min(1, dt * 9);
     const pw = T.P * 1000 * (1 + .12 * (c.mods?.eng || 0)) * fx.power * clamp(c.rpm / (T.red * .72), .35, 1) * (wr > T.red * 1.03 && c.gear === T.n ? 0 : 1) * (v > T.vmax * fx.top ? 0 : 1);
-    drive = thr * Math.min(pw / Math.max(v, 2.5), T.m * G * share * mu); F += drive; if (brk) F -= brk * T.m * G * Math.min(1.1, (.92 + .07 * (c.mods?.brake || 0)) * fx.brake) * mu * Math.min(1, v / .8);
+    drive = bici ? thr * Math.min((inp.power || 125) / Math.max(v, 1.7), T.m * 1.5) * (v > T.vmax * 1.5 ? 0 : 1) : thr * Math.min(pw / Math.max(v, 2.5), T.m * G * share * mu); F += drive; if (brk) F -= brk * (bici ? .5 : 1) * T.m * G * Math.min(1.1, (.92 + .07 * (c.mods?.brake || 0)) * fx.brake) * mu * Math.min(1, v / .8);
   } else {
     c.gear = 1; c.rpm += ((run ? T.red * .17 + brk * T.red * .28 + v * 160 : 0) - c.rpm) * Math.min(1, dt * 8); if (brk && run) F -= v < (T.bike ? 1.5 : 9) ? brk * T.m * 3.6 : 0; if (inp.throttle) F += inp.throttle * T.m * G * .9 * mu;
   }
-  F -= c.vx * v * T.cd + c.vx * (E.loose ? 95 * (1 - T.off * .7) : 13) * T.m / 1300; if (!thr && !brk) F -= clamp(c.vx * 400, -T.m * .5, T.m * .5); if (T.ev && !thr && v > 1.5 && run) { F -= Math.sign(c.vx) * T.m * .55; c.fuel = Math.min(c.fuel + v * dt * .0006, tankOf(T)); } F -= T.m * G * E.slope / Math.hypot(1, E.slope);
+  F -= c.vx * v * T.cd + c.vx * (E.loose ? (bici ? 30 : 95) * (1 - T.off * .7) : bici ? 6 : 13) * T.m / 1300; if (!thr && !brk && !bici) F -= clamp(c.vx * 400, -T.m * .5, T.m * .5); if (T.ev && !thr && v > 1.5 && run) { F -= Math.sign(c.vx) * T.m * .55; c.fuel = Math.min(c.fuel + v * dt * .0006, tankOf(T)); } F -= T.m * G * E.slope / Math.hypot(1, E.slope);
   if (inp.hand) F -= Math.sign(c.vx) * T.m * G * .42 * mu * Math.min(1, v);
   // Tyres: driving takes some grip away from turning, never most of it.
   const lf = L * .5, vv = Math.max(v, 2.2), sg = c.vx < 0 ? -1 : 1, af = Math.atan2(c.vy + c.r * lf, vv) - c.steer * sg, ar = Math.atan2(c.vy - c.r * lf, vv), N = T.m * G * .5, circ = d => lerp(P.couple, 1, Math.sqrt(Math.max(0, 1 - Math.min(1, Math.abs(d) / (N * mu)) ** 2)));
@@ -56,7 +56,7 @@ export function motion(c, T, inp, E, P, dt) {
   if (v > .5) { const cap = P.lat * mu * G / vv, want = clamp(c.vx * Math.tan(c.steer) / L, -cap, cap), k = 1 - Math.exp(-P.assist * (inp.hand ? .02 : 1) * dt); c.r += (want - c.r) * k; if (!inp.hand) c.vy += (clamp(c.vy, -v * .12, v * .12) - c.vy) * Math.min(1, dt * P.slide * 10); }
   if (v < 4) { const k = 1 - v / 4, kr2 = c.vx * Math.tan(c.steer) / L; c.r = lerp(c.r, kr2, Math.min(1, k * dt * 14)); c.vy *= 1 - Math.min(1, k * dt * 12); } if (v < .15 && !thr && !brk && Math.abs(E.slope) < .3) { c.vx *= .8; c.r *= .8; }
   c.slip = Math.max(Math.abs(af), Math.abs(ar)) * Math.min(1, v / 6);
-  if (run && (inp.on ?? 1)) c.fuel = Math.max(0, c.fuel - burn(T, c.vx, thr, dt));
+  if (run && !bici && (inp.on ?? 1)) c.fuel = Math.max(0, c.fuel - burn(T, c.vx, thr, dt));
   return F / T.m;
 }
 /** Head-on share of a collision between two bodies along the normal (nx, nz), pointing from B to A. Returns the speed changes of each. */
