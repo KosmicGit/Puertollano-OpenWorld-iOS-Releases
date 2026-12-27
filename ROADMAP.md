@@ -59,6 +59,17 @@ States: done (tested), partial, planned. "Done" refers to the browser prototype 
 | P6 Map | Done | |
 | P7 Updates | Done; tested from the real GitHub on Linux and Windows, and on one desktop Windows computer (0.0.4) | AppImage, macOS certificate |
 
+## Version 0.0.5: living city, story, gamepad
+
+| Priority | State | Missing |
+|---|---|---|
+| P0 Owner reports, gym, petrol, underpass, riders, collisions | Done and checked in the game | Photographs of two buildings |
+| P1 Requested places, banks, colours, plates | Done from descriptions, aerial photograph and open data | Photographs of the fronts of Helados Romero, La Habana, the pools and a real plate. Fronts of upper Calle Copa and the next parcels of the Paseo, waiting for the cadastre |
+| P2 Coffee, tobacco, sitting, talk, dogs, reactions, cabins, engines, Lika's voice | Done | Judging sound and feel on a real computer; new outer bodies of vehicles |
+| P3 Both doors, breakable furniture, wheelies, delivery, encounters, cells, emergencies | Done | |
+| P4 Chapters, map, clock, gamepad, character | Done | More missions in every chapter. No physical gamepad was available: checked with a simulated one |
+| P5 Tests, update and release | See CHANGELOG.md | |
+
 ## Phase VII: buildings one by one, training, events
 
 | Priority | State | Missing |
@@ -112,5 +123,5 @@ Defects: `Documentation/TechnicalDesign/DEFECT_REGISTER.md`.
 1. Play the Windows build on several desktop computers; measure driving at speed and reduce memory use.
 2. Install Unreal Engine, compile `Game/`, import the landscape and run `APtoCityBuilder` with the cadastral `city.bin`.
 3. Own photographs of twenty facades on the Paseo, starting with Mesón La Venta and Mercadona, and of the places marked REFERENCE_REQUIRED.
-4. Campaign act 2: Tote Laguna's delivery outfit, reusing the courier system.
+4. More missions for chapters 2 to 5, and endings that depend on reputation.
 5. PNOA LiDAR heights for blocks above four storeys.

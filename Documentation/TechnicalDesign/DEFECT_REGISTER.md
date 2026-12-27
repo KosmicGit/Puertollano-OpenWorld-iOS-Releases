@@ -1,3 +1,31 @@
+# Defect register, version 0.0.5
+
+Reported by the owner while playing on 2026-12-27 (R) or found during the work (F). States: `Reported`, `Confirmed`, `Investigating`, `In progress`, `Implemented`, `Runtime verified`, `Blocked`, `Reopened`. `Runtime verified` means visited or used again in the running game from the reported viewpoint. The owner's pictures are not published.
+
+| ID | System and place | Problem | Cause | Sev. | Correction | State | Evidence |
+|---|---|---|---|---|---|---|---|
+| R8-01 | Roads, by the museum | Zebra crossing inside a wider street | Crossing point on the smaller street | B | Crossings inside a wider carriageway are pushed back | Runtime verified | `placement.mjs`, seen |
+| R8-02 | Roads, roundabout by the church (2 reports) | Broken surface and parking bays on the ring | Streets that meet had different heights; bay rule | A | Smoothing by zone, no bays | Runtime verified | `roads.mjs`, driven |
+| R8-03 | Plaza de la Asunción | Shrubs missing | Not modelled | C | Hedges and shrubs | Runtime verified | Seen |
+| R8-04 | Town hall car park | Wrong shape and rows | Generic bays | B | Measured area and rows | Runtime verified | Seen |
+| R8-05 | Square by the museum | Gap where a building stands | Missing in the source | B | Building added | Runtime verified; its front needs a photograph | Seen |
+| R8-06 | Square of the miners' monument | Generic square | No individual work | B | Rebuilt | Runtime verified | Seen |
+| R8-07 | Bus stop over the railway cover | Shelter below the paving | Height of the ground, not of the cover | A | `topHeight()` for furniture | Runtime verified | Seen |
+| R8-08 | Underpass (6 reports) | Camera, roof, walls, entrance and exit | Lid without collision, cut open, camera through the roof | A | Rebuilt passage, own camera | Runtime verified | `phase6.mjs`, walked both ways |
+| R8-09 | Dog garden | Missing | Not modelled | B | Built with fences, gates and agility pieces | Runtime verified | Walked |
+| R8-10 | Railing | Floating stretch | Rail drawn across a gap | B | Long gaps split | Runtime verified | Seen |
+| R8-11 | Corner of the Cervantes school | Wrong corner | Rule-based | B | Rebuilt | Runtime verified; the building beside it needs a photograph | Seen |
+| R8-12 | Footway after the underpass, edge 4269 | Could not be entered; badly built | Levelled ground of a retaining wall 1.5 m above it | A | Wall and ground lowered, footway levelled, wall foot to the ground | Runtime verified. 4269 is an identifier of the walking graph, not a street name | `phase6.mjs`, walked to the end |
+| R8-13 | Gym membership | It could not be paid | Buttons in a field that the panel ignores | A | Fixed at its source | Runtime verified with the real buttons | `phase8.mjs` |
+| R8-14 | Petrol station | The pump hid the car door | One prompt for two actions | A | A key for each | Runtime verified | `services.mjs` |
+| R8-15 | Motorcycles | The rider did not sit on the saddle | One pose for every machine | B | Hands, feet and hips from the machine itself | Runtime verified | Seen, seven models |
+| R8-16 | Banks | Flat fronts without a door, green signs, hanging in the air on slopes | A slab over the door | B | New front | Runtime verified, 15 branches | Seen, `phase8.mjs` |
+| F8-01 | 29 shops | Door and sign inside the wall | Bodies in front of the wall | A | Moved to the visible wall | Runtime verified | `phase8.mjs` |
+| F8-02 | Pause | P and the menu button did nothing with the mouse captured | Condition meant for Escape | B | Fixed | Runtime verified | `phase8.mjs` |
+| F8-03 | Plaza over the railway | Invisible second floor | Walking decks on a flat cover | A | Removed | Runtime verified | `world.mjs` |
+| F8-04 | Upper Calle Copa | Fronts by rule | No individual work yet | C | Terrain, footways and pools corrected; fronts pending | In progress | |
+| F8-05 | Cadastre service | It refused every request on 2026-12-27 | Outside the project | C | Next batch of fronts waits for it | Blocked | |
+
 # Defect register, phase VII
 
 Reported by the owner while playing on 2026-12-26 (R) or found during the work (F). State `Verified` means that the place was visited again in the running game after the correction.

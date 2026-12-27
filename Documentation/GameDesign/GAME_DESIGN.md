@@ -16,14 +16,17 @@ Explore on foot, take a car, earn through missions, taxi fares and discoveries, 
 
 ## Campaign outline
 
-| Act | Theme | Content |
-|---|---|---|
-| 1 | Return | Errands for Eusebio and Remedios; the Paseo, Argamasilla, the headframes |
-| 2 | Work | Tote Laguna's delivery outfit; the industrial estates; first choice between speed and people |
-| 3 | What stays | A fictional redevelopment plan divides the neighbourhood association |
-| 4 | Decision | Nieves decides what to do with the archive, the business and herself; endings follow reputation |
+Five chapters, in `Prototype/src/chapters.js`. A chapter closes when its missions and its everyday goals are done; that opens the next one, pays once and shows a card. The phone lists what is left.
 
-Acts 2 to 4 are planned. Three missions of act 1 and a separate three-mission criminal story exist.
+| Chapter | Missions | Everyday goals |
+|---|---|---|
+| 1 A new life | Agua agria | Have a coffee, sit down, finish a first job |
+| 2 Getting to know Puertollano | Coal memory, Four corners | Meet Lika, have an ice cream |
+| 3 On wheels | The road to Cabezuelo, a van that does not start | Fill the tank, choose the favourite vehicle, ask Lika to bring it |
+| 4 Earning a living | A warehouse with a short count | Train at a gym, five jobs, view a home for sale |
+| 5 Decisions | The plot | None |
+
+The four new missions are short. The conflict about the redevelopment plan has its first chapter-ending decision and not yet its consequences: the campaign is a complete frame with few missions, not a finished story. Endings that depend on reputation are planned. The names and the company are invented.
 
 ## Rules
 

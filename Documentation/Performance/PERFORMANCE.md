@@ -107,3 +107,16 @@ Loading took 33.7 s before and 30.1 s now. The current build was measured twice:
 The picture pipeline adds full-screen passes (contact shadows, bloom, antialiasing). Their cost depends on the graphics card and **has not been measured on one**. Each can be switched off separately in the settings, and the Low preset runs without contact shadows and bloom.
 
 Shaders are now built for the pipeline while loading. Before that fix, ten programs were compiled during the first minutes of play; now it is five.
+
+## Version 0.0.5: before and after
+
+`Tools/Validation/benchmark.mjs`, one build after the other on the same server without a graphics card: 2,400 steps per route at 18:00, High preset. "Before" is 0.0.4. Logic in milliseconds, median / 95th / 99th percentile. Scene: draw calls / million triangles.
+
+| Route | Logic before | Logic now | Scene before | Scene now |
+|---|---|---|---|---|
+| Walking down the Paseo | 1.8 / 6.2 / 9.7 | 1.9 / 6.2 / 9.1 | 1337 / 7.08 | 1441 / 7.29 |
+| Driving through the centre | 1.6 / 6.4 / 9.7 | 1.5 / 5.6 / 8.8 | 2197 / 7.71 | 2302 / 8.18 |
+| Driving north | 1.3 / 5.2 / 9.0 | 1.3 / 6.0 / 9.0 | 1595 / 6.95 | 1643 / 7.03 |
+| Open road | 0.8 / 3.7 / 5.9 | 0.9 / 4.2 / 6.6 | 1389 / 4.94 | 1415 / 4.89 |
+
+The logic costs the same within the noise of this server. The scene has up to 8 % more draw calls and 6 % more triangles in the centre: shop fronts, plates and furniture that can fall. The page uses about 100 MB more. Loading took 19.3 s before and 24.2 s now, in single runs. **Frames per second were not measured: there was no graphics card.**

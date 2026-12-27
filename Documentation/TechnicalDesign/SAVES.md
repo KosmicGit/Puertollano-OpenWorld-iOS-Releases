@@ -12,4 +12,6 @@ Every save has a format version, `v`. The present one is **3**. `Prototype/src/s
 
 Version 0.0.3 keeps format 3 and adds `sys.fitness` and `sys.tino`. A save without them starts from the old `sys.fit` and from a dealer who has not written yet.
 
+Version 0.0.5 keeps format 3 and adds `sys.fx` and `sys.packs` (effects, opened packs), `sys.fav`, `sys.jail`, `sys.story`, and more fields in `sys.persona`. A save without a story opens every chapter. `Tests/fixtures/save-0.0.4.json` was written by the real 0.0.4 and `phase8.mjs` opens it.
+
 A save made by a newer version is left alone, with a message. Unknown objects or missions are dropped without touching the rest. Adding a version: raise `SAVE_V`, add the step, add a case to `Tests/unit.mjs`.

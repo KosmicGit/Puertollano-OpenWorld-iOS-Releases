@@ -4,6 +4,11 @@
 
 | Feature | Status | Notes |
 |---|---|---|
+| Story in five chapters | Tested: opening, closing, pay, old saves; the four new missions played from start to end | Few missions in each chapter |
+| Coffee, tobacco, sitting, breakable furniture, wheelies, delivery, cells | Tested | `Tests/phase8.mjs`. Gestures and sound judged only by eye and by measurement |
+| Gamepad | Tested with a simulated device | No physical gamepad has been tried |
+| Collision between every kind of thing | Tested | `Documentation/TechnicalDesign/COLLISION_MATRIX.md` |
+| Places of version 0.0.5 | Implemented and visited | Several fronts are based on descriptions: see the defect register |
 | Phone, removing the destination, terraces, falls, stairs | Tested | `Tests/phase5.mjs` |
 | Monuments, Las Pocitas, ramps, station hall, tobacconists, patrols | Tested | `Tests/landmarks.mjs`; how close each one is: `Documentation/WorldDesign/REFERENCE_REGISTRY.md` |
 | Corrections survive a rebuild of the world | Tested | `Data/Overrides/overrides.json`, applied on load |

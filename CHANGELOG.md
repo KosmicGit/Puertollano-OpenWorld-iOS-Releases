@@ -1,5 +1,60 @@
 # Changelog
 
+## 0.0.5 alpha
+
+A story in chapters, people who sit and talk, a coffee that does something, gamepad support, and every place reported by the owner while playing 0.0.4 corrected and visited again.
+
+**Critical fixes**
+
+- Gym desk: the pay buttons were never drawn, because its rows used a field that the panel does not read. They are drawn now, and one press charges once.
+- Petrol stations: the pump prompt hid the one for getting into the car. Both have their own key and line. Refuelling takes time and can be cancelled; only the litres served are charged.
+- Underpass: solid roof, clean tunnel, side entrance and exit. The footway after the exit (graph edge 4269) was closed by an invisible floor a metre and a half above it, the levelled ground of a retaining wall.
+- Twenty-nine shops had their door and sign inside a body of the building that stands in front of the wall given by the sources. They are on the visible wall now.
+- With the mouse captured, P and the menu button of a gamepad did not open the menu.
+
+**Places**
+
+- Square of the miners' monument, municipal pools and courts of Calle Copa, Pasaje del Tauro, Helados Romero, La Habana, dog garden, town hall car park, roundabout by the church, corner of the Cervantes school, missing building by the museum.
+- Bank fronts rebuilt: stone piers down to the pavement, glass, a door in the middle, band and cash machine in place. Two brands that no longer exist are gone.
+- Chains carry the colour one knows them by, in neutral lettering. Greengrocers, florists, barbers, bookshops and ironmongers show their trade: awnings, crates, plants, pole, press rack, ladder.
+- Street name plates on corner buildings, in a generic enamel design.
+- Things that stand on a railway cover (stops, lamps, trees) stand on the cover and not on the ground below. Retaining walls reach the present ground.
+
+**People**
+
+- Coffee and tobacco with visible gestures and effects of five minutes: coffee adds 12 % of speed; tobacco takes 12 % away and tires sooner. Effects are saved, shown on screen and do not add up.
+- Sitting on benches, chairs and at bus stops, for the player and for passers-by, who sit down, get up, talk facing each other and smoke.
+- Dogs with joints and a lead.
+- Character editor: seven tones of skin, five faces, eye colours, brows, four kinds of beard, nine cuts, six builds, glasses, earrings and starting clothes. New head model. Passers-by have different silhouettes and hair too.
+
+**Vehicles**
+
+- Entry by both front doors, with the right hinge and sliding over the seat.
+- Riders are fitted to their motorcycle. Wheelies that can be held, and lost.
+- Lamps, signs, bins and traffic lights fall when hit hard enough for their mass and come back later.
+- Cabins by class with working instruments; engine voices for each class.
+- Lika brings the favourite vehicle (J, or the phone). Her voice is made in code; no recording is used.
+
+**Police and emergencies**
+
+- Patrols already on the road answer first. Below level 4, or without a weapon in the player's hand, nobody shoots. A stunner may come out from level 2, about half of the times, always after a warning that can be obeyed.
+- New cells. Being arrested costs no money by itself, and a detention survives saving.
+- Small fires and falls in the street, with fire engine or ambulance; traffic pulls over for sirens.
+
+**Story**
+
+- Five chapters with the missions that existed, four new ones and everyday goals. Games started before 0.0.5 keep every job open.
+
+**Interface**
+
+- Gamepads: Xbox, PlayStation and generic lettering, own bindings, dead zone, vibration, menus, and changing device at any moment.
+- Map: one click inspects, two set or remove the destination.
+- Length of the day: 30 minutes (20 light, 10 dark) by default, and three other paces.
+
+**Updates**
+
+- Candidates (`-rc`) are never offered to an ordinary copy.
+
 ## 0.0.4 alpha
 
 Updates, and one small fix. Needed by everybody who installed 0.0.2 or 0.0.3.

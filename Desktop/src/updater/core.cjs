@@ -30,9 +30,9 @@ function checkManifest(M) {
 }
 const fail = (code, msg) => Object.assign(new Error(msg || code), { code });
 
-/** The newest published release that this copy may use. Drafts, releases without a signed manifest and older ones are left out. */
+/** The newest published release that this copy may use. Candidates (v1.2.3-rc.1) are only for whoever already runs one. Drafts, releases without a signed manifest and older ones are left out. */
 function pickRelease(list, current, channel) {
-  const ok = (Array.isArray(list) ? list : []).filter(r => r && !r.draft && parse(r.tag_name) && (channel === 'alpha' || !r.prerelease) && compare(r.tag_name, current) > 0 && r.assets?.some(a => a.name === 'update-manifest.json') && r.assets.some(a => a.name === 'update-manifest.sig')); ok.sort((a, b) => compare(b.tag_name, a.tag_name)); return ok[0] || null;
+  const mine = parse(current)?.pre, ok = (Array.isArray(list) ? list : []).filter(r => r && !r.draft && parse(r.tag_name) && (!parse(r.tag_name).pre || mine) && (channel === 'alpha' || !r.prerelease) && compare(r.tag_name, current) > 0 && r.assets?.some(a => a.name === 'update-manifest.json') && r.assets.some(a => a.name === 'update-manifest.sig')); ok.sort((a, b) => compare(b.tag_name, a.tag_name)); return ok[0] || null;
 }
 /** Decides between the changed files and the whole package. */
 function plan(M, platform, current, whole) {

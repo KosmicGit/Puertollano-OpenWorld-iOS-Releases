@@ -52,3 +52,7 @@ From UTM coordinates: `x = E - 403713`, `z = 4282700 - N`.
 Any step may have `actors` (`name`, `look`, `at`, `yaw`, `guard` with a `path`), `cp: 1` to make it a checkpoint, `night: 1` and `msg`. Points are moved to the nearest pavement or path unless they carry `snap: 0`. After a failure the player goes back to the last checkpoint or leaves it. The state is saved with the game.
 
 People, companies and plots are invented. Real places are only scenery, and no crime ever happens at a real business.
+
+## Since 0.0.5
+
+Missions of the story live in `chapters.js` (`MISSIONS7`), in the same format. `OPENS` says from which chapter a mission can be offered; one that is not there belongs to chapter 1. `CHAPTERS[n].tasks` are everyday goals: a flag of `G.story.got` that the system concerned sets when it happens. The choice of a step may carry `ax`, points of reputation by axis. A game saved before 0.0.5 opens every chapter at once, so that nothing it had is taken away.

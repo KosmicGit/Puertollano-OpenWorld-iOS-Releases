@@ -61,6 +61,8 @@ Saves, settings and logs live in the user's data folder, never in the installati
 2. Add the section to `CHANGELOG.md`, and a short text for players in Spanish and English to `Tools/Release/player-notes.json`. That text is what the game shows under *Ver novedades*.
 3. Tag `vX.Y.Z`. The workflow builds, tests on five systems, writes the manifest, signs it and publishes. Versions 0.x are pre-releases and use the `alpha` channel.
 
+A candidate has the version `X.Y.Z-rc.N`. It is built and tested by a manual run of the workflow and stays there as an artifact: it is not published, because copies up to 0.0.4 would take it for an ordinary release. From 0.0.5 on, a candidate that were published would only be offered to another candidate.
+
 Without the secret the release is published all the same, but the game will not offer it. To set it up once:
 
 ```

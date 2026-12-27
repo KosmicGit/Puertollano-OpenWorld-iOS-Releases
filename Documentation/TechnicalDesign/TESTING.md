@@ -14,6 +14,8 @@
 | Places of phase V | `node ../Tests/landmarks.mjs` | Overrides, monuments, steps and ramps walked on foot, gates and hours, court, tobacconists, station, ambulance base, patrols |
 | Phase VI | `node ../Tests/phase6.mjs` | Underpass and passage walked both ways, gear, ten missions, retry and cancel, Lika, residents, street events, new jobs, directions on foot |
 | Phase VII | `node ../Tests/phase7.mjs` | Gym access and nine exercises, limits of training, effects, saves of 0.0.2, phone app, night merchant around the clock, world events from start to end, seeds, rebuilt fronts, news after an update |
+| Version 0.0.5 | `node ../Tests/phase8.mjs` | Gym desk, coffee, tobacco, sitting, talk, both doors, breakable furniture, wheelies, delivery, detention, fires and falls, clock, gamepad (simulated), plates, chapters, character, dogs, shop doors, a save written by 0.0.4 |
+| Collisions | `node ../Tests/collision.mjs` | Every pair of COLLISION_MATRIX.md, measured |
 | Architecture | `node ../Tests/architecture.mjs` | Identifiers and hand-made fronts after the world is rebuilt in another order. Needs no browser |
 | Roads | `node ../Tests/roads.mjs` | All 380 km of road: width, steps, slopes, tilt, junctions, one-way ends, false bridges, things on the carriageway. Fails when a count grows; `--write` accepts the new counts |
 | Updater | `node ../Tests/updater.mjs` | Signature, tampering, hashes, missing space, cut download, rollback at every point, no browser |

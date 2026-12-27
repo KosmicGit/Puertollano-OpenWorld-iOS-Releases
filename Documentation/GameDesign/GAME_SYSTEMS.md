@@ -119,3 +119,31 @@ Three missions from Rufo Candil: a van, a confrontation, a savings bank that exi
 ## Economy
 
 Start with 40 €. Meals 8 to 17 €, clothes 9 to 126 €, weekly rent from 50 €, scooter 290 €, cars 780 to 6,900 €, homes 2,750 to 17,300 €. Selling a vehicle returns less than its price in every tested case.
+
+## Coffee and tobacco
+
+`consume.js`. An effect lasts 300 seconds of play, is saved, is shown as a chip with its time and starts again with the next one instead of adding up. Coffee: speed x1.12, effort x0.95. Tobacco: speed x0.88, effort x1.35. Tobacco has no benefit by design, needs a lighter, and is refused indoors and in vehicles.
+
+## Sitting
+
+`sit.js`. Benches, chairs, sofas and the seats of bus stops are the same list that passers-by use (`crowd.seats`), so a seat has one owner at a time. Coffee can be had sitting down; walking or using the key gets up.
+
+## Street furniture that breaks
+
+`posts.js`. Each kind has a speed at which it gives way, corrected by the mass of the vehicle: sign 4.5 m/s, bin 3, park lamp 8, traffic light 9.5, street lamp 12. It falls as a rod, its light goes out, the vehicle loses speed and is damaged, and it is back when nobody is near. Hitting it in front of the police is an offence.
+
+## Lika's delivery
+
+`delivery.js`. The favourite is chosen on the phone. She drives the real vehicle of the garage along the streets from out of sight, hands over the keys and leaves. Refused while driving, indoors, wanted, detained, beside the vehicle or within 150 s of the last errand. There is never a second copy: the vehicle that comes is the one that was parked. If she cannot arrive it is left on the nearest street.
+
+## Police encounters
+
+`Encounter` in `police.js`, on top of the states of a stop. Level 1: talking only. From level 2, somebody who runs within 4 to 11 metres may be warned about the stunner, half of the times; stopping or raising the hands during the warning cancels it. From level 4 and only with a weapon in hand comes the order to drop it, two seconds, and then shots that wound. Nobody shoots at a car, at somebody unarmed or at somebody who has given up. Everything here is a game rule: no real procedure is described.
+
+## Time
+
+`clock.js`. A day lasts 30 minutes: 20 of daylight and 10 of night. Short 10 + 5, long 40 + 20, or real time. Until 0.0.4 it was 24 minutes.
+
+## Gamepad
+
+`pad.js` reads the standard mapping; a pad without it works with its raw order and can be bound again. The names on screen follow the family of the pad and the last device used.
