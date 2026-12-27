@@ -1,5 +1,5 @@
 {
- "date": "2026-12-27T16:37:03.748Z",
+ "date": "2026-12-27T16:58:49.025Z",
  "results": [
   {
    "name": "Gym: the pass is paid from its desk with one press and one charge",
@@ -85,7 +85,7 @@
      "sign": true,
      "signal": true
     },
-    "down": 3,
+    "down": 4,
     "after": 0
    }
   },
@@ -115,7 +115,7 @@
    "name": "Police: arrested without a fee, held in the cell, released at the end",
    "ok": true,
    "info": {
-    "t": 21,
+    "t": 19,
     "kind": "cell",
     "m": 500,
     "saved": true,
@@ -287,7 +287,7 @@
    "name": "Reactions: a bump and a car too close get an answer, not the same from everybody, and a blocked driver uses the horn",
    "ok": true,
    "info": {
-    "bump": 7,
+    "bump": 6,
     "looked": 6,
     "horn": 1,
     "said": 6,
@@ -298,7 +298,7 @@
    "name": "Animals: a walked dog stays with its owner and out of the walls",
    "ok": true,
    "info": {
-    "far": 1.35
+    "far": 1.06
    }
   },
   {
