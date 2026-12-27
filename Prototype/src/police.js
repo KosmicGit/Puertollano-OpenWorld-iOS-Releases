@@ -47,7 +47,7 @@ export class Response {
       // The officer may be the one who went away, called to something else: that is nobody's flight.
       if (far && this.ran < K.fleeDist) { this.warned = false; this.to('investigate'); return A; }
       if (this.away > K.fleeTime || far) { this.resisted = true; A.push('resist'); this.to('pursuit'); return A; }
-      this.still = comply ? this.still + dt : 0; if (this.still > K.comply && c.dist < K.near && c.los) { const o = this.outcome(c.rep); if (o === 'arrest') { if (c.car) A.push('orderOut'); else { this.to('arrest'); A.push('cuff'); } } else { A.push('outcome:' + o); this.resolve(); } } return A;
+      this.still = comply ? this.still + dt : 0; /* Somebody who waits without moving is dealt with even when a low wall or a step keeps the officer a few metres away. */ if ((this.still > K.comply && c.dist < K.near && c.los || this.still > 7 && c.dist < K.near + 3)) { const o = this.outcome(c.rep); if (o === 'arrest') { if (c.car) A.push('orderOut'); else { this.to('arrest'); A.push('cuff'); } } else { A.push('outcome:' + o); this.resolve(); } } return A;
     }
     if (S === 'pursuit') {
       if (!c.seen) { this.lostT += dt; if (this.lostT > K.lost) { this.to('investigate'); return A; } } else this.lostT = 0;
