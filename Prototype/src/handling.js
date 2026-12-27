@@ -46,7 +46,7 @@ export function motion(c, T, inp, E, P, dt) {
   } else {
     c.gear = 1; c.rpm += ((run ? T.red * .17 + brk * T.red * .28 + v * 160 : 0) - c.rpm) * Math.min(1, dt * 8); if (brk && run) F -= v < (T.bike ? 1.5 : 9) ? brk * T.m * 3.6 : 0; if (inp.throttle) F += inp.throttle * T.m * G * .9 * mu;
   }
-  F -= c.vx * v * T.cd + c.vx * (E.loose ? 95 * (1 - T.off * .7) : 13) * T.m / 1300; if (!thr && !brk) F -= clamp(c.vx * 400, -T.m * .5, T.m * .5); F -= T.m * G * E.slope / Math.hypot(1, E.slope);
+  F -= c.vx * v * T.cd + c.vx * (E.loose ? 95 * (1 - T.off * .7) : 13) * T.m / 1300; if (!thr && !brk) F -= clamp(c.vx * 400, -T.m * .5, T.m * .5); if (T.ev && !thr && v > 1.5 && run) { F -= Math.sign(c.vx) * T.m * .55; c.fuel = Math.min(c.fuel + v * dt * .0006, tankOf(T)); } F -= T.m * G * E.slope / Math.hypot(1, E.slope);
   if (inp.hand) F -= Math.sign(c.vx) * T.m * G * .42 * mu * Math.min(1, v);
   // Tyres: driving takes some grip away from turning, never most of it.
   const lf = L * .5, vv = Math.max(v, 2.2), sg = c.vx < 0 ? -1 : 1, af = Math.atan2(c.vy + c.r * lf, vv) - c.steer * sg, ar = Math.atan2(c.vy - c.r * lf, vv), N = T.m * G * .5, circ = d => lerp(P.couple, 1, Math.sqrt(Math.max(0, 1 - Math.min(1, Math.abs(d) / (N * mu)) ** 2)));

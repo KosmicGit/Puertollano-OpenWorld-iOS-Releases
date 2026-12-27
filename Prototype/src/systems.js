@@ -1,5 +1,7 @@
 // Living-city systems: entering places, shops, homes, garage, jobs, police career, fictional pursuit, combat and mission extensions.
 import { readStory } from './chapters.js';
+import { plateFor } from './plates.js';
+import { aroundCars } from './around.js';
 import { Delivery } from './delivery.js';
 import { EFFECT, effectOf, begin as beginFx, tickFx, readFx, fromPack, smokeRefusal } from './consume.js';
 import * as THREE from 'three';
@@ -75,8 +77,10 @@ export class Systems {
     if (reinstate(G.career, G.day)) this.x.toast(this.L('Vuelves al servicio', 'You are back on the force'));
   }
   // ---- vehicles -------------------------------------------------------------------------------------------------------------
+  /** The number of a vehicle of the player's, made once and kept in the save. */
+  plateOf(o) { const g = this.x.G.garage?.[o.vid]; return g ? g.plate ||= plateFor(o.vid * 977 + g.t * 53 + Math.random() * 9000) : undefined; }
   syncOwn() { const o = this.x.own(), g = o && this.x.G.garage[o.vid]; if (g) { g.h = Math.round(o.health); g.parts = { eng: o.eng, body: o.body, tyre: o.tyre, susp: o.susp }; g.fuel = o.fuel; g.odo = Math.round(g.base0 !== undefined ? g.base0 + o.odo / 1000 : g.odo); g.c = '#' + o.color.getHexString(); g.mods = { ...o.mods }; } }
-  bring(vid, p) { this.syncOwn(); const g = this.x.G.garage[vid]; if (!g) return null; const c = new Car(g.t, p.x, p.z, p.yaw, K(g.c)); if (g.parts) Object.assign(c, g.parts); else c.health = Math.max(20, g.h); if (c.eng < 20) c.eng = 20; if (Number.isFinite(g.fuel)) c.fuel = Math.max(3, g.fuel); c.mods = { ...g.mods }; c.vid = vid; g.base0 = g.odo; this.x.setOwn(c); return c; }
+  bring(vid, p) { this.syncOwn(); const g = this.x.G.garage[vid]; if (!g) return null; const c = new Car(g.t, p.x, p.z, p.yaw, K(g.c)); c.plate = g.plate ||= plateFor(vid * 977 + g.t * 53 + Math.random() * 9000); if (g.parts) Object.assign(c, g.parts); else c.health = Math.max(20, g.h); if (c.eng < 20) c.eng = 20; if (Number.isFinite(g.fuel)) c.fuel = Math.max(3, g.fuel); c.mods = { ...g.mods }; c.vid = vid; g.base0 = g.odo; this.x.setOwn(c); return c; }
   addCar(t, c, price, extra = {}) { this.x.G.garage.push({ t, c, h: 100, odo: 0, mods: {}, spent: 0, paid: price, ...extra }); return this.x.G.garage.length - 1; }
   removeCar(vid) { const G = this.x.G; if (G.fav === vid) G.fav = null; else if (G.fav > vid) G.fav--; this.delivery.cancel(''); const o = this.x.own(); this.x.G.garage.splice(vid, 1); if (o) { if (o.vid === vid) this.x.setOwn(null); else if (o.vid > vid) o.vid--; } }
   /** Called when the player gets into a vehicle that is not hers. */
@@ -233,7 +237,7 @@ export class Systems {
   tinoLook() { return { ...look(7711), top: K('#3a3f3c'), sleeve: K('#3a3f3c'), jacket: K('#5b4a34'), legs: K('#2a2d30'), cap: K('#6b2f22'), bag: null, skirt: null, shopL: null, shopR: null }; }
   actor(x, z, yaw, lk, o = {}) { const a = { x, z, y: groundHeight(x, z), yaw, v: 0, ph: 0, L: typeof lk === 'object' ? lk : look(lk), ...o }; this.actors.push(a); return a; }
   /** Move a person toward a heading with collisions and matching gait. */
-  move(a, yaw, v, dt) { a.v = lerp(a.v, v, Math.min(1, dt * 7)); a.yaw += wrapPi(yaw - a.yaw) * Math.min(1, dt * 9); a.x += Math.sin(a.yaw) * a.v * dt; a.z += Math.cos(a.yaw) * a.v * dt; const h = resolve(a, .3, a.y, 1.6); a.y = surfaceHeight(this.x.W, a.x, a.z, a.y || 1e4); return h; }
+  move(a, yaw, v, dt) { a.v = lerp(a.v, v, Math.min(1, dt * 7)); a.yaw += wrapPi(yaw - a.yaw) * Math.min(1, dt * 9); a.x += Math.sin(a.yaw) * a.v * dt; a.z += Math.cos(a.yaw) * a.v * dt; const S = this.x.solid?.(); if (S?.length && !a.inCar) aroundCars(a, S, .22, a.y ?? 0, a.x + Math.sin(yaw) * 4, a.z + Math.cos(yaw) * 4, Math.abs(a.v) * dt, a.sl ||= {}); const h = resolve(a, .3, a.y, 1.6); a.y = surfaceHeight(this.x.W, a.x, a.z, a.y || 1e4); return h; }
   fleeFrom(a, px, pz, v, dt) { if ((a.ft = (a.ft || 0) - dt) < 0) { a.ft = .5; const base = Math.atan2(a.x - px, a.z - pz); let b = -9, by = base; for (let i = 0; i < 12; i++) { const y = base + (i % 2 ? 1 : -1) * Math.ceil(i / 2) * .5, k = clearRay(a.x, a.y + 1, a.z, a.x + Math.sin(y) * 14, a.y + 1, a.z + Math.cos(y) * 14), s = k * 1.6 + Math.cos(wrapPi(y - base)) + Math.cos(wrapPi(y - a.yaw)) * .5; if (s > b) { b = s; by = y; } } a.fy = by; } this.move(a, a.fy, v, dt); }
   /** Head for a point, sidling along walls when the straight line is blocked. */
   seek(a, x, z, v, dt) { if ((a.ft = (a.ft || 0) - dt) < 0) { a.ft = .35; const base = Math.atan2(x - a.x, z - a.z), D = Math.hypot(x - a.x, z - a.z), R = Math.min(D, 7); let b = -9, by = base; for (let i = 0; i < 12; i++) { const y = base + (i % 2 ? 1 : -1) * Math.ceil(i / 2) * .5, k = clearRay(a.x, a.y + .9, a.z, a.x + Math.sin(y) * R, a.y + .9, a.z + Math.cos(y) * R), s = Math.min(1, k * 1.05) * 1.8 + Math.cos(wrapPi(y - base)) + Math.cos(wrapPi(y - (a.fy ?? y))) * .35; if (s > b) { b = s; by = y; } } a.fy = by; } this.move(a, a.fy, v, dt); }

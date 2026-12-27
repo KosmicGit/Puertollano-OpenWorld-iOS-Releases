@@ -7,6 +7,8 @@ import { look, similarity } from './people.js';
 import { Ragdoll } from './ragdoll.js';
 import { Loose } from './loose.js';
 import { track } from './gait.js';
+import { aroundCars } from './around.js';
+const Q3 = {};
 import { Mesher } from './build3d.js';
 
 const EAT = new Set(['bar', 'restaurant', 'bakery', 'icecream']);
@@ -62,7 +64,7 @@ export class Crowd {
   update(dt0, P, density, cars, rain, ctx = {}) { const dt = dt0; this.tk = (this.tk || 0) + 1;
     this.cam = ctx.cam; const hour = ctx.hour ?? 12; this.cold = ctx.cold ?? .6;
     if ((this.t = (this.t || 0) - dt) < 0) { this.t = 1.2; this.E = edgesAround(P.x, P.z, 125, this.ok); this.total = this.E.reduce((a, e) => a + e.pw * e.len, 0); this.near = this.doors.filter(d => Math.abs(d.x - P.x) < 130 && Math.abs(d.z - P.z) < 130); }
-    const want = Math.round(clamp((this.total || 0) / 34, 0, this.max) * density * (rain > .3 ? .45 : 1)), q = {}; this.want = want;
+    const B = ctx.solid || []; const want = Math.round(clamp((this.total || 0) / 34, 0, this.max) * density * (rain > .3 ? .45 : 1)), q = {}; this.want = want;
     if (this.E?.length && this.list.length < want) { for (let i = 0; i < (this.warm ? 2 : 6) && this.list.length < want; i++) this.spawn(P, hour, rain); if (this.warm && Math.random() < dt * 1.5) { const D = this.near[Math.random() * this.near.length | 0]; if (D && hour >= D.shop.open && hour < D.shop.close && Math.hypot(D.x - P.x, D.z - P.z) > 8) { const p = this.add(D.x, D.z, { e: D.e, s: D.s, yaw: D.yaw }); if (!EAT.has(D.shop.kind) && Math.random() < .6) this.shopBags(p); } } }
     if (this.list.length >= want * .85) this.warm = true;
     for (let i = this.list.length - 1; i >= 0; i--) {
@@ -92,6 +94,7 @@ export class Crowd {
         p.ox = p.x; p.oz = p.z; const dx = tx - p.x, dz = tz - p.z, d = Math.hypot(dx, dz), T = p.vt * (rain > .3 ? 1.5 : 1) * (p.buddy ? clamp(.4 + d, 0, 1.6) : 1); p.v = lerp(p.v, p.buddy && d < .15 ? p.buddy.v : T, Math.min(1, dt * 3)); if (d > .02) { const mv = Math.min(d, (p.v + Math.min(d, 2) * .5) * dt * 1.15), r = { x: p.x + dx / d * mv, z: p.z + dz / d * mv }; resolve(r, .22, p.y, 1.6); p.x = r.x; p.z = r.z; if (mv > dt * .12) { const ax = p.x - p.ox, az = p.z - p.oz; if (Math.hypot(ax, az) > dt * .12) face(Math.atan2(ax, az), 9); } }
         if (d > 7 && !p.buddy) { p.s -= p.dir * p.v * dt; p.stuck = (p.stuck || 0) + dt; if (p.stuck > 5 && !this.visible(p.x, p.y, p.z)) this.drop(i); else if (p.stuck > 9) { const n = nearestEdge(p.x, p.z, this.ok, 1); if (n) { p.e = n.e; p.s = n.s; p.stuck = 0; } } } else p.stuck = 0;
       }
+      if (B.length) { const q0 = { x: p.x, z: p.z }; if (aroundCars(q0, B, .2, p.y ?? 0, p.act === 'enter' ? p.door.x : p.e ? edgePoint(p.e, clamp(p.s + p.dir * 3, 0, p.e.len), 1, this.side(p.e, p.k), Q3).x : p.x, p.act === 'enter' ? p.door.z : p.e ? Q3.z : p.z, Math.max(.3, p.v) * dt, p.sl ||= {})) { resolve(q0, .18, p.y, 1.6); p.x = q0.x; p.z = q0.z; p.stuck = Math.max(0, (p.stuck || 0) - dt * .7); } }
       p.y = surfaceHeight(this.W, p.x, p.z, p.y || 1e4); track(p, dt);
       if (p.dog) this.dogs.tick(p.dog, p, dt);
     }
