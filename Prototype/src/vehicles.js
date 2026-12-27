@@ -166,7 +166,7 @@ export class Traffic {
   }
   update(dt, P, density, time, hazards) {
     if ((this.t = (this.t || 0) - dt) < 0) { this.t = 1; this.edgeCache = edgesAround(P.x, P.z, 330, e => e.c < 8 && !(e.f & FLAG.TUNNEL)); } if (this.t === 1 && this.edgeCache.length) { let a = 0, w = 0; for (const e of this.edgeCache) { a += this.share(e) * e.len; w += e.len; } this.busy = clamp(.45 + .55 * a / w / .95, .4, 1.25); } const want = Math.round(this.max * density * (this.busy || 1)); if (this.cars.length < want) for (let i = 0; i < 3; i++) this.spawn(P.x, P.z, this.warm ? 130 : 25, 320); if (this.cars.length >= want * .8) this.warm = true;
-    for (let i = this.cars.length - 1; i >= 0; i--) { const c = this.cars[i]; if (Math.hypot(c.x - P.x, c.z - P.z) > 380 || c.dead) { this.cars.splice(i, 1); this.knocked.delete(c); } }
+    for (let i = this.cars.length - 1; i >= 0; i--) { const c = this.cars[i]; if (Math.hypot(c.x - P.x, c.z - P.z) > (c.keep ? 560 : 380) || c.dead) { this.cars.splice(i, 1); this.knocked.delete(c); } }
     this.slide(dt); this.turns(); const q = {}; for (const c of this.cars) {
       if (c.stun > 0 || c.down > 0) { c.v = 0; c.roll = c.tilt || 0; c.wait = 0; continue; }
       if (!c.next) c.next = this.choose(c); let T = c.e.v / 3.6 * c.k; const left = c.e.len - c.s, node = c.dir > 0 ? c.e.b : c.e.a; const sx = Math.sin(c.yaw), cz = Math.cos(c.yaw);

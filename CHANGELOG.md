@@ -10,6 +10,9 @@ A story in chapters, people who sit and talk, a coffee that does something, game
 - Petrol stations: the pump prompt hid the one for getting into the car. Both have their own key and line. Refuelling takes time and can be cancelled; only the litres served are charged.
 - Underpass: solid roof, clean tunnel, side entrance and exit. The footway after the exit (graph edge 4269) was closed by an invisible floor a metre and a half above it, the levelled ground of a retaining wall.
 - Twenty-nine shops had their door and sign inside a body of the building that stands in front of the wall given by the sources. They are on the visible wall now.
+- Police work: a car on the run that started almost 400 metres away was removed as distant traffic, and the call was lost at once.
+- An officer called away no longer turns somebody who stood still into a fugitive.
+- A quick slot used with the phone open was used twice.
 - With the mouse captured, P and the menu button of a gamepad did not open the menu.
 
 **Places**
