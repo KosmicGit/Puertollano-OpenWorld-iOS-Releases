@@ -47,3 +47,12 @@ One check of phase5 (the legs of pedestrians stop when the body stops) failed on
 The first run of the tag (51133996802) published nothing: the packaged game passed on Windows, macOS, Fedora, Arch and the Ubuntu build machine, but ran out of the 7 minutes on Debian 12 and Ubuntu 22.04. Debian 12 had also failed in the earlier manual runs. With SwiftShader forced on the four containers, all of them finish in under 2 minutes (run 51137469089), which built the unchanged tag commit 01338c9 and filled the release.
 
 So on those two systems **without a graphics card driver** the game may take many minutes to load. With a real graphics card they were not measured.
+
+## Release of 0.0.5
+
+27 December 2026, commit d93e7c8. Every suite passed on the GitHub build server, 17 game suites, the world data and the identifiers. The candidate and the release were packaged and started on Windows Server, macOS (Apple Silicon), Ubuntu 22.04, Debian 12, Fedora and Arch. The untouched 0.0.4 package that players downloaded updated itself to the published files, with their signed list, and kept its save and settings (Linux). A packaged copy with an older number found, downloaded and installed the published release from GitHub (Linux and Windows).
+
+`tour.mjs`: sixteen areas, 22 km driven with the keyboard and a walk in each; no page errors, no position inside a wall or below the ground, 14 recoveries of the driver on narrow streets.
+
+Not tested: a physical gamepad, Intel Macs, Linux Mint and CachyOS, frame rate with a graphics card, and the sound by ear.
+
