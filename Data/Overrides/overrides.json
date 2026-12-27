@@ -57,6 +57,7 @@
   {"id": "POLICE-NATIONAL", "near": [-505, -2036], "r": 45, "why": "One low block. The aerial photograph shows two parallel bars with a gap between them and an entrance court towards the avenue", "with": [{"p": [-517.2, -2066.9, -505.4, -2065, -508.7, -2008.8, -520.9, -2011.6], "l": 3, "h": 11.4}, {"p": [-501.6, -2060.7, -489, -2059.4, -492.8, -2024.7, -504.6, -2026], "l": 2, "h": 8.2}]}
  ],
 "paint": [
+  {"id": "SCHOOL-RAMON-Y-CAJAL", "near": [187.6, 18.6], "r": 6, "col": [0.66, 0.36, 0.25], "mat": 1, "why": "Owner report of 2026-12-27 (090508): the school looked like a block of flats"},
   {"id": "POOLS-BLOCK", "near": [5.1, -540.9], "r": 3, "col": [0.86, 0.85, 0.81], "mat": 0, "why": "Changing rooms of the pools; white is an assumption until a photograph is available"},
   {"id": "POOLS-HALL-ROOF", "near": [32.5, -548], "r": 4, "col": [0.6, 0.71, 0.79], "mat": 6, "why": "Light blue metal roof on the PNOA aerial photograph"},
   {"id": "HAVANA", "near": [-0.5, -52.8], "r": 6, "t": 11, "h": 4.6, "col": [0.86, 0.8, 0.7], "mat": 0, "why": "Owner report of 2026-12-27: the restaurant beside the bandstand looked like a warehouse. It is a one-storey hospitality building; colours are not verified"},
@@ -140,6 +141,7 @@
   {"id": "INDUSTRIAL-MONUMENT", "near": [1978, 555], "r": 9, "k": 15, "why": "Generic memorial block replaced by the model in landmarks5.js"}
  ],
 "areas": [
+  {"id": "SCHOOL-YARD", "k": 10, "p": [159, -28, 183, -36, 198, 4, 192.2, 56.7, 170.6, 48.8, 159, -28], "why": "Paved yard of the school on the PNOA aerial photograph"},
   {"id": "TOWN-HALL-CAR-PARK", "k": 12, "p": [-390, 94, -365, 94, -364, 126, -389, 127], "why": "Owner report of 2026-12-27. Two rows of cars behind the town hall on the PNOA aerial photograph"},
   {"id": "PLAZA-VILLAREAL", "k": 10, "p": [-190, -125, -176, -125, -171, -108, -172, -101, -186, -101, -196, -109], "why": "OpenStreetMap places Plaza Villarreal (spelt Villareal there) here as a point. The paved shape is read from the aerial photograph"},
   {"id": "PLAZA-CERVANTES", "k": 10, "p": [-549.4, -365, -525, -358.6, -533, -350.8, -539.4, -349.4, -548.2, -342.6, -555.8, -338.2, -556, -357], "why": "Owner report of 2026-12-26. The square in front of the school is paved with light slabs in the school's photographs and in the aerial photograph; the land-cover grid gave grass"},
@@ -203,5 +205,13 @@
 "rows": [
   {"id": "TOWN-HALL-ROW-1", "line": [-380.6, 105.6, -381.4, 121], "yaw": 1.62, "mix": 1, "occ": 0.72, "why": "Owner report of 2026-12-27: car park missing behind the town hall. Row of cars at right angles on the PNOA aerial photograph"},
   {"id": "TOWN-HALL-ROW-2", "line": [-368.6, 99.6, -370, 116.4], "yaw": 1.65, "mix": 1, "occ": 0.78, "why": "Second row, beside the ramp of the town hall"}
- ]
+ ],
+"ground": [
+  {"id": "PLAZA-RAMON-Y-CAJAL", "p": [-447.2, -204.1, -396.3, -190, -387, -186.9, -388.7, -184.3, -406.1, -157.2, -412.5, -147, -458.4, -159.5, -447.2, -204.1], "plane": [[-447, -204, 706.5], [-387, -187, 706.4], [-409.5, -152, 707.3]], "blend": 4, "k": 10, "why": "Owner report of 2026-12-27 (085531): the square with its benches was a bare slope. Outline from OpenStreetMap"},
+  {"id": "REAL-ESTACION-TIP", "p": [-509.6, -15, -510, -1, -505, 0.4, -500.4, 0.6, -497.9, -7, -499.6, -14, -503.5, -21, -509.6, -15], "streets": [1715, 1716, 2685, 2918], "blend": 0.8, "why": "Owner report of 2026-12-27 (090143): a pit with stairs between two ramps that meet at the same level"},
+  {"id": "ESTACION-EDGE", "p": [-514.8, -1.8, -511.4, -0.8, -509.2, -12, -508.6, -23, -517.8, -26, -514.4, -13.2, -511.7, -12.2, -514.8, -1.8], "streets": [1715, 1716], "blend": 0.5, "why": "Owner report of 2026-12-27 (085815): open gap between the cover over the railway and the street"},
+  {"id": "ESTACION-STEPS", "p": [-517.8, -2.4, -515, -1.6, -511.8, -12, -514.4, -13, -517.8, -2.4], "streets": [1716], "up": -0.5, "blend": 0.3, "why": "Same report: the ground beside the steps of the square did not match them"},
+  {"id": "SAN-SEBASTIAN-CORNER", "p": [-558, 22, -554.6, 23, -551.2, 35.9, -554.9, 36.6, -558, 22], "slab": "RED-BRIDGE", "blend": 2.2, "only": "min", "why": "Owner report of 2026-12-27 (085955): a hole beside the road where the cover over the railway ends"}
+],
+"dry": [{"at": [-36, -1517], "why": "Owner report of 2026-12-27 (092706): no water there"}]
 }

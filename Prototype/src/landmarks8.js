@@ -1,20 +1,23 @@
 // Places added in version 0.0.5 after the owner's reports: the miners' square on the street cover, the municipal pools of Calle de la Copa, the Tauro passage,
 // the small dog garden and more planting. Outlines come from OpenStreetMap and the PNOA aerial photograph; what no open source shows is listed as unverified.
 import * as THREE from 'three';
-import { topHeight as g, hash } from './data.js';
+import { topHeight as g, hash, nearestEdge } from './data.js';
 import { addSegment, addCircle } from './collide.js';
 import { passageFloor } from './passages.js';
 
 const LEAF = ['#3f5d2c', '#4a6b33', '#37532a', '#55733a'];
 export const LANDMARKS8 = {
+  /** Is this point on a carriageway or on its pavement? Nothing is planted there, whatever the list says. r: size of the plant. */
+  paved(x, z, r = 0) { const n = nearestEdge(x, z, e => e.c < 9 && !(e.f & 5) && !e.shut, 1); return !!n && n.d < n.e.w / 2 + (n.e.sw || 0) * .8 + r; },
   /** A rounded shrub: many small leaves round a dark core, on the ground or at a given height. */
   bush(x, z, r = .7, tone = 0, y = g(x, z)) {
+    if (this.paved(x, z, r * .5)) return;
     const K = this.k[0], s = hash(x * 7.1 + z * 3.3); K.ball('#26381d', x, y + r * .62, z, r * .8, .92, 1, 1, 8); const n = Math.round(70 + r * 60);
     for (let i = 0; i < n; i++) { const a = i * 2.39996 + s * 9, h = 1 - (i + .5) / n * 1.15, q = Math.sqrt(Math.max(0, 1 - h * h)), R = r * (.86 + hash(i * 3.7 + s * 50) * .3), px = x + Math.cos(a) * q * R, pz = z + Math.sin(a) * q * R, py = y + r * .62 + h * R * .9, l = .05 + r * (.09 + hash(i + s * 9) * .07), u = [-Math.sin(a) * l, 0, Math.cos(a) * l], t = hash(i * 1.9 + s * 30) - .5, v = [(-Math.cos(a) * h + Math.cos(a) * t) * l, q * l + .03, (-Math.sin(a) * h + Math.sin(a) * t) * l]; K.quad(LEAF[(i + (s * 40 | 0) + tone) % 4], [px - u[0], py - u[1], pz - u[2]], [px + v[0], py - v[1] * .6, pz + v[2]], [px + u[0], py + u[1], pz + u[2]], [px - v[0], py + v[1], pz - v[2]]); }
     if (r > .5) addCircle(x, z, r * .55, y - 1, y + r);
   },
   /** Clipped hedge along a line of points. */
-  hedge(P, h = .8, w = .6, top) { const K = this.k[0]; for (let i = 0; i < P.length - 1; i++) { const a = P[i], b = P[i + 1], L = Math.hypot(b[0] - a[0], b[1] - a[1]), n = Math.max(1, Math.round(L / .6)), yaw = Math.atan2(b[0] - a[0], b[1] - a[1]); for (let k = 0; k < n; k++) { const t = (k + .5) / n, x = a[0] + (b[0] - a[0]) * t, z = a[1] + (b[1] - a[1]) * t, y = top ? top(x, z) : g(x, z), s = hash(x * 5 + z), H = h * (.94 + s * .12); K.box('#2d4322', x, y + H / 2 - .1, z, w * .9, H + .2, L / n + .03, yaw); for (let j = 0; j < 27; j++) { const u = (hash(j * 3 + s * 77) - .5) * L / n, side = j % 3 - 1, v = side ? side * w * .47 : (hash(j * 9 + s * 5) - .5) * w * .9, hh = side ? H * (.12 + hash(j + s * 31) * .86) - .05 : H + .01, px = x + Math.sin(yaw) * u + Math.cos(yaw) * v, pz = z + Math.cos(yaw) * u - Math.sin(yaw) * v, l = .08; K.box(LEAF[(j + (s * 17 | 0)) % 4], px, y + hh, pz, l, l * .8, l * 1.6, s * 20 + j, j, s * 5); } } addSegment(a[0], a[1], b[0], b[1], Math.min(g(...a), g(...b)) - 1, Math.max(g(...a), g(...b)) + h); } },
+  hedge(P, h = .8, w = .6, top) { const K = this.k[0]; for (let i = 0; i < P.length - 1; i++) { const a = P[i], b = P[i + 1], L = Math.hypot(b[0] - a[0], b[1] - a[1]), n = Math.max(1, Math.round(L / .6)), yaw = Math.atan2(b[0] - a[0], b[1] - a[1]); for (let k = 0; k < n; k++) { const t = (k + .5) / n, x = a[0] + (b[0] - a[0]) * t, z = a[1] + (b[1] - a[1]) * t, y = top ? top(x, z) : g(x, z), s = hash(x * 5 + z); if (this.paved(x, z, w * .3)) continue; const H = h * (.94 + s * .12); K.box('#2d4322', x, y + H / 2 - .1, z, w * .9, H + .2, L / n + .03, yaw); for (let j = 0; j < 27; j++) { const u = (hash(j * 3 + s * 77) - .5) * L / n, side = j % 3 - 1, v = side ? side * w * .47 : (hash(j * 9 + s * 5) - .5) * w * .9, hh = side ? H * (.12 + hash(j + s * 31) * .86) - .05 : H + .01, px = x + Math.sin(yaw) * u + Math.cos(yaw) * v, pz = z + Math.cos(yaw) * u - Math.sin(yaw) * v, l = .08; K.box(LEAF[(j + (s * 17 | 0)) % 4], px, y + hh, pz, l, l * .8, l * 1.6, s * 20 + j, j, s * 5); } } addSegment(a[0], a[1], b[0], b[1], Math.min(g(...a), g(...b)) - 1, Math.max(g(...a), g(...b)) + h); } },
   /** Row of plain bars between two rails, on the ground or on a level top. */
   bars(P, H = 1.1, col = '#2f3b3f', top, gap = .14) { const K = this.k[0]; for (let i = 0; i < P.length - 1; i++) { const a = P[i], b = P[i + 1], L = Math.hypot(b[0] - a[0], b[1] - a[1]), n = Math.max(1, Math.round(L / 2)); for (let k = 0; k < n; k++) { const q = t => { const x = a[0] + (b[0] - a[0]) * t, z = a[1] + (b[1] - a[1]) * t; return [x, top ? top(x, z) : g(x, z), z]; }, p = q(k / n), e = q((k + 1) / n), up = (v, h) => [v[0], v[1] + h, v[2]]; K.bar(col, up(p, -.1), up(p, H + .05), .032, 6).bar(col, up(p, H), up(e, H), .025, 6).bar(col, up(p, .12), up(e, .12), .02, 5); const m = Math.round(L / n / gap); for (let j = 1; j < m; j++) { const t = j / m, v = [p[0] + (e[0] - p[0]) * t, p[1] + (e[1] - p[1]) * t, p[2] + (e[2] - p[2]) * t]; K.bar(col, up(v, .12), up(v, H), .009, 4); } if (k === n - 1) K.bar(col, up(e, -.1), up(e, H + .05), .032, 6); } addSegment(a[0], a[1], b[0], b[1], Math.min(q0(a, top), q0(b, top)) - 1, Math.max(q0(a, top), q0(b, top)) + H); } },
   /** Tall fence of wire mesh with round posts. */
@@ -54,7 +57,7 @@ export const LANDMARKS8 = {
   },
 
   /** Corner by the school: the railing goes on along the street, with a hedge behind it and shrubs. */
-  cervantesCorner() { const C = ['#2c8b43', '#c23340', '#2c63ad', '#d2502c'], P = [[-616.4, -391.6], [-611.4, -379.6], [-604.8, -379.6]]; void C; this.hedge([[-613.6, -389.4], [-609.6, -381.4], [-603.6, -381]], .9, .6); void P; for (const [x, z, r] of [[-607.6, -384.4, .8], [-605, -386.6, .65], [-609.8, -388.4, .7], [-602, -384, .7], [-598.6, -382.2, .6], [-593.6, -381, .75], [-588.8, -379.4, .6], [-584, -378.6, .7], [-578.8, -377.2, .65]]) if (g(x, z) > 0) this.bush(x, z, r, 1); },
+  cervantesCorner() { this.hedge([[-602.2, -400.4], [-607.6, -384.6], [-601.4, -382.4]], .9, .6); this.bars([[-602.9, -401], [-608.9, -383], [-604.8, -381.4]], 1.5, '#2c63ad'); for (const [x, z, r] of [[-603.6, -386.4, .8], [-601.4, -390.6, .65], [-599.6, -396.4, .7], [-598.6, -383.4, .6], [-593.6, -381.6, .75], [-588.8, -380.2, .6], [-584, -379.2, .7], [-578.8, -378, .65]]) this.bush(x, z, r, 1); },
 
   /** Planting of the squares that the reports name: hedges and shrubs in the garden of Plaza de la Asunción and in the lower gardens of the Paseo beside the Tauro building. */
   plazaPlanting() {
