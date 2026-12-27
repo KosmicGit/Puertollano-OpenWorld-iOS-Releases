@@ -1,0 +1,77 @@
+// Puerto Ride: the player as a driver, from an application of the phone. It is an invented company with rules of its own. Requests come with the fare already
+// worked out; whoever asked waits on the pavement, gets in by a door of the car, sits down, gets out at the other end and leaves an opinion.
+import { clamp, hash, nearestEdge, edgePoint, groundHeight, surfaceHeight } from './data.js';
+import { TYPES } from './vehicles.js';
+import { look } from './people.js';
+/** How far away somebody may be. Real distances in the world, in metres. */
+export const RANGES = [['near', 'Cerca', 'Nearby', 700], ['area', 'Mi zona', 'My district', 1500], ['town', 'Toda la ciudad', 'Whole town', 3600], ['wide', 'Comarca', 'Wider area', 12000]];
+export const FARE = { base: 2.4, km: 1.35, min: .16, far: .35, done: .6 };
+const NAMES = [['Encarna', 1], ['Julián', 0], ['Mari Paz', 1], ['Dioni', 0], ['Lourdes', 1], ['Ramiro', 0], ['Candela', 1], ['Eusebio', 0], ['Noelia', 1], ['Teo', 0], ['Pilar', 1], ['Gervasio', 0], ['Asun', 1], ['Quique', 0], ['Milagros', 1], ['Rubén', 0], ['Chelo', 1], ['Fermín', 0], ['Aitana', 1], ['Braulio', 0]];
+export const freshRide = () => ({ on: 0, range: 'town', n: 0, earn: 0, stars: [], hist: [], revs: [], last: 0, id: 0 });
+/** Average of the last forty opinions; everybody starts with the benefit of the doubt. */
+export const rating = s => s.stars.length ? s.stars.reduce((a, b) => a + b, 0) / s.stars.length : 5;
+/** Fare agreed before starting. km and min of the trip, to: metres to the passenger. demand 1..1.5. */
+export function quote(m, secs, to, demand = 1) { const base = FARE.base + m / 1000 * FARE.km + secs / 60 * FARE.min + Math.max(0, to - 900) / 1000 * FARE.far, extra = demand > 1.01 ? base * (demand - 1) : 0; return { pay: Math.round((base + extra) * 10) / 10, extra: Math.round(extra * 10) / 10 }; }
+/** Stars for a trip: t: seconds over what it should take, as a share; jolts: hard braking and sharp turns; hits: knocks; wait: seconds late for the pickup. */
+export function stars({ late = 0, jolts = 0, hits = 0, wait = 0 }) { return clamp(Math.round((5 - Math.max(0, late - .35) * 2 - jolts * .16 - hits * .9 - Math.max(0, wait - 40) / 60) * 2) / 2, 1, 5); }
+const SAY = {
+  hit: ['Hemos llegado, que no es poco. El coche, regular.', 'Me ha enseñado la ciudad y un par de paredes.', 'Conduce como si el coche fuera de otro.'], jolt: ['Cada frenazo, un padrenuestro.', 'Las curvas las toma a su aire. A mucho aire.', 'El café me lo he bebido por el jersey.'], late: ['Muy agradable, pero me ha dado tiempo a leerme el periódico.', 'Hemos ido por el camino largo. El largo de verdad.', 'Llegué tarde, pero bien conversado.'],
+  wait: ['Buen viaje. La espera, algo menos.', 'Ya me conocían las palomas de la parada.'], good: ['Suave como la seda. Repetiré.', 'Ha llegado a la hora y sin un frenazo.', 'Da gusto. Ni una vez miré el cinturón.', 'De los que te preguntan si tienes frío.', 'Coche limpio, conversación la justa.', 'Me ha dejado en la misma puerta.'], fine: ['Bien. Me ha llevado donde tenía que ir.', 'Correcto. Sin más, sin menos.']
+}, EN = { hit: 'We got there, which is something. The car, not so much.', jolt: 'A prayer for every time he braked.', late: 'Very nice, but I had time to read the whole paper.', wait: 'Good trip. The wait, less so.', good: 'Smooth as silk. I will use it again.', fine: 'Fine. Took me where I had to go.' };
+export const review = (s, o, r = Math.random()) => { const k = o.hits > 0 && s < 4 ? 'hit' : o.jolts > 4 ? 'jolt' : o.late > .7 ? 'late' : o.wait > 70 ? 'wait' : s >= 4.5 ? 'good' : 'fine', l = SAY[k]; return { es: l[Math.floor(r * l.length) % l.length], en: EN[k] }; };
+export class PuertoRide {
+  constructor(sys) { this.s = sys; this.x = sys.x; this.req = []; this.job = null; this.wait = 4; }
+  get d() { return this.x.G.pride ||= freshRide(); }
+  L(a, b) { return this.s.L(a, b); }
+  reset(d) { this.stop(); this.x.G.pride = { ...freshRide(), ...(d || {}), on: 0 }; }
+  stop() { this.req = []; const J = this.job; this.job = null; this.x.G.taxi = null; if (J?.fig) { this.s.boarding.drop(J.fig); this.s.actors = this.s.actors.filter(a => a !== J.fig); } const c = this.x.P?.car; if (J?.car?.crew) J.car.crew = null; if (c?.crew) c.crew = null; }
+  /** Why the car in use cannot take passengers, or null. */
+  unfit(c = this.x.P.car) { if (!c) return this.L('Súbete a un coche para ponerte en línea', 'Get in a car to go online'); const T = TYPES[c.type]; if (T.bike || T.cls === 'bus' || T.svc) return this.L('Este vehículo no lleva pasajeros', 'This vehicle cannot take passengers'); if (T.pol) return this.L('Con un coche patrulla, no', 'Not in a patrol car'); if (c.story || c.job) return this.L('Este vehículo no es tuyo', 'This vehicle is not yours'); return null; }
+  busy() { const G = this.x.G; return !!G.mission || !!this.s.job || G.duty || this.s.law.level > 0; }
+  toggle() { const d = this.d; if (d.on) { d.on = 0; this.req = []; if (this.job && !this.job.in) this.cancel(); this.x.toast('Puerto Ride', this.L('Desconectado', 'Offline')); return true; } const no = this.unfit() || (this.busy() ? this.L('Termina antes lo que tienes entre manos', 'Finish what you are doing first') : null); if (no) { this.x.toast('Puerto Ride', no, true); return false; } d.on = 1; this.wait = 1.5; this.x.toast('Puerto Ride', this.L('En línea. Te avisamos cuando haya viajes.', 'Online. We will tell you when there are trips.')); return true; }
+  // ---- requests ------------------------------------------------------------------------------------------------------------------
+  kerb(p, r) { return nearestEdge(p.x, p.z, e => e.c >= 2 && e.c < 8 && !(e.f & 7), r); }
+  places() { return this.pl ||= this.x.W.pois.filter(p => !/locality|neighbourhood|landuse/.test(p.kind) && p.name && p.name.length < 38 && this.kerb(p, 5)); }
+  demand() { const { G } = this.x, h = G.hour, w = this.x.sky().w.rain > .3 ? .25 : 0; return 1 + w + (h > 7.4 && h < 9.4 || h > 13.6 && h < 15.2 || h > 19.5 && h < 21.5 ? .15 : 0) + (h > 23 || h < 5 ? .3 : 0); }
+  make() {
+    const { P, nav } = this.x, c = P.car, R = RANGES.find(r => r[0] === this.d.range) || RANGES[2], L = this.places(), near = L.filter(p => { const q = Math.hypot(p.x - c.x, p.z - c.z); return q > 60 && q < R[3] && !this.req.some(o => o.a === p) && !(this.bad ||= new Set()).has(p); }); if (!near.length) return null;
+    for (let i = 0; i < 6; i++) {
+      const a = near[Math.random() * near.length | 0], far = L.filter(p => { const q = Math.hypot(p.x - a.x, p.z - a.z); return q > 450 && q < Math.min(6000, Math.max(1800, R[3])); }), b = far[Math.random() * far.length | 0]; if (!b) continue; const n = this.kerb(a, 5), q = edgePoint(n.e, n.s, 1, n.e.w / 2 + .9, {}), m = this.kerb(b, 5), z = edgePoint(m.e, m.s, 1, 0, {}), A = nav.route(c.x, c.z, q.x, q.z), B = nav.route(q.x, q.z, z.x, z.z); if (!A?.pts?.length || A.len > R[3] * 2.2) { this.bad.add(a); continue; } if (!B?.pts?.length || B.len > 9500) { this.bad.add(b); continue; }
+      const id = ++this.d.id, dem = this.demand(), secs = B.eta || B.len / 9, nm = NAMES[Math.floor(hash(id * 3.7 + 1) * NAMES.length)], Q = quote(B.len, secs, A.len, dem); return { id, who: nm[0], f: nm[1], a, b, px: q.x, pz: q.z, bx: z.x, bz: z.z, to: A.len, eta0: A.eta || A.len / 9, len: B.len, eta: secs, pay: Q.pay, extra: Q.extra, why: this.x.sky().w.rain > .3 ? 'rain' : dem > 1.2 ? 'night' : dem > 1 ? 'rush' : '', left: 55 + Math.random() * 25, i: 0 };
+    } return null;
+  }
+  refuse(id) { this.req = this.req.filter(r => r.id !== id); this.wait = Math.min(this.wait, 9); }
+  accept(id) { const r = this.req.find(q => q.id === id), no = this.unfit(); if (!r || this.job) return false; if (no || this.busy()) { this.x.toast('Puerto Ride', no || this.L('Termina antes lo que tienes entre manos', 'Finish what you are doing first'), true); return false; } this.req = []; this.job = { ...r, t: 0, wait: 0, jolts: 0, hits: 0, car: this.x.P.car }; this.x.G.taxi = this.job; this.x.setDest(r.px, r.pz, 'taxi'); this.x.toast(`${r.who} · ${this.x.eur(r.pay)}`, this.L('Te espera en ', 'Waiting at ') + r.a.name); this.x.audio.ui('ok'); return true; }
+  /** Before the pickup it costs a little reputation; with somebody on board they get out where it is safe and pay nothing. */
+  cancel(why) { const J = this.job; if (!J) return; if (J.in) { J.drop = 1; J.quit = 1; this.x.toast('Puerto Ride', this.L('Viaje cancelado. Para para que se baje.', 'Trip cancelled. Stop so they can get out.'), true); return; } this.rate(J, 2.5, why || { es: 'Aceptó y luego canceló.', en: 'Accepted and then cancelled.' }, 0); this.finish(); this.x.toast('Puerto Ride', this.L('Has cancelado la recogida', 'You cancelled the pickup'), true); }
+  finish() { const J = this.job; this.job = null; this.x.G.taxi = null; this.x.clearDest('taxi'); this.wait = 6 + Math.random() * 8; if (J?.car) J.car.crew = null; if (J?.fig && !J.in) { const a = J.fig; if (a.bd) this.s.boarding.drop(a); a.wave = 0; a.go = [a.x + 60, a.z + 20]; (this.gone ||= []).push(a); } }
+  rate(J, s, w, pay) { const d = this.d; d.stars.push(s); if (d.stars.length > 40) d.stars.shift(); d.revs.unshift({ s, who: J.who, es: w.es, en: w.en }); d.revs.length = Math.min(d.revs.length, 12); d.hist.unshift({ id: J.id, a: J.a.name, b: J.b.name, km: +(J.len / 1000).toFixed(1), pay, s, day: this.x.G.day, h: +this.x.G.hour.toFixed(2) }); d.hist.length = Math.min(d.hist.length, 25); }
+  // ---- every frame ---------------------------------------------------------------------------------------------------------------
+  tick(dt) {
+    const { G, P } = this.x, d = this.d; for (const a of this.gone ? [...this.gone] : []) { this.s.seek(a, ...a.go, 1.35, dt); if (Math.hypot(a.x - P.x, a.z - P.z) > 45 || (a.gt = (a.gt || 0) + dt) > 40) { this.gone.splice(this.gone.indexOf(a), 1); this.s.actors = this.s.actors.filter(q => q !== a); } }
+    const c = P.car; if (c) c.ride = d.on ? 1 : 0; if (!d.on) return; if (this.busy() && !this.job) { this.req = []; return; } if (!this.job) { for (const r of [...this.req]) if ((r.left -= dt) < 0) this.refuse(r.id); if (!c || this.unfit(c)) { this.req = []; if (!c && (this.idle = (this.idle || 0) + dt) > 240) { this.idle = 0; d.on = 0; this.x.toast('Puerto Ride', this.L('Desconectado por inactividad', 'Offline after a while without a car')); } return; } this.idle = 0; if ((this.wait -= dt) < 0 && this.req.length < 3) { const r = this.make(); this.wait = r ? 13 + Math.random() * 16 : 4; if (r) { this.req.push(r); this.x.toast(`${this.L('Viaje', 'Trip')}: ${this.x.eur(r.pay)}`, `${r.a.name} → ${r.b.name} · ${this.L('J para verlo', 'J to see it')}`); this.x.audio.item?.('phone'); } } return; }
+    this.run(dt, c);
+  }
+  run(dt, c) {
+    const J = this.job, { P } = this.x, L = (a, b) => this.L(a, b); J.t += dt; const T = c && TYPES[c.type], v = c ? Math.abs(c.vx) : 0;
+    if (!J.in) {
+      const d = Math.hypot(P.x - J.px, P.z - J.pz); if (!J.fig && d < 170) { const y = groundHeight(J.px, J.pz); let s = 8300 + J.id * 7; for (let i = 0; i < 40 && !!look(s).f !== !!J.f; i++) s++; J.fig = this.s.actor(J.px, J.pz, 0, s, { fare: 1 }); J.fig.y = surfaceHeight(this.x.W, J.px, J.pz, y + 2); } const a = J.fig; if (J.t > J.eta0) J.wait += dt;
+      if (J.wait > J.eta0 * 1.6 + 150) { this.rate(J, 2, { es: 'Me cansé de esperar y me fui andando.', en: 'I got tired of waiting and walked.' }, 0); this.x.toast('Puerto Ride', L(`${J.who} se ha cansado de esperar`, `${J.who} got tired of waiting`), true); return this.finish(); }
+      if (!a) return; if (!a.bd) { const near = c && Math.hypot(c.x - a.x, c.z - a.z) < 34; a.wave = near && v > 1.2 ? 1 : 0; if (near) a.yaw += Math.atan2(Math.sin(Math.atan2(c.x - a.x, c.z - a.z) - a.yaw), Math.cos(Math.atan2(c.x - a.x, c.z - a.z) - a.yaw)) * Math.min(1, dt * 5); }
+      if (c && v < .35 && !a.bd && Math.hypot(c.x - a.x, c.z - a.z) < 11) { const right = this.s.boarding.free(c, true); a.wave = 0; if ((J.st = (J.st || 0) + dt) > .5) { if (!right && J.st > 1 && !J.no) { J.no = 1; this.x.toast('Puerto Ride', L('No hay sitio junto a la puerta. Mueve un poco el coche.', 'There is no room by the door. Move the car a little.'), true); } this.s.boarding.in(a, c, true, () => this.seated(c)); } } else if (!a.bd) J.st = 0; return;
+    }
+    if (!c || c !== J.car) { J.lost = (J.lost || 0) + dt; if (J.lost > 25) { this.rate(J, 1, { es: 'Se bajó y me dejó allí, con el motor en marcha.', en: 'Got out and left me there, engine running.' }, 0); this.x.toast('Puerto Ride', L('El pasajero se ha bajado', 'The passenger got out'), true); this.away(J.car); } return; } J.lost = 0;
+    // Comfort: what a passenger notices is sudden braking, sharp corners and knocks.
+    const g = (v - (J.v ?? v)) / Math.max(dt, .001); J.v = v; if ((g < -6.2 || Math.abs(c.r * c.vx) > 6) && !(J.quiet > 0)) { J.jolts++; J.quiet = 2.5; } J.quiet = Math.max(0, (J.quiet || 0) - dt); if (J.body - (c.body ?? 100) > 2) { J.hits++; J.body = c.body; } if (J.jolts === 3 && !J.told) { J.told = 1; this.x.bubble?.(null); this.x.toast(J.who, L('«Con calma, que llegamos igual.»', '“Easy, we will get there anyway.”')); }
+    const near = Math.hypot(c.x - J.bx, c.z - J.bz) < 17; if ((near || J.drop) && v < .35 && !J.out) { J.out = 1; J.car.crew = null; this.leave(c); }
+  }
+  seated(c) { const J = this.job; if (!J) return; const a = J.fig; J.in = 1; J.i = 1; J.t0 = J.t; J.body = c.body ?? 100; J.v = 0; this.s.actors = this.s.actors.filter(q => q !== a); c.crew = { 1: a.L }; this.x.setDest(J.bx, J.bz, 'taxi'); this.x.toast(J.who, this.L(`A ${J.b.name}, por favor.`, `To ${J.b.name}, please.`)); this.x.audio.ui('step'); }
+  leave(c) {
+    const J = this.job, a = J.fig; this.s.actors.push(a); this.s.boarding.out(a, c, true, () => { a.go = [a.x - Math.cos(c.yaw) * 30 + Math.sin(c.yaw) * 40, a.z + Math.sin(c.yaw) * 30 + Math.cos(c.yaw) * 40]; (this.gone ||= []).push(a); }); if (J.quit) { this.rate(J, 1.5, { es: 'Me dejó a medio camino.', en: 'Dropped me half way.' }, 0); J.in = 0; J.fig = null; return this.finish(); }
+    // One trip, one payment: the number of the last one paid is kept in the save.
+    const d = this.d, late = (J.t - J.t0) / Math.max(30, J.eta) - 1, s = stars({ late, jolts: J.jolts, hits: J.hits, wait: J.wait }), tip = s >= 5 ? Math.round(J.pay * .08 * 10) / 10 + FARE.done : s >= 4 ? FARE.done : 0, pay = Math.round((J.pay + tip) * 100) / 100; if (J.id > d.last && !J.paid) { J.paid = 1; d.last = J.id; d.n++; d.earn = Math.round((d.earn + pay) * 100) / 100; this.s.money(pay, 'Puerto Ride: ' + J.b.name, 'Puerto Ride: ' + J.b.name); this.s.law.event('fare'); this.x.G.rep += 1; this.rate(J, s, review(s, { late, jolts: J.jolts, hits: J.hits, wait: J.wait }), pay); this.x.toast(`+${this.x.eur(pay)} · ${'★'.repeat(Math.round(s))}${'☆'.repeat(5 - Math.round(s))}`, `«${this.L(d.revs[0].es, d.revs[0].en)}» ${J.who}`); this.x.audio.ui('ok'); this.x.save?.('auto', true); }
+    J.in = 0; J.fig = null; this.finish();
+  }
+  away(c) { const J = this.job; if (c) c.crew = null; J.in = 0; J.fig = null; this.finish(); }
+  hud() { const J = this.job; if (!J) return null; const L = (a, b) => this.L(a, b); return { h: `Puerto Ride · ${this.x.eur(J.pay)}`, t: J.in ? `${J.who} → ${J.b.name}` : J.fig?.bd ? L(`${J.who} está subiendo`, `${J.who} is getting in`) : L(`Recoge a ${J.who} en ${J.a.name}`, `Pick up ${J.who} at ${J.a.name}`), m: J.in ? '' : J.wait > 0 ? L('Llegas tarde', 'You are late') : '' }; }
+}

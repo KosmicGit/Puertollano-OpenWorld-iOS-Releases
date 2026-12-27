@@ -1,0 +1,42 @@
+// People at the bus stops near the player and cyclists who arrive or set off. Both use the doors, the seats and the walk of everybody else.
+import { clamp, hash, groundHeight, surfaceHeight, edgePoint, nearestEdge } from './data.js';
+import { TYPES } from './vehicles.js';
+import { look } from './people.js';
+import { seatsFor } from './occupants.js';
+const FULL = 34, plain = L => ({ ...L, shopR: null, shopL: null });
+/** How many wait at a stop by the hour. */
+export const waiting = (h, n) => h < 6.6 || h > 22.6 ? 0 : Math.floor(hash(n * 3.3 + Math.floor(h * 2)) * (h > 7 && h < 9.5 || h > 13.5 && h < 15.5 || h > 18 && h < 20.5 ? 3.6 : 2.4));
+export class Stops {
+  constructor(sys) { this.s = sys; this.x = sys.x; this.at = new Map(); this.t = 0; this.n = 0; this.off = []; this.bikes = []; this.stats = { on: 0, out: 0, parked: 0, away: 0 }; }
+  reset() { for (const o of this.at.values()) for (const a of o.who) this.kill(a); this.at.clear(); for (const a of this.off) this.kill(a); this.off = []; this.bikes = []; }
+  kill(a) { this.s.boarding.drop(a); this.s.actors = this.s.actors.filter(b => b !== a); }
+  hidden(x, z) { return !this.x.crowd().visible(x, groundHeight(x, z) + 1.2, z); }
+  tick(dt) {
+    const { P, G } = this.x, C = this.s.nearCoaches(); if (G.room) return; if ((this.t -= dt) < 0) { this.t = 1.2; this.fill(); }
+    for (const a of [...this.off]) { if (a.bd) continue; this.s.seek(a, ...a.go, 1.3, dt); const d = Math.hypot(a.x - P.x, a.z - P.z); if (d > 75 || (a.gt = (a.gt || 0) + dt) > 12 && this.hidden(a.x, a.z) || a.gt > 70) { this.kill(a); this.off.splice(this.off.indexOf(a), 1); } }
+    for (const [st, o] of this.at) { const b = C.find(b => b.dwell > 0 && Math.hypot(b.x - o.x, b.z - o.z) < 10); for (const a of o.who) { if (a.bd) continue; const go = b && b.dwell > .8 && b.pax < FULL, D = b && this.s.boarding.door(b, true).door, tx = go ? b.x + Math.cos(b.yaw) * (D[0] - .25 - o.who.indexOf(a) * .5) + Math.sin(b.yaw) * D[1] : a.home[0], tz = go ? b.z - Math.sin(b.yaw) * (D[0] - .25 - o.who.indexOf(a) * .5) + Math.cos(b.yaw) * D[1] : a.home[1], d = Math.hypot(tx - a.x, tz - a.z); if (d > .35) this.s.seek(a, tx, tz, clamp(d * 1.4, .5, go ? 2.1 : 1.2), dt); else this.s.move(a, go ? b.yaw + Math.PI / 2 : a.face, 0, dt); a.phone_ = 0; if (go && d < 1.5 && this.s.boarding.in(a, b, true, () => { this.sit(b, a); o.who.splice(o.who.indexOf(a), 1); this.kill(a); this.stats.on++; })) b.hold = 5; } void st; if (b) this.alight(b, dt); if (b && o.who.some(a => a.bd || b.pax < FULL && Math.hypot(a.x - b.x, a.z - b.z) < 9) && (b.held = (b.held || 0) + dt) < 16) b.dwell = Math.max(b.dwell, 1.2); if (!b) for (const c of C) if (c.dwell <= 0) c.held = 0; }
+    this.cycle(dt);
+  }
+  /** People appear at a stop only when nobody is looking, and go when the player is far. */
+  fill() {
+    const { P, G } = this.x; for (const [st, o] of this.at) if (Math.hypot(o.x - P.x, o.z - P.z) > 110) { for (const a of o.who) this.kill(a); this.at.delete(st); } if (this.s.job?.k === 'bus') return;
+    for (const L of this.s.lines) for (const q of L.list) { const st = q.stop, d = Math.hypot(st.x - P.x, st.z - P.z); if (d > 85 || this.at.has(st) || this.at.size > 4) continue; const o = { x: q.x, z: q.z, who: [] }; this.at.set(st, o); if (d < 60 && !this.hidden(st.x, st.z)) { o.late = 1; continue; } const n = waiting(G.hour, st.x * .37 + st.z), yaw = Math.atan2(q.x - st.x, q.z - st.z); for (let i = 0; i < n; i++) { const k = (i - (n - 1) / 2) * .95 + (hash(st.x + i) - .5) * .2, x = st.x + Math.cos(yaw) * (k + .9) - Math.sin(yaw) * .15, z = st.z - Math.sin(yaw) * (k + .9) - Math.cos(yaw) * .15; if (this.x.city.at(x, z)) continue; const a = this.s.actor(x, z, yaw, plain(look(9000 + this.n++ * 13 + G.day)), { stop: 1, home: [x, z], face: yaw + (hash(i + st.z) - .5) * .8 }); a.y = surfaceHeight(this.x.W, x, z, 1e4); o.who.push(a); } }
+  }
+  /** Whoever gets in takes the first free seat; the rest of the bus stays as it was. */
+  sit(b, a) { const S = seatsFor(b.type), C = b.crew ||= this.x.crew?.().fill(b) || {}; b.pax = Math.min(FULL, b.pax + 1); for (let i = 1; i < S.length; i++) if (!C[i]) { C[i] = a.L; return i; } return 0; }
+  alight(b, dt) { if (b.outAt === b.nextI) return; b.outT = (b.outT ?? .8) - dt; if (b.outT > 0) return; b.outAt = b.nextI; b.outT = .8; const C = b.crew ||= this.x.crew?.().fill(b) || {}, I = Object.keys(C).filter(i => +i > 0), n = Math.min(I.length, Math.floor(hash(b.s * .13 + b.nextI) * 2.6)); if (Math.hypot(b.x - this.x.P.x, b.z - this.x.P.z) > 80) return; for (let k = 0; k < n; k++) { const i = I[Math.floor(hash(k * 5 + b.s) * I.length) % I.length], L = C[i]; if (!L) continue; delete C[i]; b.pax = Math.max(1, b.pax - 1); const a = this.s.actor(b.x, b.z, b.yaw, L, { stop: 1 }); this.s.boarding.out(a, b, true, () => { const w = (hash(a.x) < .5 ? 1 : -1) * 34; a.go = [a.x + Math.sin(b.yaw) * w - Math.cos(b.yaw) * 1.6, a.z + Math.cos(b.yaw) * w + Math.sin(b.yaw) * 1.6]; this.off.push(a); this.stats.out++; }); b.dwell = Math.max(b.dwell, 3.5); } }
+  // ---- cyclists --------------------------------------------------------------------------------------------------------------------
+  /** Now and then one of the cyclists pulls over, gets off and walks away; the bicycle stays until somebody takes it or nobody is looking. */
+  cycle(dt) {
+    const { P } = this.x, T = this.x.traffic(); this.ct = (this.ct ?? 12) - dt; const B = this.bikes; if (this.ct < 0) { this.ct = 9 + Math.random() * 9; const c = T.cars.find(c => TYPES[c.type].bike === 4 && !c.stopping && !(c.down > 0) && c.e.f !== undefined && !(c.e.f & 7) && c.s > 12 && c.e.len - c.s > 22 && Math.hypot(c.x - P.x, c.z - P.z) < 75 && c.e.sw > .8); if (c && B.length < 3 && Math.random() < .5) c.stopping = 1; }
+    for (const c of [...T.cars]) if (c.stopping) { c.k = Math.max(0, c.k - dt * .22); if (c.k < .04) c.v = 0; if (c.v < .15 && c.k < .2) { T.cars.splice(T.cars.indexOf(c), 1); const o = c.e.w / 2 + .35, q = edgePoint(c.e, c.dir > 0 ? c.s : c.e.len - c.s, c.dir, o - .8, {}), v = { x: q.x, z: q.z, yaw: Math.atan2(q.dx, q.dz), y: surfaceHeight(this.x.W, q.x, q.z, c.y + 1), type: c.type, color: c.color, v: 0, roll: 0, pitch: c.pitch, spin: c.spin, crank: c.crank, empty: 1, fixed: 1, parked: 1, bike: 1, t: 0 }; v.x = c.x; v.z = c.z; v.yaw = c.yaw; B.push(v); const L = c.L || plain(look(c.n + 3000)), a = this.s.actor(v.x, v.z, v.yaw, L, { stop: 1 }); this.stats.parked++; this.s.boarding.out(a, v, false, () => { v.roll = .1; const w = Math.random() < .5 ? 1 : -1; a.go = [a.x + Math.sin(v.yaw) * w * 40 - Math.cos(v.yaw) * 5, a.z + Math.cos(v.yaw) * w * 40 + Math.sin(v.yaw) * 5]; v.owner = L; this.off.push(a); }); } }
+    for (const v of [...B]) { v.t += dt; if (v.gone) { B.splice(B.indexOf(v), 1); continue; } const d = Math.hypot(v.x - P.x, v.z - P.z); if (d > 130 || v.t > 45 && d > 20 && this.hidden(v.x, v.z)) { if (v.rider) this.kill(v.rider); B.splice(B.indexOf(v), 1); continue; }
+      // The owner comes back, gets on and joins the traffic.
+      if (v.t > 26 && !v.rider && !v.left && this.off.length < 4 && Math.random() < dt * .12) { const s = 14, x = v.x - Math.cos(v.yaw) * 3 + Math.sin(v.yaw) * s, z = v.z + Math.sin(v.yaw) * 3 + Math.cos(v.yaw) * s; if (this.hidden(x, z) && !this.x.city.at(x, z)) { v.rider = this.s.actor(x, z, v.yaw + Math.PI, v.owner || look(9900 + this.n++), { stop: 1 }); v.rider.y = surfaceHeight(this.x.W, x, z, 1e4); } }
+      const a = v.rider; if (a && !a.bd) { const D = Math.hypot(a.x - v.x, a.z - v.z); if (D > 2.2) this.s.seek(a, v.x, v.z, 1.4, dt); else if (this.s.boarding.in(a, v, false, () => { this.kill(a); this.leave(v, a.L); })) { v.roll = 0; } else if ((v.wt = (v.wt || 0) + dt) > 8) { this.kill(a); v.rider = null; v.left = 1; } } }
+  }
+  leave(v, L) { const T = this.x.traffic(), B = this.bikes; B.splice(B.indexOf(v), 1); const n = nearestEdge(v.x, v.z, e => e.c < 9 && !(e.f & 7) && e.len > 14, 6); if (!n) return; const q = edgePoint(n.e, n.s, 1, 0, {}), dir = n.e.one || q.dx * Math.sin(v.yaw) + q.dz * Math.cos(v.yaw) > 0 ? 1 : -1; T.cars.push({ e: n.e, s: dir > 0 ? n.s : n.e.len - n.s, dir, lane: 0, x: v.x, z: v.z, y: v.y, yaw: v.yaw, v: .4, type: v.type, color: v.color, n: T.seed++, wait: 0, k: .9, spin: v.spin, crank: v.crank, next: null, L }); this.stats.away++; }
+  vehicles() { return this.bikes; }
+  draw(cars) { for (const v of this.bikes) cars.add(v, false); }
+}
+
