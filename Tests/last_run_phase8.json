@@ -1,0 +1,265 @@
+{
+ "date": "2026-12-27T04:01:28.944Z",
+ "results": [
+  {
+   "name": "Gym: the pass is paid from its desk with one press and one charge",
+   "ok": true,
+   "info": {
+    "seen": true,
+    "b": true,
+    "m": 94,
+    "paid": true,
+    "again": false
+   }
+  },
+  {
+   "name": "Coffee: walks with the cup, runs faster for five minutes and it ends",
+   "ok": true,
+   "info": {
+    "none": 6.1,
+    "held": "cafe_llevar",
+    "left": 284.66666666665446,
+    "on": 6.83,
+    "saved": "{\"coffee\":281.43333333331856}",
+    "after": 0,
+    "off": 6.1,
+    "inv": 0
+   }
+  },
+  {
+   "name": "Tobacco: needs a lighter, counts the pack and never helps",
+   "ok": false,
+   "info": {
+    "none": 6.1,
+    "refused": true,
+    "held": false,
+    "slow": 4.28,
+    "packs": {
+     "cig_pozo": 19
+    }
+   }
+  },
+  {
+   "name": "Sitting: a bench, a drink on it and getting up again",
+   "ok": true,
+   "info": {
+    "p": "ESentarte",
+    "on": "sit",
+    "d": 0,
+    "held": true,
+    "up": true
+   }
+  },
+  {
+   "name": "People: some sit, two on a bench talk to each other and rise again",
+   "ok": true,
+   "info": {
+    "sat": true,
+    "rose": true,
+    "free": true
+   }
+  },
+  {
+   "name": "Cars: either front door lets you in, and you leave by one of them",
+   "ok": true,
+   "info": {
+    "driver": {
+     "p": "FSubir al coche",
+     "inn": true,
+     "out": true
+    },
+    "passenger": {
+     "p": "FSubir al coche",
+     "inn": true,
+     "out": true
+    }
+   }
+  },
+  {
+   "name": "Street furniture: a lamp stands a soft touch and falls to a hard one; signs and signals fall; all return",
+   "ok": true,
+   "info": {
+    "o": {
+     "soft": false,
+     "lamp": true,
+     "sign": true,
+     "signal": true
+    },
+    "down": 4,
+    "after": 0
+   }
+  },
+  {
+   "name": "Motorbike: a wheelie rises, can be held and comes down; the rider stays on the saddle",
+   "ok": false,
+   "info": {
+    "top": 0.146469023545311,
+    "end": 0,
+    "on": false,
+    "keys": [
+     "wh"
+    ]
+   }
+  },
+  {
+   "name": "Lika: brings the favourite vehicle once, hands it over and does not duplicate it",
+   "ok": true,
+   "info": {
+    "called": true,
+    "twice": 1,
+    "t": 16,
+    "d": 1.7,
+    "garage": 1,
+    "why": "near"
+   }
+  },
+  {
+   "name": "Police: arrested without a fee, held in the cell, released at the end",
+   "ok": false,
+   "info": {
+    "t": 26,
+    "kind": "cell",
+    "m": 500,
+    "saved": true,
+    "held": 0.46,
+    "free": 3.93,
+    "jail": true,
+    "lv": 0
+   }
+  },
+  {
+   "name": "Emergencies: fuego is attended and everybody leaves",
+   "ok": true,
+   "info": {
+    "t": 90,
+    "there": 49,
+    "left": 0,
+    "over": 1,
+    "gave": 0
+   }
+  },
+  {
+   "name": "Emergencies: caida is attended and everybody leaves",
+   "ok": true,
+   "info": {
+    "t": 93,
+    "there": 49,
+    "left": 0,
+    "over": 1,
+    "gave": 0
+   }
+  },
+  {
+   "name": "Clock: each pace lasts what it says and every one is slower than the short one",
+   "ok": true,
+   "info": {
+    "short": 1.3,
+    "normal": 0.65,
+    "long": 0.33
+   }
+  },
+  {
+   "name": "Gamepad: recognised, walks, menus, own names of its buttons, and the keyboard returns",
+   "ok": false,
+   "info": {
+    "d": 4,
+    "fam": "xbox",
+    "drift": 0,
+    "mode": "play",
+    "dev": "pad"
+   }
+  },
+  {
+   "name": "Street plates: there are names on the corners around the player and none repeats on one spot",
+   "ok": false,
+   "info": [
+    [
+     7,
+     7
+    ],
+    [
+     0,
+     0
+    ],
+    [
+     4,
+     4
+    ]
+   ]
+  },
+  {
+   "name": "Story: only the first job at the start; tasks and jobs open the next chapter and pay once",
+   "ok": true,
+   "info": {
+    "a": [
+     "agua_agria"
+    ],
+    "ch": 1,
+    "now": 2,
+    "n": 4,
+    "pay": 40,
+    "twice": 0,
+    "save": {
+     "ch": 2,
+     "open": 2,
+     "got": {
+      "coffee": 1,
+      "sit": 1,
+      "job": 1
+     },
+     "seen": 1,
+     "end": 0
+    }
+   }
+  },
+  {
+   "name": "Story: a game from before the chapters keeps every job it had open",
+   "ok": true,
+   "info": {
+    "st": {
+     "ch": 1,
+     "open": 5,
+     "got": {},
+     "seen": 1,
+     "end": 0,
+     "old": 1
+    },
+    "n": 6,
+    "done": 3
+   }
+  },
+  {
+   "name": "Character: every choice draws, and it is still there after saving and loading",
+   "ok": true,
+   "info": {
+    "a": [
+     true,
+     true,
+     true,
+     true,
+     true,
+     true,
+     true
+    ],
+    "same": true,
+    "worn": "cam_teja"
+   }
+  },
+  {
+   "name": "Character: an old one keeps the tone of skin it had",
+   "ok": true,
+   "info": [
+    3,
+    "Paco",
+    "#c08763"
+   ]
+  },
+  {
+   "name": "Animals: a walked dog stays with its owner and out of the walls",
+   "ok": true,
+   "info": {
+    "far": 1.17
+   }
+  }
+ ]
+}
