@@ -1,4 +1,6 @@
 export const REPO = 'https://github.com/kazah-png/Puertollano-OpenWorld';
+/** Invitation to the Discord server "Puertollano OpenWorld", given by its owner. */
+export const DISCORD = 'https://discord.gg/ZwwHvuQ5pa';
 /** Address of the TikTok account "Puertollano Open World". Left empty until its owner confirms the exact link; the page says nothing about it meanwhile. */
 export const TIKTOK = '';
 /** Address of the official trailer. Without one, the gallery has no player. */

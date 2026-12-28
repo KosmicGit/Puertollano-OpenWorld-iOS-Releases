@@ -2,13 +2,17 @@
 
 # PUERTOLLANO: OPEN WORLD
 
-[![Join the Discord server](https://img.shields.io/badge/Discord-Join%20the%20server-5865F2?logo=discord&logoColor=white)](https://discord.gg/ZwwHvuQ5pa)
-
 An open-world game set in Puertollano (Ciudad Real, Spain) and the road to Argamasilla de Calatrava, at 1:1 scale. Streets, buildings, terrain, railway and shop names come from open data. Characters, interiors, prices and events are invented.
 
 ![Terraces in a pedestrian street of the centre](Documentation/Screenshots/terrace.jpg)
 
 **Status: alpha, version 0.0.6. It is playable and unfinished.** [WORLD_STATUS.md](WORLD_STATUS.md) says what is tested, partial or planned.
+
+## Discord
+
+The Puertollano OpenWorld server is the place to talk about the game, ask for help and follow what comes next.
+
+[![Join the Discord server](https://img.shields.io/badge/Discord-Join%20the%20server-5865F2?logo=discord&logoColor=white)](https://discord.gg/ZwwHvuQ5pa)
 
 ## Download
 

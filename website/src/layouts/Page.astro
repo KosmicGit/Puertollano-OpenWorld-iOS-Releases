@@ -1,7 +1,7 @@
 ---
 import '@fontsource-variable/saira/wdth.css';
 import '../styles/site.css';
-import { NAV, REPO, TIKTOK, file, to } from '../data/site';
+import { DISCORD, NAV, REPO, TIKTOK, file, to } from '../data/site';
 interface Props { title: string; description: string; path: string; cls?: string; }
 const { title, description, path, cls = '' } = Astro.props, url = new URL(to(path), Astro.site).href, img = new URL(file('social.jpg'), Astro.site).href, home = !path;
 ---
@@ -30,7 +30,7 @@ const { title, description, path, cls = '' } = Astro.props, url = new URL(to(pat
   <main id="contenido" class={home ? 'home' : ''}><slot /></main>
   <footer>
     <div><p class="tag">Nuestra ciudad. Tu aventura.</p><p>Puertollano: Open World es un videojuego independiente y sin relación con el Ayuntamiento ni con las empresas que aparecen en él. Las calles salen de datos abiertos; los personajes, los precios, los interiores y todo lo que ocurre son inventados.</p></div>
-    <nav aria-label="Pie"><ul>{NAV.map(([p, t]) => <li><a href={to(p)}>{t}</a></li>)}<li><a href={to('descargar')}>Descargar</a></li><li><a href={REPO}>Código en GitHub</a></li>{TIKTOK && <li><a href={TIKTOK}>TikTok</a></li>}</ul></nav>
+    <nav aria-label="Pie"><ul>{NAV.map(([p, t]) => <li><a href={to(p)}>{t}</a></li>)}<li><a href={to('descargar')}>Descargar</a></li><li><a href={DISCORD}>Discord</a></li><li><a href={REPO}>Código en GitHub</a></li>{TIKTOK && <li><a href={TIKTOK}>TikTok</a></li>}</ul></nav>
     <p class="small">Datos del mapa © los colaboradores de OpenStreetMap (ODbL), Instituto Geográfico Nacional y Dirección General del Catastro.</p>
   </footer>
   <script>
