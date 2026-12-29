@@ -1,18 +1,18 @@
 {
- "generated": "2026-12-27T15:08:29.481Z",
+ "generated": "2026-12-29T21:42:23.563Z",
  "tool": "Tests/placement.mjs",
  "frame": "metres, +X east, -Z north, origin E403713 N4282700 EPSG:25830",
  "surface": {
   "n": 368280,
-  "bad": 34,
+  "bad": 30,
   "worst": 1.71,
   "byStreet": {
    "2550": 5,
    "6792": 4,
    "7098": 2,
    "Calle Torrecilla": 4,
-   "Calle Conde Valmaseda": 3,
-   "Calle las Cruces": 4,
+   "Calle Conde Valmaseda": 1,
+   "Calle las Cruces": 2,
    "Carretera Puertollano - Ciudad Real": 3,
    "Carretera Córdoba a Tarragona por Cuenca": 1,
    "PT-10": 6,
@@ -42,18 +42,6 @@
     -512,
     38,
     0.61
-   ],
-   [
-    "Calle Conde Valmaseda",
-    -558,
-    33,
-    0.52
-   ],
-   [
-    "Calle Conde Valmaseda",
-    -558,
-    34,
-    0.43
    ],
    [
     2550,
@@ -90,6 +78,18 @@
     -519,
     39,
     0.4
+   ],
+   [
+    "Calle las Cruces",
+    -407,
+    -204,
+    0.73
+   ],
+   [
+    "Calle las Cruces",
+    -408,
+    -204,
+    0.62
    ]
   ]
  },
@@ -259,9 +259,9 @@
    "id": "BR-014",
    "kind": "road",
    "name": "Calle las Cruces",
-   "x": -445,
-   "z": -217,
-   "length": 11.5,
+   "x": -429,
+   "z": -211,
+   "length": 45.6,
    "style": "generic",
    "under": "",
    "clearance": null,
@@ -1827,7 +1827,7 @@
   "roundabouts": 49
  },
  "counts": {
-  "override": 133,
+  "override": 135,
   "false_bridge": 16,
   "stop_duplicate": 111,
   "stop_moved": 47,
@@ -3918,6 +3918,13 @@
   },
   {
    "kind": "override",
+   "id": "RAMP-3198",
+   "x": -407.1,
+   "z": -204.1,
+   "what": "Driving test of 2026-12-29: Calle las Cruces reached the bridge of Calle Estación up to two metres below it, beside the sunken ramp. It now climbs to it on a walled ramp, with the slope of its own profile"
+  },
+  {
+   "kind": "override",
    "id": "EVEN-3198",
    "x": -413.3,
    "z": -206.2,
@@ -3964,6 +3971,13 @@
    "x": -142.5,
    "z": -760.3,
    "what": "Same report: spikes of earth on the edge of the carriageway beside the wall"
+  },
+  {
+   "kind": "override",
+   "id": "EVEN-2017",
+   "x": -558.8,
+   "z": 37.7,
+   "what": "Driving test of 2026-12-29: step of 45 cm where Calle Conde Valmaseda leaves the cover over the railway"
   },
   {
    "kind": "override",
@@ -4154,15 +4168,15 @@
    "ok": true,
    "info": {
     "n": 368280,
-    "bad": 34,
+    "bad": 30,
     "worst": 1.71,
     "byStreet": {
      "2550": 5,
      "6792": 4,
      "7098": 2,
      "Calle Torrecilla": 4,
-     "Calle Conde Valmaseda": 3,
-     "Calle las Cruces": 4,
+     "Calle Conde Valmaseda": 1,
+     "Calle las Cruces": 2,
      "Carretera Puertollano - Ciudad Real": 3,
      "Carretera Córdoba a Tarragona por Cuenca": 1,
      "PT-10": 6,
@@ -4192,18 +4206,6 @@
       -512,
       38,
       0.61
-     ],
-     [
-      "Calle Conde Valmaseda",
-      -558,
-      33,
-      0.52
-     ],
-     [
-      "Calle Conde Valmaseda",
-      -558,
-      34,
-      0.43
      ],
      [
       2550,
@@ -4240,6 +4242,18 @@
       -519,
       39,
       0.4
+     ],
+     [
+      "Calle las Cruces",
+      -407,
+      -204,
+      0.73
+     ],
+     [
+      "Calle las Cruces",
+      -408,
+      -204,
+      0.62
      ]
     ]
    }

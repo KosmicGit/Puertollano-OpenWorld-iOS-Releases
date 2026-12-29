@@ -182,8 +182,12 @@
   {"id": "RAMP-SOUTH", "side": -1, "runs": [[5120, 40, 50, -1.3], [5120, 51, 72, -1.3, 705.88, 2.8, [706.05, 705.9]], [2205, 0, 6, 0, 705.88, 2.8, [705.9, 706.0]], [2205, 7, 75], [2204, 2, 72]], "why": "Owner reports of 2026-12-26 on both mouths of the road under the railway: broken ground, a car parked on the slope and walls of blocks. Replaced by plain retaining walls. Owner report of 2026-12-27: beside the exit of the underpass the wall stood a metre and a half above the footway and closed it"},
   {"id": "RAMP-NORTH", "side": 1, "runs": [[5120, 34, 72, -1.3], [2205, 0, 14], [2205, 15, 70, 0, 708.5], [2205, 71, 75], [2204, 2, 12]], "why": "Same reports, north side"}
  ],
+"ramps": [
+  {"edge": 3198, "s0": 33, "bare": "r", "top": [71.5, 709.62], "why": "Driving test of 2026-12-29: Calle las Cruces reached the bridge of Calle Estación up to two metres below it, beside the sunken ramp. It now climbs to it on a walled ramp, with the slope of its own profile"}
+],
 "even": [
   {"edge": 5687, "late": 1, "s0": 6, "s1": 44, "pad": 0.9, "blend": 0.8, "r": 5, "why": "Same report: spikes of earth on the edge of the carriageway beside the wall"},
+  {"edge": 2017, "late": 1, "s0": 0, "s1": 20, "pad": 0.5, "blend": 1, "y": [[0, 721.38], [4.6, 721.38], [16, 720.2], [20, 719.79]], "why": "Driving test of 2026-12-29: step of 45 cm where Calle Conde Valmaseda leaves the cover over the railway"},
   {"edge": 3198, "pad": 1.7, "why": "Calle las Cruces runs along the retaining wall of the sunken ramp; the 5 m grid left ripples of half a metre"},
   {"edge": 2204, "s0": 0, "s1": 24, "r": 6, "why": "Foot of the ramp beside the new pedestrian entrance"},
   {"edge": 2372, "y": [[0, 713.5], [14, 713.3], [50, 711.4], [106, 708.8], [114.4, 708.2]], "pad": 0.5, "blend": 1.6, "why": "Owner reports of 2026-12-27: the way down to the underpass is a ramp with a steady slope; the 5 m grid had broken it into steps and holes"},

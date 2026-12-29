@@ -1,7 +1,7 @@
 // Places asked for in the owner reports of 2026-12-27 on 0.0.5, and those rebuilt after the owner's photographs for 0.0.6. Outlines come from OpenStreetMap and the PNOA aerial photograph.
 // Whatever no photograph shows (kiosk, toilets, furniture, colours) is an ordinary design of ours and is listed as an approximation.
 import * as THREE from 'three';
-import { groundHeight, topHeight as g, hash, nearestEdge, edgePoint } from './data.js';
+import { groundHeight, surfaceHeight, topHeight as g, hash, nearestEdge, edgePoint } from './data.js';
 import { addSegment, addCircle } from './collide.js';
 import { Mesher } from './build3d.js';
 const lerp = (a, b, t) => a + (b - a) * t;
@@ -65,7 +65,7 @@ export const LANDMARKS9 = {
 
   /** Calle Estación after photograph M0145: dark mesh fence on top of the low concrete wall along the railway. */
   estacionFence() {
-    const E = [1713, 1714, 1715].map(i => this.W.edges[i]).filter(Boolean), K = this.k[0]; let n = 0; for (const r of this.W.rwalls) for (let i = 1; i + 4 < r.length; i += 4) { const [ax, az, , ah, bx, bz, , bh] = r.slice(i, i + 8), mx = (ax + bx) / 2, mz = (az + bz) / 2, e = nearestEdge(mx, mz, q => E.includes(q), 1); if (!e || e.d > e.e.w / 2 + 4) continue; const q = edgePoint(e.e, e.s, 1, 0, {}); if (mx > q.x || Math.max(ah, bh) < groundHeight(q.x, q.z) - .4) continue; n++; for (const [x, z, h] of [[ax, az, ah], [bx, bz, bh]]) K.box('#23282b', x, h + 1.0, z, .06, 2.0, .06); for (const h of [.12, 1.95]) K.bar('#23282b', [ax, ah + h, az], [bx, bh + h, bz], .02, 4); this.net([ax, ah + .1, az], [bx, bh + .1, bz], [bx, bh + 1.95, bz], [ax, ah + 1.95, az], .1, [.16, .18, .19]); addSegment(ax, az, bx, bz, Math.min(ah, bh) - 1, Math.max(ah, bh) + 2.1); } this.info.push(['Calle Estación, valla del ferrocarril', -480, -110, 'PHOTO_BASED', 'owner photograph M0145 (not published)']); void n;
+    const E = [1713, 1714, 1715].map(i => this.W.edges[i]).filter(Boolean), K = this.k[0]; let n = 0; for (const r of this.W.rwalls) for (let i = 1; i + 4 < r.length; i += 4) { const [ax, az, , ah, bx, bz, , bh] = r.slice(i, i + 8), mx = (ax + bx) / 2, mz = (az + bz) / 2, e = nearestEdge(mx, mz, q => E.includes(q), 1); if (!e || e.d > e.e.w / 2 + 4) continue; const q = edgePoint(e.e, e.s, 1, 0, {}); if (mx > q.x || Math.max(ah, bh) < groundHeight(q.x, q.z) - .4) continue; const over = (x, z, h) => { const r = nearestEdge(x, z, q => q.c < 9 && !(q.f & 4), 0); return r && r.d < r.e.w / 2 + r.e.sw && surfaceHeight(this.W, x, z, 1e4) > h + .3; }; if (over(ax, az, ah) || over(bx, bz, bh) || over(mx, mz, (ah + bh) / 2)) continue; n++; for (const [x, z, h] of [[ax, az, ah], [bx, bz, bh]]) K.box('#23282b', x, h + 1.0, z, .06, 2.0, .06); for (const h of [.12, 1.95]) K.bar('#23282b', [ax, ah + h, az], [bx, bh + h, bz], .02, 4); this.net([ax, ah + .1, az], [bx, bh + .1, bz], [bx, bh + 1.95, bz], [ax, ah + 1.95, az], .1, [.16, .18, .19]); addSegment(ax, az, bx, bz, Math.min(ah, bh) - 1, Math.max(ah, bh) + 2.1); } this.info.push(['Calle Estación, valla del ferrocarril', -480, -110, 'PHOTO_BASED', 'owner photograph M0145 (not published)']); void n;
   },
 
   /**

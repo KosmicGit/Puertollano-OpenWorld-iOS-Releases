@@ -1,0 +1,265 @@
+{
+ "Paseo de San Gregorio, all along it": {
+  "len": 1039,
+  "t": 113,
+  "bumps": [],
+  "hits": [],
+  "stuck": [],
+  "off": [],
+  "drop": [],
+  "ok": 1,
+  "end": [
+   15,
+   172
+  ],
+  "ok_": true
+ },
+ "Calle Ancha": {
+  "len": 719,
+  "t": 78,
+  "bumps": [],
+  "hits": [],
+  "stuck": [],
+  "off": [],
+  "drop": [],
+  "ok": 1,
+  "end": [
+   -302,
+   -356
+  ],
+  "ok_": true
+ },
+ "By the coloured underpass and the station": {
+  "len": 641,
+  "t": 66,
+  "bumps": [],
+  "hits": [],
+  "stuck": [],
+  "off": [],
+  "drop": [],
+  "ok": 1,
+  "end": [
+   -322,
+   -521
+  ],
+  "ok_": true
+ },
+ "Calle Estación, over the railway": {
+  "len": 290,
+  "t": 35,
+  "bumps": [],
+  "hits": [],
+  "stuck": [],
+  "off": [],
+  "drop": [],
+  "ok": 1,
+  "end": [
+   -457,
+   -193
+  ],
+  "ok_": true
+ },
+ "Calle las Cruces, over the railway": {
+  "len": 764,
+  "t": 80,
+  "bumps": [
+   [
+    -518,
+    33,
+    2.9
+   ],
+   [
+    -518,
+    33,
+    2.9
+   ],
+   [
+    -518,
+    35,
+    3
+   ],
+   [
+    -518,
+    36,
+    2.9
+   ],
+   [
+    -515,
+    38,
+    2.4
+   ]
+  ],
+  "hits": [],
+  "stuck": [],
+  "off": [],
+  "drop": [],
+  "ok": 1,
+  "end": [
+   -237,
+   -141
+  ],
+  "ok_": true
+ },
+ "Calle Fernando el Santo": {
+  "len": 282,
+  "t": 30,
+  "bumps": [],
+  "hits": [],
+  "stuck": [],
+  "off": [],
+  "drop": [],
+  "ok": 1,
+  "end": [
+   -423,
+   -734
+  ],
+  "ok_": true
+ },
+ "Prolongación de Fernando el Santo": {
+  "len": 659,
+  "t": 60,
+  "bumps": [],
+  "hits": [],
+  "stuck": [],
+  "off": [],
+  "drop": [],
+  "ok": 1,
+  "end": [
+   -1166,
+   -1760
+  ],
+  "ok_": true
+ },
+ "Viaduct of the Ciudad Real road": {
+  "len": 434,
+  "t": 45,
+  "bumps": [
+   [
+    -512,
+    38,
+    1.9
+   ]
+  ],
+  "hits": [],
+  "stuck": [],
+  "off": [],
+  "drop": [],
+  "ok": 1,
+  "end": [
+   -337,
+   48
+  ],
+  "ok_": true
+ },
+ "Conde de Valmaseda, over the line": {
+  "len": 954,
+  "t": 104,
+  "bumps": [],
+  "hits": [],
+  "stuck": [],
+  "off": [],
+  "drop": [],
+  "ok": 1,
+  "end": [
+   -1407,
+   372
+  ],
+  "ok_": true
+ },
+ "Calle Goya to the Paseo": {
+  "len": 1179,
+  "t": 120,
+  "bumps": [],
+  "hits": [],
+  "stuck": [],
+  "off": [],
+  "drop": [],
+  "ok": 1,
+  "end": [
+   -48,
+   259
+  ],
+  "ok_": true
+ },
+ "Avenida Primero de Mayo": {
+  "len": 679,
+  "t": 66,
+  "bumps": [],
+  "hits": [],
+  "stuck": [],
+  "off": [],
+  "drop": [],
+  "ok": 1,
+  "end": [
+   989,
+   285
+  ],
+  "ok_": true
+ },
+ "By Pasaje Tauro and Pasaje del Bosque": {
+  "len": 1441,
+  "t": 148,
+  "bumps": [],
+  "hits": [],
+  "stuck": [],
+  "off": [],
+  "drop": [],
+  "ok": 1,
+  "end": [
+   -261,
+   -460
+  ],
+  "ok_": true
+ },
+ "Skate park and Pozo Norte": {
+  "len": 629,
+  "t": 65,
+  "bumps": [],
+  "hits": [],
+  "stuck": [],
+  "off": [],
+  "drop": [],
+  "ok": 1,
+  "end": [
+   574,
+   851
+  ],
+  "ok_": true
+ },
+ "Road to Calzada, over the bypass": {
+  "len": 347,
+  "t": 32,
+  "bumps": [],
+  "hits": [],
+  "stuck": [],
+  "off": [],
+  "drop": [],
+  "ok": 1,
+  "end": [
+   1271,
+   -267
+  ],
+  "ok_": true
+ },
+ "Ciudad Real road": {
+  "len": 1669,
+  "t": 103,
+  "bumps": [],
+  "hits": [],
+  "stuck": [],
+  "off": [
+   [
+    1572,
+    -2102,
+    5.6
+   ]
+  ],
+  "drop": [],
+  "ok": 1,
+  "end": [
+   1709,
+   -2440
+  ],
+  "ok_": true
+ }
+}
