@@ -1,0 +1,9 @@
+{
+  "content": "0.0.8",
+  "saveSchema": 3,
+  "platforms": {
+    "pc": { "version": "0.0.8", "build": 8, "tag": "v0.0.8", "channel": "alpha" },
+    "android": { "version": "0.0.8", "build": 8, "tag": "android-v0.0.8", "channel": "alpha", "minOs": "7.0 (API 24)", "id": "com.puertollano.openworld" },
+    "ios": { "version": "0.0.8", "build": 8, "tag": "ios-v0.0.8", "channel": "alpha", "minOs": "15.0", "id": "com.puertollano.openworld" }
+  }
+}

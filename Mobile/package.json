@@ -1,0 +1,25 @@
+{
+  "name": "puertollano-open-world-mobile",
+  "private": true,
+  "type": "module",
+  "license": "MIT",
+  "description": "Android and iOS shells of the game. The game itself is the one in ../Prototype.",
+  "scripts": {
+    "web:android": "node ../Prototype/build.mjs --platform android",
+    "web:ios": "node ../Prototype/build.mjs --platform ios",
+    "android": "npm run web:android && cap sync android",
+    "ios": "npm run web:ios && cap sync ios"
+  },
+  "dependencies": {
+    "@capacitor/app": "8.1.3",
+    "@capacitor/browser": "8.0.6",
+    "@capacitor/core": "8.7.2",
+    "@capacitor/filesystem": "8.1.7",
+    "@capacitor/screen-orientation": "8.0.3"
+  },
+  "devDependencies": {
+    "@capacitor/android": "8.7.2",
+    "@capacitor/cli": "8.7.2",
+    "@capacitor/ios": "8.7.2"
+  }
+}

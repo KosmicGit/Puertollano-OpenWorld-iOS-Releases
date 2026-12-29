@@ -1,0 +1,56 @@
+{
+  "edition": "pc",
+  "version": "0.0.6",
+  "build": 6,
+  "tag": "v0.0.6",
+  "channel": "alpha",
+  "commit": "a9903b24e9d08e9f1c1cb97abf64dceb8df08bee",
+  "released": "2026-12-27",
+  "minimumOs": "Windows 10 (64-bit), Linux with glibc 2.31, or macOS 12",
+  "contentVersion": "0.0.6",
+  "saveSchema": 3,
+  "distribution": "github-release",
+  "notes": "https://github.com/kazah-png/Puertollano-OpenWorld/releases/tag/v0.0.6",
+  "artifacts": [
+    {
+      "name": "Puertollano-OpenWorld-v0.0.6-Linux-x64.AppImage",
+      "type": "appimage",
+      "architecture": "x64",
+      "size": 129151555,
+      "sha256": "c613d111dd8315f64463b46e08f2a1464a3eee3c29c14a2b5f90dadfa9dbf7ec",
+      "url": "https://github.com/kazah-png/Puertollano-OpenWorld/releases/download/v0.0.6/Puertollano-OpenWorld-v0.0.6-Linux-x64.AppImage"
+    },
+    {
+      "name": "Puertollano-OpenWorld-v0.0.6-Linux-x64.tar.gz",
+      "type": "tar.gz",
+      "architecture": "x64",
+      "size": 123500920,
+      "sha256": "321dd99ad76958f9c6532002ec32d9dd8bf082a6d88d4ed4475dd39b43377426",
+      "url": "https://github.com/kazah-png/Puertollano-OpenWorld/releases/download/v0.0.6/Puertollano-OpenWorld-v0.0.6-Linux-x64.tar.gz"
+    },
+    {
+      "name": "Puertollano-OpenWorld-v0.0.6-macOS-arm64.zip",
+      "type": "zip",
+      "architecture": "arm64",
+      "size": 119148599,
+      "sha256": "3f8aef93f5c2a763f761a179aa8e9a437c302a98179e71b8a297a300fec2894c",
+      "url": "https://github.com/kazah-png/Puertollano-OpenWorld/releases/download/v0.0.6/Puertollano-OpenWorld-v0.0.6-macOS-arm64.zip"
+    },
+    {
+      "name": "Puertollano-OpenWorld-v0.0.6-macOS-x64.zip",
+      "type": "zip",
+      "architecture": "x64",
+      "size": 126405580,
+      "sha256": "62adad65b2a8eba02a971e84174f9a94b7461b9df3d34da9bdab85310d8a750c",
+      "url": "https://github.com/kazah-png/Puertollano-OpenWorld/releases/download/v0.0.6/Puertollano-OpenWorld-v0.0.6-macOS-x64.zip"
+    },
+    {
+      "name": "Puertollano-OpenWorld-v0.0.6-Windows-x64.zip",
+      "type": "zip",
+      "architecture": "x64",
+      "size": 147454201,
+      "sha256": "c8da539b0a45c1ded9f26c79c2cd3df4bf5e79174945b0cec8230a2e8fb5d8db",
+      "url": "https://github.com/kazah-png/Puertollano-OpenWorld/releases/download/v0.0.6/Puertollano-OpenWorld-v0.0.6-Windows-x64.zip"
+    }
+  ]
+}

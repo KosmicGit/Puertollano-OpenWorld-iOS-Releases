@@ -1,0 +1,21 @@
+{
+  "appId": "com.puertollano.openworld",
+  "appName": "Puertollano",
+  "webDir": "www",
+  "backgroundColor": "#14171a",
+  "android": {
+    "path": "android",
+    "allowMixedContent": false,
+    "minWebViewVersion": 100
+  },
+  "ios": {
+    "path": "ios",
+    "contentInset": "never",
+    "scrollEnabled": false,
+    "limitsNavigationsToAppBoundDomains": false
+  },
+  "server": {
+    "androidScheme": "https",
+    "errorPath": "old.html"
+  }
+}

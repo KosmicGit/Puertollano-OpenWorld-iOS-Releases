@@ -138,7 +138,7 @@ jobs:
       - name: Update manifest
         run: |
           mkdir -p prev
-          for t in $(gh release list --limit 12 --json tagName,isDraft -q '.[] | select(.isDraft | not) | .tagName' | grep -vx "$TAG" | head -3); do
+          for t in $(gh release list --limit 40 --json tagName,isDraft -q '.[] | select(.isDraft | not) | .tagName' | grep '^v[0-9]' | grep -vx "$TAG" | head -3); do
             gh release download "$t" -D prev -p 'Puertollano-OpenWorld-v*-Windows-x64.zip' -p 'Puertollano-OpenWorld-v*-Linux-x64.tar.gz' || true
           done
           ls -la prev; node Tools/Release/manifest.mjs --dist dist --version "${TAG#v}" --prev prev

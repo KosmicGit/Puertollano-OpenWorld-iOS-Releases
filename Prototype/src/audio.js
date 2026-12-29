@@ -9,6 +9,9 @@ export const VOL = { master: .8, music: .7, radio: .75, vehicle: .7, ambience: .
 export class Audio {
   constructor() { this.on = false; this.vols = { ...VOL }; this.station = 0; this.rOn = false; this.bands = {}; this.log = []; }
   /** Browsers only allow sound after a user gesture, so this runs on the first click or key; the desktop build starts at once. */
+  /** The phone took the game away, or gave it back: no sound in the background and no fight with a call. */
+  sleep() { if (this.on) this.c.suspend?.(); }
+  wake() { if (this.on && this.c.state !== 'running') this.c.resume?.(); }
   start(ctx) {
     if (this.on) { if (this.c.state === 'suspended') this.c.resume(); return; } const A = this.c = ctx || new (window.AudioContext || window.webkitAudioContext)(); this.on = true; if (A.state === 'suspended') A.resume?.(); const lim = A.createDynamicsCompressor(); lim.threshold.value = -6; lim.ratio.value = 12; lim.connect(A.destination); this.an = A.createAnalyser(); this.an.fftSize = 2048; lim.connect(this.an);
     this.b = {}; for (const k of BUSES) { const g = this.b[k] = A.createGain(); g.gain.value = this.vols[k]; } for (const k of BUSES.slice(1)) this.b[k].connect(this.b.master); this.b.master.connect(lim); const V = this.b.vehicle, X = this.b.ambience; this.m = X;
