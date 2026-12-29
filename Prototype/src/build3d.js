@@ -1,6 +1,8 @@
 // Small mesh builder: accumulates coloured primitives into one BufferGeometry.
 import * as THREE from 'three';
 export const rgb = h => { const c = new THREE.Color(h); return [c.r, c.g, c.b]; };
+/** A builder that has given its mesh keeps nothing: its lists took more memory than the city itself, held by whatever still pointed at the builder. */
+export const SPENT = Object.freeze([]);
 export class Mesher {
   constructor() { this.P = []; this.N = []; this.C = []; this.m = new THREE.Matrix4(); }
   geo(g, color, x = 0, y = 0, z = 0, rx = 0, ry = 0, rz = 0, sx = 1, sy = 1, sz = 1) {
@@ -14,7 +16,7 @@ export class Mesher {
   /** Cylinder between two points. */
   bar(c, a, b, r, seg = 6) { const A = new THREE.Vector3(...a), B = new THREE.Vector3(...b), d = B.clone().sub(A), L = d.length(), g = new THREE.CylinderGeometry(r, r, L, seg); g.applyQuaternion(new THREE.Quaternion().setFromUnitVectors(new THREE.Vector3(0, 1, 0), d.normalize())); const m = A.add(B).multiplyScalar(.5); return this.geo(g, c, m.x, m.y, m.z); }
   quad(c, a, b, d, e) { const u = b.map((v, i) => v - a[i]), w = d.map((v, i) => v - a[i]), n = [u[1] * w[2] - u[2] * w[1], u[2] * w[0] - u[0] * w[2], u[0] * w[1] - u[1] * w[0]], l = Math.hypot(...n) || 1, k = Array.isArray(c) ? c : rgb(c); for (const p of [a, b, d, a, d, e]) { this.P.push(...p); this.N.push(n[0] / l, n[1] / l, n[2] / l); this.C.push(...k); } return this; }
-  build() { const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(this.P, 3)); g.setAttribute('normal', new THREE.Float32BufferAttribute(this.N, 3)); g.setAttribute('color', new THREE.Float32BufferAttribute(this.C, 3)); return g; }
+  build() { if (this.P === SPENT) throw new Error('mesh built twice'); const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(this.P, 3)); g.setAttribute('normal', new THREE.Float32BufferAttribute(this.N, 3)); g.setAttribute('color', new THREE.Float32BufferAttribute(this.C, 3)); this.P = this.N = this.C = SPENT; return g; }
 }
 Mesher.B = new THREE.BoxGeometry(1, 1, 1);
 

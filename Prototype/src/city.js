@@ -2,7 +2,7 @@
 import * as THREE from 'three';
 import { groundHeight, hash, nearestEdge } from './data.js';
 import { addSegment } from './collide.js';
-import { onlyOnCard } from './build3d.js';
+import { onlyOnCard, SPENT } from './build3d.js';
 import { env, noiseGLSL } from './terrain.js';
 import { genome, column, FAM } from './arch.js';
 import { bindRecords } from './recon.js';
@@ -150,6 +150,7 @@ export class City {
         if (open) { const u = Math.max(1, Math.round(L / 2)), P = [[a[0], ya + hs, a[1], 0, 0], [c[0], yc + hs, c[1], u, 0], [c[0], yc + h, c[1], u, 1], [a[0], ya + h, a[1], 0, 1]]; for (const k of [0, 1, 2, 0, 2, 3]) FN[open].push(...P[k]); } } }
     for (const k in FN) if (FN[k].length) { const n = FN[k].length / 5, p = new Float32Array(n * 3), u = new Float32Array(n * 2); for (let i = 0; i < n; i++) { p.set(FN[k].slice(i * 5, i * 5 + 3), i * 3); u.set(FN[k].slice(i * 5 + 3, i * 5 + 5), i * 2); } const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.BufferAttribute(p, 3)); g.setAttribute('uv', new THREE.BufferAttribute(u, 2)); g.computeVertexNormals(); const m = new THREE.Mesh(g, fenceMat(k)); m.castShadow = true; m.matrixAutoUpdate = false; this.group.add(m); (t.fences ||= []).push(m); }
     yield; t.done = true; if (!A.P.length) return; const g = new THREE.BufferGeometry(), F = THREE.Float32BufferAttribute, U8 = a => new THREE.BufferAttribute(Uint8Array.from(a, v => Math.max(0, Math.min(255, Math.round(Math.sqrt(v) * 255)))), 3, true); g.setAttribute('position', new F(A.P, 3)); g.setAttribute('normal', new THREE.BufferAttribute(Int8Array.from(A.N, v => Math.round(v * 127)), 3, true)); g.setAttribute('color', new F(A.C, 3)); g.setAttribute('col2', new F(A.D, 3)); g.setAttribute('fuv', new F(A.F, 2)); g.setAttribute('fb', new F(A.B, 4)); g.setAttribute('fg', new F(A.G, 4)); g.setAttribute('fh', new THREE.BufferAttribute(Uint8Array.from(A.H), 4)); g.setAttribute('fk', new THREE.BufferAttribute(Uint8Array.from(A.K), 4)); g.setIndex(A.I);
+    for (const k in A) A[k].length = 0; // the height of a roof is asked for later, and that question keeps these lists alive: 400 MB in the whole town
     t.mesh = new THREE.Mesh(onlyOnCard(g), this.mat); t.mesh.castShadow = t.mesh.receiveShadow = true; t.mesh.matrixAutoUpdate = false; this.group.add(t.mesh); this.roofline(t);
   }
   /** Boxes on roofs that shape the skyline: stair heads, lift rooms, chimneys, water tanks. */
@@ -199,5 +200,5 @@ export class Builder {
   box(c, s, yaw, col) { const u = [Math.cos(yaw), -Math.sin(yaw)], n = [Math.sin(yaw), Math.cos(yaw)], o = [c[0] - u[0] * s[0] / 2, c[2] - u[1] * s[0] / 2]; this.slab(o, u, n, 0, s[0], c[1] - s[1] / 2, c[1] + s[1] / 2, -s[2] / 2, s[2] / 2, col); this.face([P3(o, u, n, s[0], c[1] - s[1] / 2, -s[2] / 2), P3(o, u, n, 0, c[1] - s[1] / 2, -s[2] / 2), P3(o, u, n, 0, c[1] + s[1] / 2, -s[2] / 2), P3(o, u, n, s[0], c[1] + s[1] / 2, -s[2] / 2)], [-n[0], 0, -n[1]], col); }
   quad3(p, a, u, n, c) { this.face(p.map(e => P3(a, u, n, ...e)), [n[0] * .5, .85, n[1] * .5], c); }
   curve(a, u, n, cx, hw, y, d, c, iron) { const N = 8, pt = (k, r, yy) => { const t = Math.PI * k / N; return P3(a, u, n, cx - Math.cos(t) * hw * r, yy, Math.sin(t) * d * r + .02); }; for (let k = 0; k < N; k++) { const nn = [n[0], 0, n[1]]; this.face([pt(k, 1, y - .18), pt(k + 1, 1, y - .18), pt(k + 1, 1, y + .02), pt(k, 1, y + .02)], nn, c); this.face([pt(k, 1, y + .02), pt(k + 1, 1, y + .02), pt(k + 1, .02, y + .02), pt(k, .02, y + .02)], [0, 1, 0], c); this.face([pt(k, .02, y - .18), pt(k + 1, .02, y - .18), pt(k + 1, 1, y - .18), pt(k, 1, y - .18)], [0, -1, 0], c); this.face([pt(k, .98, y + .96), pt(k + 1, .98, y + .96), pt(k + 1, .98, y + 1.01), pt(k, .98, y + 1.01)], nn, iron); for (let q = 0; q < 3; q++) { const e = k + q / 3; this.face([pt(e, .97, y), pt(e + .05, .97, y), pt(e + .05, .97, y + .98), pt(e, .97, y + .98)], nn, iron); } } }
-  build() { const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(this.P, 3)); g.setAttribute('normal', new THREE.Float32BufferAttribute(this.N, 3)); g.setAttribute('color', new THREE.Float32BufferAttribute(this.C, 3)); g.setIndex(this.I); return g; }
+  build() { const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(this.P, 3)); g.setAttribute('normal', new THREE.Float32BufferAttribute(this.N, 3)); g.setAttribute('color', new THREE.Float32BufferAttribute(this.C, 3)); g.setIndex(this.I); this.P = this.N = this.C = this.I = SPENT; return g; }
 }
