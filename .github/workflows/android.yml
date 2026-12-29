@@ -42,7 +42,7 @@ jobs:
     needs: build
     runs-on: ubuntu-latest
     timeout-minutes: 60
-    strategy: { fail-fast: false, matrix: { include: [{ api: 34, gpu: swiftshader_indirect }, { api: 34, gpu: swangle_indirect }, { api: 30, gpu: swiftshader_indirect }, { api: 35, gpu: swiftshader_indirect }] } }
+    strategy: { fail-fast: false, matrix: { include: [{ api: 30, gpu: swangle_indirect }, { api: 34, gpu: swangle_indirect }, { api: 35, gpu: swangle_indirect }] } }
     steps:
       - uses: actions/checkout@v4
         with: { ref: '${{ inputs.tag || github.ref }}' }

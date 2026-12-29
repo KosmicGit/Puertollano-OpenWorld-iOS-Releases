@@ -7,6 +7,7 @@ import android.os.Build;
 import android.os.Bundle;
 import android.os.SystemClock;
 import android.util.Log;
+import android.view.View;
 import android.view.WindowManager;
 import android.webkit.RenderProcessGoneDetail;
 import android.webkit.WebView;
@@ -35,6 +36,9 @@ public class MainActivity extends BridgeActivity {
             p.layoutInDisplayCutoutMode = WindowManager.LayoutParams.LAYOUT_IN_DISPLAY_CUTOUT_MODE_SHORT_EDGES;
             getWindow().setAttributes(p);
         }
+        // Beside the notch, on older versions of WebView, the page does not reach the edge: that strip has the colour of the game.
+        getWindow().getDecorView().setBackgroundColor(0xFF14171A);
+        ((View) getBridge().getWebView().getParent()).setBackgroundColor(0xFF14171A);
         audio = (AudioManager) getSystemService(AUDIO_SERVICE);
         fullScreen();
         // Android takes the page away when it runs out of memory and, unless told otherwise, closes the whole app. The game saves by itself: open it again.
