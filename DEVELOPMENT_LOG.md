@@ -1,5 +1,22 @@
 # Development log
 
+## 29 December 2026: 0.0.8
+
+- One repository, three editions. The phone shells contain no game code: `Mobile/shared/entry.js` prepares saves, pausing and the back button, and loads the same `main.js`. Android was compiled and played on an emulator, and iOS on a simulator, on the build servers: this workspace has neither the Android SDK nor a Mac.
+- Installed copies of the desktop game only understand tags `vX.Y.Z`. The desktop edition keeps them, and phones use `android-v…` and `ios-v…`. A test gives the real updater a list with newer phone releases and it has to ignore them.
+- The four characters agreed to appear; the owner confirmed it. Their pictures stay private. Uko's pieces are generated from seeds: the way he builds a piece was studied, no photograph was traced.
+- Arms: the old solver was only right with the elbow nearly straight. Holding a camera to the eyes showed it. It is exact now, and it is used by everything that reaches.
+- The driving test was written to look for bumps and found something worse: a fence of the railway crossed the carriageway of Calle Estación, so no car could pass. Fences beside a railway now stop where a street goes over.
+- A street beside a cutting cannot be raised with earth without filling the cutting. Calle las Cruces climbs on a walled ramp instead.
+
+### Decisions
+
+- No IPA is offered and nothing on the website suggests that an iPhone can install the game. It needs an Apple developer account.
+- Boards are not vehicles: they come out of the bag, have no plate or insurance, and the police do not care.
+- The skate park keeps its real, modest size. The shape of its modules is an approximation until somebody photographs it.
+- The free walls are invented and stand on open ground. No real wall of the town can be painted.
+- Dani's lesson is offered in person and nothing in the story depends on it.
+
 ## 27 December 2026: 0.0.6
 
 - The seventeen reports of the owner were answered one by one from his own cameras, and looked at again after every later change to the ground. Two of them had come back: a rule for one street was filling the strip behind a wall of the ramp, and a rule for a footway left spikes on the edge of the N-420.

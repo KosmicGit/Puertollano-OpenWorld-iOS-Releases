@@ -28,7 +28,7 @@ export class Touch {
     const play = this.on && (this.h.playing() || this.edit), m = this.edit || this.h.mode(), k = play + m + innerWidth + innerHeight + (this.h.wheels?.() ? 'w' : ''); if (!force && k === this.k) return; if (k !== this.k) this.free(); this.k = k; this.r.classList.toggle('on', !!play); document.body.classList.toggle('touch', this.on); if (!play) return;
     const s = this.size, I = this.inset(), o = this.o; this.r.style.setProperty('--a', this.edit ? .9 : o.alpha); for (const { b, e } of this.b) { const vis = b[8].split(' ').includes(m) && (b[0] !== 'wheels' || this.edit || this.h.wheels?.()) && (this.edit || !o.hide?.[b[0]]); e.style.display = vis ? '' : 'none'; if (!vis) continue; const [x, y] = placeOf(b, o, innerWidth, innerHeight, s, I), q = b[5] === 'T' ? s * .74 : s; e.style.width = e.style.height = q + 'px'; e.style.left = x - q / 2 + 'px'; e.style.top = y - q / 2 + 'px'; e.classList.toggle('off', !!o.hide?.[b[0]]); }
   }
-  free() { for (const t of this.ids.values()) if (t.code) this.set(t, 0); this.ids.clear(); this.x = this.y = 0; this.nub.style.display = 'none'; }
+  free() { for (const t of this.ids.values()) { if (t.code) this.set(t, 0); t.el?.classList?.remove('dn'); } this.ids.clear(); this.x = this.y = 0; this.nub.style.display = 'none'; }
   set(t, v) { const { key, press } = this.h; if (t.code === 'Click') { if (v) press.Click = 1; return; } key[t.code] = v; if (v) press[t.code] = 1; }
   down(e) {
     e.preventDefault(); if (e.button > 0) return; this.h.start?.(); if (this.h.skip?.()) return; const el = e.target.closest?.('.tb'); try { this.r.setPointerCapture(e.pointerId); } catch { /* a finger that already left */ }

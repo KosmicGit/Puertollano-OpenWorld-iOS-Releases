@@ -1,7 +1,7 @@
 # World data, rules and the game in a browser. Runs on every push and pull request.
 name: checks
 on:
-  push: { branches: [main] }
+  push: { branches: [main, next] }
   pull_request:
 concurrency: { group: 'checks-${{ github.ref }}', cancel-in-progress: true }
 jobs:
@@ -39,7 +39,7 @@ jobs:
     timeout-minutes: 60
     strategy:
       fail-fast: false
-      matrix: { suite: [unit, updater, update_ui, handling, facade_diversity, playthrough, systems, world, services, placement, phase5, landmarks, phase6, phase7, phase8, phase9, story, collision, roads] }
+      matrix: { suite: [unit, updater, update_ui, handling, facade_diversity, playthrough, systems, world, services, placement, phase5, landmarks, phase6, phase7, phase8, phase9, phase10, story, collision, roads, drives, mobile] }
     steps:
       - uses: actions/checkout@v4
       - uses: actions/download-artifact@v4
@@ -48,4 +48,7 @@ jobs:
         with: { node-version: '22' }
       - run: npm install && npm run build && npx playwright install --with-deps chromium
         working-directory: Prototype
+      - if: matrix.suite == 'mobile'
+        run: npm ci && npm run web:android
+        working-directory: Mobile
       - run: node Tests/${{ matrix.suite }}.mjs

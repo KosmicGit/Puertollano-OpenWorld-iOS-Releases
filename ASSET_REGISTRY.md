@@ -73,3 +73,28 @@ All made for this project, MIT. Nothing was imported.
 | Station, tobacconist, ambulance depot | `Prototype/src/rooms2.js` | Invented interiors |
 | Tobacconist goods | `Prototype/src/economy.js`, `items3d.js` | Invented brands, for adults, with a health warning and no benefit in the game |
 | Train at the platform | `Prototype/src/rooms2.js` | Generic unit without livery |
+
+## People of the town and references of 0.0.8
+
+The owner supplied twenty pictures, one more photograph and a chat on 29 December 2026, and confirmed the same day that the four people agree to appear under these names and with this look. The pictures are private: they are not in this repository, in the game or on the website. This table only says what each was used for.
+
+| Reference | Assigned to | Used for |
+|---|---|---|
+| REF8-01 | Uko | His sign, redrawn as vector shapes in `graffiti.js` |
+| REF8-02 to 07, 10, 11 | Uko | How his pieces are built: letters, line, shine, drips, halo, splashes. The designs in the game are generated and none reproduces a photograph |
+| REF8-08, 09, 13 | Uko | His mask motif. Not used yet |
+| REF8-15 | Uko | Build, black cap and T-shirt with his sign, short beard |
+| REF8-16, 17 and the chat | Dani Scoot | White T-shirt and cap, black shorts, grey handlebar, pink grips, deck and wheels |
+| REF8-18 to 20 | not assigned | Nobody is named in them. Looked at for riding poses only |
+| REF8-12, 14 | not assigned | Not used |
+| Loose photograph | Toni Estark | Assigned by the owner. Black tracksuit with white stripes, shoulder bag, short dark hair |
+| none | Sergio Doctor | There is no picture of him. His look is an original design until he sends one |
+
+| Asset | Origin |
+|---|---|
+| Free walls, table and goods of Toni Estark, camera, spray can, boards, posters | Original, made for the game |
+| Skate park of Parque Pozo Norte | Place and outline: OpenStreetMap `w1015252750`. Position of the modules: PNOA orthophoto. Shape and height of each module: approximation, no ground photograph was available |
+| Sounds of wheels, tricks, shutter and spray | Synthesised in `audio.js` |
+
+Missing: a photograph of the skate park from the ground, one of Sergio Doctor and his board, and one of Uko's camera.
+

@@ -1,5 +1,50 @@
 # Changelog
 
+## 0.0.8 alpha
+
+The game leaves the desk: it plays on phones and tablets from the same repository, with controls for the fingers. Four people of the town who gave their permission are now in it, with a skate park, skateboards, scooters, murals that are painted in front of you and a travelling table of odd things. Version 0.0.7 was not published.
+
+**Phones and tablets**
+
+- Android package (APK), signed with a key of its own. Android 7 or later. It installs on top of an older one and keeps the saves.
+- iOS project for Xcode, played on the iPhone simulator by the build server. It cannot be installed on an iPhone yet: that needs an Apple developer account. No IPA is offered.
+- Touch controls: a stick that appears under the left thumb, the rest of the screen for the camera, and buttons that change on foot, in a car, on a bicycle, on a board and in the water. Size, opacity, sensitivity, place, hiding and left-handed layout. Nothing goes through a menu, and lifting one finger only stops what that finger did.
+- Three graphics levels of their own and a custom one, 30 pictures per second by default, and one level less, with a notice, when the phone cannot keep up.
+- A call, another app or the lock key pause the game, give the sound back and save. The back button closes what is open.
+- Saves can be copied from the PC to a phone with a file. It is checked, and it asks before replacing anything.
+- Each edition has its own version, build number, tag and release data (`Data/Release/versions.json`, `releases/*.json`). A PC is never offered a phone file, nor the other way round.
+
+**People of the town**
+
+- **Uko** walks the Paseo with a camera, photographs or films, looks at the result, and at night paints free walls. Five photo missions in which the picture has to show its subject, and four night missions in which you choose colours and lettering and paint with him.
+- **Dani Scoot**, on his pink scooter, teaches you from scratch in nine steps at the Pozo Norte skate park. You leave with a scooter of your own.
+- **Sergio Doctor** rides the skate park on a skateboard, says little and lands most of what he tries.
+- **Toni Estark** sets up his table near the Paseo two days out of three, with six of sixteen collectibles, different every day. Looking is free, buying asks first, and he can take it to your home.
+- One of each in the whole world, with a timetable, on the map and in Contacts once you have met them. They arrive on foot from where you cannot see them.
+
+**Skateboard and scooter**
+
+- Pushing, coasting, slopes, braking, jumping, kickflip, tailwhip, spins, sliding on ledges, landing and falling, with feet on the deck and hands on the bar. Six colours. Z takes yours out of the bag.
+- The skate park of Parque Pozo Norte, on its real place and at its real, modest size: 51 by 11 metres with a few small modules. Their exact shape is an approximation.
+
+**Murals**
+
+- Four free walls invented for the game. A piece grows in four stages behind the can, can be left half done and finished another night, and stays with its colours, letters, day and hour.
+
+**Homes**
+
+- Small pieces stand on tables, shelves and display cabinets and travel with them; posters go up and down; optional grid; undo; buttons for the fingers. Sixteen new collectibles.
+
+**Streets**
+
+- Fifteen routes are driven by a program with the player's physics (`Tests/drives.mjs`). It found and we fixed: a fence across the carriageway of Calle Estación that stopped every car, Calle las Cruces arriving two metres below its bridge, and a 45 cm step where Calle Conde Valmaseda leaves the red cover.
+
+**Under the hood**
+
+- Arms reach a point exactly, also with the elbow closed: hands on cameras, handlebars and cats.
+- Save format 4. Saves of every earlier version open, and the original is kept.
+- Workflows for Android and iOS, a suite for the new parts (`phase10`), one for the touch controls (`mobile`) and one that drives (`drives`).
+
 ## 0.0.6 alpha
 
 A town with more life in its streets: people who get in and out by the doors, bicycles, swimming, an app for driving passengers, a story that can be finished, and an official website. Seventeen reports made by the owner while playing 0.0.5 were corrected on the spot where they were made.

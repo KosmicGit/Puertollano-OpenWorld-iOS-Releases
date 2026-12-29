@@ -23,6 +23,8 @@ Alpha builds are on the [Releases](https://github.com/kazah-png/Puertollano-Open
 | Windows x64 | `…-Windows-x64.zip`, open `PuertollanoOpenWorld.exe` | Starts, renders, sounds and saves on the GitHub build server (Windows Server). See [compatibility](Documentation/TechnicalDesign/DESKTOP.md) for desktop Windows |
 | Linux x64 | `…-Linux-x64.tar.gz` or `.AppImage` | Same test on Ubuntu, Debian, Fedora and Arch, in containers |
 | macOS | `…-macOS-arm64.zip`, `…-macOS-x64.zip` | Same test on Apple Silicon. Intel build not run |
+| Android 7+ | `…-Android.apk`, in its own release (`android-v…`) | Installed, played with touches, paused, updated and started offline on an emulator. No physical phone yet. [Guide](Documentation/MOBILE_ANDROID.md) |
+| iOS 15+ | No download for iPhones yet: it needs an Apple developer account | Played on the iPhone simulator. [How to build it](Documentation/MOBILE_IOS.md) |
 
 The programs carry no commercial signature, so Windows SmartScreen and macOS warn the first time. Check the download with `SHA256SUMS.txt`. A graphics card is needed for a smooth picture: the reference machine has an RTX 4060.
 
@@ -58,14 +60,16 @@ All pictures are captures of the running game.
 - Six gyms with nine exercises that are played, and a physical condition that changes how you run, recover, fight and carry.
 - Events that start on their own: fender benders, breakdowns, arguments, somebody who feels faint. The local police, an ambulance or a tow truck come, and you can help.
 - 240 invented residents with a trade and a timetable among the passers-by. They talk to each other and to you, queue at the baker’s and are at work in the morning. Musicians, lost dogs, deliveries and other small events.
+- Uko, Dani Scoot, Sergio Doctor and Toni Estark, four people of the town who appear with their permission: a photographer who paints murals at night, two skaters and a travelling collector.
+- Skateboard and scooter with tricks, the Pozo Norte skate park, and free walls that are painted in stages.
 - Lika, who runs in enormous bird slippers, talks too fast and sends jobs by phone.
 - The coloured underpass and the Pasaje del Bosque can be walked from end to end. They and other places were rebuilt from [photographs taken for the project](Data/References/owner_photo_registry.json).
 - 26 vehicles with damage by part, fuel and three driving presets; dealer, workshop, petrol stations; seven radio stations with original music.
 - Three bus lines to ride, with 134 real stops.
-- 16 homes to rent or buy, with free furniture placement, wall and floor colours.
+- 16 homes to rent or buy, with free furniture placement, collectibles on tables and shelves, wall and floor colours.
 - Jobs with levels: courier, food delivery, bus, photography, guided walk, street maintenance, walking with the elderly, vehicle transfer, driving passengers, police, fire service, ambulance. A story of twelve main missions that can be finished, side jobs, optional objectives and checkpoints.
 - The desktop game [updates itself](Documentation/TechnicalDesign/UPDATES.md) when you say yes, and goes back if something fails.
-- A character editor, six starting places, a two-minute guide, Spanish and English, keyboard and mouse or gamepad.
+- A character editor, six starting places, a two-minute guide, Spanish and English, keyboard and mouse, gamepad or touch screen.
 
 ## Controls
 
@@ -80,6 +84,7 @@ All pictures are captures of the running game.
 | M | Map |
 | R, comma, full stop | Radio on or off, previous and next station |
 | V, H, L, G | Camera, horn, lights, siren |
+| Z | Take out or put away your scooter or skateboard. On it: W push, S brake, Space jump, Q trick, R spin, F get off |
 | J | On foot, Lika brings your vehicle. In a car, Puerto Ride |
 | Right click, click | With empty hands, guard and push. In the ring, cover and hit |
 | Q, R | Draw or put away defence gear, reload |
@@ -109,6 +114,7 @@ cd ../Desktop && npm install && npm run dist # package for the current system
 | `Tools` | World generation, validation, Unreal export, release notes |
 | `Prototype` | The game (three.js) |
 | `Desktop` | Desktop program (Electron) |
+| `Mobile` | Android and iOS shells (Capacitor) of the same game |
 | `Game` | Unreal Engine 5 foundation, not compiled |
 | `Tests` | Automated checks |
 | `Documentation` | Design, fidelity, licensing, performance |

@@ -3,7 +3,7 @@ name: android
 on:
   push:
     branches: [main, next]
-    paths: ['Mobile/**', 'Prototype/**', 'Data/Release/**', 'Data/Generated/**', 'Tests/android.mjs', '.github/workflows/android.yml']
+    paths: ['Mobile/**', 'Prototype/**', 'Data/Release/**', 'Data/Generated/**', 'Tests/android.mjs', 'Tests/mobile.mjs', '.github/workflows/android.yml']
     tags: ['android-v*.*.*']
   workflow_dispatch:
     inputs:
@@ -66,7 +66,7 @@ jobs:
           script: node Tests/android.mjs apk/app-debug.apk android-test
       # Small copies of the pictures in the log, for whoever reads the run without downloading its files.
       - if: always()
-        run: for f in android-test/*.png; do [ -f "$f" ] || continue; convert "$f" -resize 560x -quality 45 s.jpg || continue; echo "PICTURE $f"; base64 -w 180 s.jpg; echo END; done
+        run: sudo apt-get install -y -qq imagemagick > /dev/null; for f in android-test/*.png; do [ -f "$f" ] || continue; convert "$f" -resize 560x -quality 45 s.jpg || continue; echo "PICTURE $f"; base64 -w 180 s.jpg; echo END; done
       - uses: actions/upload-artifact@v4
         if: always()
         with: { name: 'android-test-${{ matrix.api }}', path: android-test, retention-days: 14 }

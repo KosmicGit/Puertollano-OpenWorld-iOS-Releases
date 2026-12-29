@@ -68,3 +68,15 @@ Not tested: a physical gamepad, Intel Macs, Linux Mint and CachyOS, frame rate w
 Five earlier runs on the server failed in one to three checks each. Three of the causes were defects of the game and were corrected: a neighbour could take the key of a mission, a driver who waited could be left waiting for ever by the police, and two people walking together could appear at a corner in sight. The others were checks that measured the wrong moment, and were rewritten.
 
 Not tested: a physical gamepad, Intel Macs, a real browser on a phone for the website, frame rate with a graphics card, and the sound by ear.
+
+
+## New suites of 0.0.8
+
+| Suite | What it does |
+|---|---|
+| `phase10.mjs` | The four characters over a whole day (one of each, never appearing in front of the player), both boards with every state, the skate park and its riders, the nine steps of the first lesson played with the keyboard, photographs refused and accepted, a mural interrupted, saved and finished another night, the travelling table, pieces on pieces, and a save of 0.0.6 |
+| `drives.mjs` | Fifteen routes driven by a controller through the keys and stick of the player: bumps, knocks, falls and places where the car gets stuck |
+| `mobile.mjs` | The phone edition on a touch screen of 844 x 390: three fingers at once, menus, car, scooter, moving the buttons, another app in front, back button, saves from the PC, tablet |
+| `android.mjs` | The real package on an emulator, with touches sent by `adb` |
+| `ios.sh` | The real app on an iPhone simulator, twice, and a compilation for devices |
+
