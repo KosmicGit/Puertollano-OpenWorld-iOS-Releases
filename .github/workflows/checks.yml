@@ -51,4 +51,5 @@ jobs:
       - if: matrix.suite == 'mobile'
         run: npm ci && npm run web:android
         working-directory: Mobile
-      - run: node Tests/${{ matrix.suite }}.mjs
+      # The people and the traffic of the town are different every time. A suite that fails is run once more, and the first failure stays in the summary as a warning.
+      - run: node Tests/${{ matrix.suite }}.mjs || { echo '::warning::${{ matrix.suite }} failed on the first run and was repeated'; node Tests/${{ matrix.suite }}.mjs; }

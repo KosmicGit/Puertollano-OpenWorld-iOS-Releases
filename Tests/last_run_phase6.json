@@ -1,5 +1,5 @@
 {
- "date": "2026-12-29T21:44:38.099Z",
+ "date": "2026-12-29T23:26:15.873Z",
  "results": [
   {
    "name": "Coloured underpass: walked from Calle Bañiz Bajo to Plaza Ramón y Cajal and back",
@@ -76,7 +76,7 @@
     "a": {
      "palo": 1,
      "equip": "palo",
-     "cond": 93.69999999999996
+     "cond": 96.39999999999998
     },
     "again": 1
    }
@@ -94,7 +94,7 @@
     ],
     "done": true,
     "guard": 23,
-    "pay": 60,
+    "pay": 55,
     "left": 0
    }
   },
@@ -182,7 +182,7 @@
     ],
     "done": true,
     "guard": 23,
-    "pay": 95,
+    "pay": 90,
     "left": 0
    }
   },
@@ -254,7 +254,7 @@
    "ok": true,
    "info": {
     "n": 4,
-    "pay": 48,
+    "pay": 59,
     "jobs": 1,
     "left": 0
    }
@@ -263,7 +263,7 @@
    "name": "Walking with the elderly: they keep to the pavements, talk, and arrive",
    "ok": true,
    "info": {
-    "secs": 346,
+    "secs": 345,
     "far": 317,
     "wall": 0,
     "talk": 0,
@@ -277,13 +277,13 @@
    "info": [
     {
      "done": true,
-     "pay": 52,
+     "pay": 44,
      "own": false,
      "roof": false
     },
     {
      "done": true,
-     "pay": 22,
+     "pay": 23,
      "own": false,
      "roof": false
     }
@@ -353,7 +353,7 @@
    "ok": true,
    "info": {
     "ok": true,
-    "d0": 34.85646072437096,
+    "d0": 37.004173102276035,
     "twice": true,
     "v": 5.4,
     "met": 1,
@@ -380,19 +380,19 @@
    "ok": true,
    "info": [
     {
-     "D": 24,
+     "D": 38,
      "wall": false
     },
     {
-     "D": 20,
+     "D": 38,
      "wall": false
     },
     {
-     "D": 29,
+     "D": 21,
      "wall": false
     },
     {
-     "D": 29,
+     "D": 30,
      "wall": false
     }
    ]
@@ -414,20 +414,20 @@
    "ok": true,
    "info": {
     "n": 52,
-    "known": 7,
-    "q": 25,
+    "known": 12,
+    "q": 12,
     "closed": 0,
     "talk": true,
-    "chats": 0,
-    "res": 13
+    "chats": 1,
+    "res": 22
    }
   },
   {
    "name": "Street events: in 150 kickabouts and circles of friends nobody stands in a wall",
    "ok": true,
    "info": {
-    "n": 126,
-    "none": 24,
+    "n": 122,
+    "none": 28,
     "wall": 0
    }
   },
