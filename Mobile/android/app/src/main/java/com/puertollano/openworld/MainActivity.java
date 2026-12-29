@@ -54,7 +54,10 @@ public class MainActivity extends BridgeActivity {
     @Override
     public void onWindowFocusChanged(boolean has) {
         super.onWindowFocusChanged(has);
-        if (has) fullScreen();
+        if (!has) return;
+        fullScreen();
+        // The bars leave with an animation; the page measures the screen again once they are gone.
+        getWindow().getDecorView().postDelayed(() -> getWindow().getDecorView().requestApplyInsets(), 600);
     }
 
     @Override
