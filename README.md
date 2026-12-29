@@ -34,6 +34,8 @@ All pictures are captures of the running game.
 
 | | |
 |---|---|
+| ![Uko painting a wall](Documentation/Screenshots/mural.jpg) Uko paints a free wall at night | ![Dani Scoot](Documentation/Screenshots/dani.jpg) Dani Scoot at the Pozo Norte skate park |
+| ![Phone edition](Documentation/Screenshots/tactil.jpg) The phone edition and its controls | ![Toni Estark](Documentation/Screenshots/toni.jpg) Toni Estark's table |
 | ![Coloured canopy of the underpass](Documentation/Screenshots/canopy.jpg) Coloured canopy of the pedestrian underpass | ![Lika](Documentation/Screenshots/lika.jpg) Lika and his slippers |
 | ![Paseo at night](Documentation/Screenshots/night_paseo.jpg) Paseo de San Gregorio at night | ![Pasaje del Bosque](Documentation/Screenshots/pasaje_inside.jpg) Pasaje del Bosque |
 | ![Plaza de la Constitución](Documentation/Screenshots/constitucion.jpg) Plaza de la Constitución | ![A message from Lika](Documentation/Screenshots/lika_message.jpg) A job by phone |

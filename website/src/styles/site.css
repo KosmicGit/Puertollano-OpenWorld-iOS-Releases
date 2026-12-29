@@ -146,6 +146,11 @@ thead th { color: var(--dust); font-weight: 500; }
 tbody th { font-weight: 600; white-space: nowrap; } tbody th small { margin-left: .6rem; color: var(--dust); font-weight: 400; font-size: .85em; }
 td { white-space: nowrap; }
 .sums { font-size: .85em; } code { font: 400 .95em ui-monospace, Consolas, monospace; }
+.where { display: flex; flex-wrap: wrap; gap: .4rem 1.6rem; margin-top: 1.2rem; }
+.phone .split { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); gap: clamp(1.4rem, 4vw, 3.4rem); align-items: start; }
+.phone .txt > * + * { margin-top: .9rem; }
+.phone .txt ol { padding-left: 1.2rem; display: grid; gap: .4rem; }
+.sum code { font-size: .8rem; overflow-wrap: anywhere; }
 .two { display: grid; grid-template-columns: 1fr 1fr; gap: 0 clamp(2rem, 5vw, 5rem); }
 .two .prose { padding-inline: 0; margin: 0; }
 
@@ -163,6 +168,7 @@ footer ul { flex-direction: column; align-items: start; gap: .5rem; } footer .sm
   .day li, .day li:nth-child(even) { grid-template-columns: minmax(0, 1fr); grid-template-areas: 'time' 'pic' 'txt'; gap: 1rem; }
   .day li time, .day .txt, .day li:nth-child(even) time, .day li:nth-child(even) .txt { padding-inline: var(--step); } .day .txt { padding-top: 0; }
   .news, .pics, .feats { grid-template-columns: minmax(0, 1fr); } .pics figure:nth-child(n) { margin-top: 0; } .feats .wide img { aspect-ratio: 3 / 2; }
+  .phone .split { grid-template-columns: minmax(0, 1fr); }
   .ver { grid-template-columns: minmax(0, 1fr); } .ver .btn { justify-self: start; }
 }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } * { transition: none !important; animation: none !important; } }
