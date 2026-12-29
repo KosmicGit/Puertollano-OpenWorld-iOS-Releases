@@ -32,6 +32,9 @@ jobs:
       - run: npm ci
         working-directory: Mobile
       - run: bash Tests/ios.sh ios-test
+      # Small copies of the pictures in the log, for whoever reads the run without downloading its files.
+      - if: always()
+        run: for f in ios-test/run1-end.png ios-test/run2-end.png; do [ -f "$f" ] || continue; sips -Z 560 -s format jpeg -s formatOptions 45 "$f" --out s.jpg > /dev/null; echo "PICTURE $f"; base64 -i s.jpg -b 180; echo END; done
       - uses: actions/upload-artifact@v4
         if: always()
         with: { name: ios-test, path: ios-test, retention-days: 14 }

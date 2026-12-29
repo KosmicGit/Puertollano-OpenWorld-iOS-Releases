@@ -27,7 +27,6 @@ class AppDelegate: UIResponder, UIApplicationDelegate {
 /// The window of the game: no status bar, no home line over the controls, and gestures at the edges need a second try.
 class GameViewController: CAPBridgeViewController {
     override var prefersStatusBarHidden: Bool { true }
-    override var prefersHomeIndicatorAutoHidden: Bool { true }
     override var preferredScreenEdgesDeferringSystemGestures: UIRectEdge { [.bottom, .left, .right] }
     override var supportedInterfaceOrientations: UIInterfaceOrientationMask { .landscape }
 }

@@ -64,6 +64,9 @@ jobs:
           emulator-options: -no-window -gpu swiftshader_indirect -noaudio -no-boot-anim -no-snapshot
           disable-animations: true
           script: node Tests/android.mjs apk/app-debug.apk android-test
+      # Small copies of the pictures in the log, for whoever reads the run without downloading its files.
+      - if: always()
+        run: for f in android-test/*.png; do [ -f "$f" ] || continue; convert "$f" -resize 560x -quality 45 s.jpg || continue; echo "PICTURE $f"; base64 -w 180 s.jpg; echo END; done
       - uses: actions/upload-artifact@v4
         if: always()
         with: { name: 'android-test-${{ matrix.api }}', path: android-test, retention-days: 14 }
