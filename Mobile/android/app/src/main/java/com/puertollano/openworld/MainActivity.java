@@ -5,15 +5,22 @@ import android.media.AudioFocusRequest;
 import android.media.AudioManager;
 import android.os.Build;
 import android.os.Bundle;
+import android.os.SystemClock;
+import android.util.Log;
 import android.view.WindowManager;
+import android.webkit.RenderProcessGoneDetail;
+import android.webkit.WebView;
 import androidx.core.view.WindowCompat;
 import androidx.core.view.WindowInsetsCompat;
 import androidx.core.view.WindowInsetsControllerCompat;
 import com.getcapacitor.BridgeActivity;
+import com.getcapacitor.WebViewListener;
 
 /** The window of the game: whole screen up to the notch, the screen stays on, and the sound stops when a call or another app needs it. */
 public class MainActivity extends BridgeActivity {
 
+    /** When the page was last lost, so that a page that cannot stay open does not open for ever. */
+    private static long lost = -120000;
     private AudioManager audio;
     private AudioFocusRequest request;
     private final AudioManager.OnAudioFocusChangeListener focus = change ->
@@ -30,6 +37,18 @@ public class MainActivity extends BridgeActivity {
         }
         audio = (AudioManager) getSystemService(AUDIO_SERVICE);
         fullScreen();
+        // Android takes the page away when it runs out of memory and, unless told otherwise, closes the whole app. The game saves by itself: open it again.
+        getBridge().addWebViewListener(new WebViewListener() {
+            @Override
+            public boolean onRenderProcessGone(WebView view, RenderProcessGoneDetail detail) {
+                long now = SystemClock.elapsedRealtime();
+                boolean again = now - lost > 90000;
+                Log.e("Puertollano", "The page was lost (" + (Build.VERSION.SDK_INT >= 26 && detail.didCrash() ? "failure" : "memory") + ")" + (again ? ", opening it again" : ""));
+                lost = now;
+                if (again) recreate();
+                return again;
+            }
+        });
     }
 
     @Override
