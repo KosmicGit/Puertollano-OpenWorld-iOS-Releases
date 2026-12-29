@@ -4,6 +4,7 @@
 import * as THREE from 'three';
 import { clamp, COVER, groundHeight } from './data.js';
 import { Mesher } from './build3d.js';
+import { addSegment } from './collide.js';
 export const PARK = { id: 'w1015252750', x: 328.4, z: 769.15, dx: .733, dz: .6802, L: 51.4, W: 11.2 }, RINK = 'w783680942';
 export const uw = (x, z) => { const a = x - PARK.x, b = z - PARK.z; return [a * PARK.dx + b * PARK.dz, b * PARK.dx - a * PARK.dz]; };
 export const xz = (u, w) => [PARK.x + u * PARK.dx - w * PARK.dz, PARK.z + u * PARK.dz + w * PARK.dx];
@@ -30,6 +31,7 @@ export class SkatePark {
     for (const w of [1.1, 2.3]) m.box(M, -10.4, .368, w, 3.2, .028, .05); for (const w of [-1.9, 1.9]) m.box(M, 2.9, .568, w, 2.2, .028, .05); m.bar(M, loc(-23.8, -2.6, 1.205), loc(-23.8, 2.6, 1.205), .026, 8); m.bar(M, loc(24.5, -2.6, .955), loc(24.5, 2.6, .955), .02, 8);
     // Rail behind the two high platforms, so that nobody steps back off them by accident.
     for (const [u, h] of [[-24.95, 1.2], [25.15, .95]]) { for (const w of [-2.5, 0, 2.5]) m.bar(M, loc(u, w, 0), loc(u, w, h + 1), .025, 8); for (const k of [.5, 1]) m.bar(M, loc(u, -2.5, h + k), loc(u, 2.5, h + k), .02, 8); }
+    for (const u of [-24.95, 25.15]) addSegment(...xz(u, -2.6), ...xz(u, 2.6), y - .5, y + 2.2, 7830);
     const mesh = new THREE.Mesh(m.build(), new THREE.MeshStandardMaterial({ vertexColors: true, roughness: .92 })); mesh.position.set(PARK.x, y, PARK.z); mesh.rotation.y = yaw - Math.PI / 2; mesh.castShadow = mesh.receiveShadow = true; this.group.add(mesh); scene.add(this.group);
   }
   update(P) { this.group.visible = Math.hypot(P.x - PARK.x, P.z - PARK.z) < 700; }

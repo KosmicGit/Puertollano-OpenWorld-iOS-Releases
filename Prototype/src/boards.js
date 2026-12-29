@@ -12,7 +12,7 @@ export const KIND = {
 /** Colours that can be owned: [Spanish, English, coloured parts]. */
 export const TINTS = { rosa: ['Rosa', 'Pink', '#ff5fae'], rojo: ['Rojo', 'Red', '#c2372b'], azul: ['Azul', 'Blue', '#2f6fc0'], verde: ['Verde', 'Green', '#3f9a5c'], negro: ['Negro', 'Black', '#26282b'], ambar: ['Ámbar', 'Amber', '#f0a52e'] };
 /** Tricks: length in seconds, name, and what moves. */
-export const TRICKS = { skate: { trick: { id: 'flip', len: .44, es: 'Kickflip', en: 'Kickflip' }, spin: { id: '180', len: .46, turn: Math.PI, es: 'Giro de 180', en: '180 spin' } }, scooter: { trick: { id: 'whip', len: .46, es: 'Tailwhip', en: 'Tailwhip' }, spin: { id: '360', len: .54, turn: Math.PI * 2, es: 'Giro de 360', en: '360 spin' } } };
+export const TRICKS = { skate: { trick: { id: 'flip', len: .44, es: 'Kickflip', en: 'Kickflip' }, spin: { id: '180', len: .46, turn: Math.PI, es: 'Giro de 180', en: '180 spin' } }, scooter: { trick: { id: 'whip', len: .46, es: 'Tailwhip', en: 'Tailwhip' }, spin: { id: '360', len: .47, turn: Math.PI * 2, es: 'Giro de 360', en: '360 spin' } } };
 export const fresh = (k, x, z, y, yaw) => ({ k, x, z, y, yaw, v: 0, vy: 0, air: 0, st: 'idle', t: 0, pt: 0, push: 0, lean: 0, pitch: 0, slope: 0, up: 0, trick: null, land: 0, stance: 1, grind: null, ev: [], dist: 0, crouch: 0, steer: 0, half: 0 });
 const G = 12.5;
 /** One step. inp: {push, brake, steer (-1 right, 1 left), jump, trick, spin}. env: {h(x, z, y), drag(x, z), rails}. What happened is left in s.ev. */
@@ -105,7 +105,8 @@ export class Boards {
     for (const [e, a, id, t] of s.ev.splice(0)) {
       if (e === 'push') audio.board?.('push'); else if (e === 'jump') audio.board?.('pop'); else if (e === 'kerb' || e === 'hit') audio.board?.('hit', a); else if (e === 'rail') audio.board?.('rail');
       else if (e === 'land') { audio.board?.('land', a); const q = id && Object.values(TRICKS[s.k]).find(w => w.id === id); if (q) { G.board.tricks[id] = (G.board.tricks[id] || 0) + 1; this.score = { id, at: G.time, air: t }; toast(L(q.es, q.en), L(`Bien caído. Llevas ${G.board.tricks[id]}`, `Clean landing. That makes ${G.board.tricks[id]}`)); } else this.score = { id: 'jump', at: G.time, air: t }; } else if (e === 'grind' && a > .25) { this.score = { id: 'grind', at: G.time, air: a }; G.board.tricks.grind = (G.board.tricks.grind || 0) + 1; toast(L('Bordillo', 'Ledge slide'), `${a.toFixed(1)} s`); }
-      else if (e === 'fall') { const v = Math.max(1.5, a); audio.board?.('fall'); P.hp = Math.max(8, P.hp - Math.max(0, a - 2) * 1.6); this.falls = (this.falls || 0) + 1; this.stop(true); this.h.knock(Math.sin(s.yaw) * v * .8, Math.cos(s.yaw) * v * .8); return true; }
+      
+      if (e === 'fall' || e === 'hit' && a > 3.2) { const v = Math.max(1.5, a); audio.board?.('fall'); P.hp = Math.max(8, P.hp - Math.max(0, a - 2) * 1.6); this.falls = (this.falls || 0) + 1; this.stop(true); this.h.knock(Math.sin(s.yaw) * v * .8, Math.cos(s.yaw) * v * .8); return true; }
     }
     audio.boardRoll?.(s.air || s.grind ? 0 : s.v, s.k, s.grind ? 1 : 0); P.pose = stand(s, G.time, this.w); return true;
   }
