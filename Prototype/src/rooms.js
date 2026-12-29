@@ -5,6 +5,7 @@ import { Mesher, rgb } from './build3d.js';
 import { addSegment, addCircle, removeSet } from './collide.js';
 import { clamp, hash, lerp, wrapPi } from './data.js';
 import { track } from './gait.js';
+import { itemGeo } from './items3d.js';
 import { MORE, DIM2, THEME2 } from './rooms2.js';
 /**
  * Light of each kind of place: colour of the fittings, strength, kind of fitting, and an optional coloured accent [x, y, z, strength, colour] in
@@ -196,13 +197,18 @@ export const FURN = {
   tele: { s: [1.3, .4, 1.15], wall: 1, f: k => k.b('#3a3d40', 0, .22, 0, 1.3, .44, .36).b('#101214', 0, .82, 0, 1, .6, .05).b('#24384a', 0, .82, .03, .94, .54, .005) }, estanteria: { s: [1.4, .42, 1.8], wall: 1, f: k => shelf(k, k.o[0], k.o[1], k.o[2], 1.4, 1.8, 41, ['#7a2c2c', '#2f4a3a', '#33465e', '#c9a24a', '#e6dfcc']) }, sillon: { s: [.95, .85, .9], f: k => sofa(k, k.o[0], k.o[1], k.o[2], .95, '#a9512f', 1) },
   escritorio: { s: [1.4, .7, .8], wall: 1, f: k => k.b('#8a5e38', 0, .74, 0, 1.4, .04, .66).b('#3a3d40', -.65, .37, 0, .04, .74, .6).b('#6a4424', .45, .4, 0, .4, .64, .56).b('#1c1e20', -.1, .77, .05, .4, .02, .26).b('#24384a', -.1, .92, -.1, .4, .26, .015) }, figura: { s: [.35, .35, 1.1], f: k => k.b('#d9d4c6', 0, .4, 0, .3, .8, .3).c('#b98a35', 0, .8, 0, .07, .07, .2, 12).o('#f0d9a0', 0, 1.06, 0, .06) }
 };
-/** One placed piece as a mesh in room coordinates. */
-export function furniture(rooms, R, id, x = 0, z = 0, r = 0) { const k = new Kit(R.ox); k.solid = () => k; k.at(x, z, r); k.o = [x, z, r]; FURN[id].f(k); const m = new THREE.Mesh(k.build(), rooms.mat); m.castShadow = m.receiveShadow = true; return m; }
+/** Collectibles: the model of the item, enlarged to the size it has at home. top = stands on the floor or on another piece; tops = heights where others can stand. */
+const piece = (id, k, s, o = {}) => { FURN[id] = { s: s.map(v => +(v * k).toFixed(3)), top: 1, item: k, ...o }; };
+piece('castillete', 1.5, [.2, .2, .345]); piece('minero_bronce', 1.4, [.18, .1, .29]); piece('robot_trasto', 1.3, [.15, .07, .3]); piece('cohete_retro', 1.5, [.15, .15, .31]); piece('coche_mini', 1.2, [.13, .26, .11]); piece('lampara_gota', 1.4, [.1, .1, .3], { light: 1 }); piece('cactus', 1.3, [.13, .09, .22]); piece('flexo', 1.5, [.17, .1, .26], { light: 1 }); piece('bola_nieve', 1.3, [.1, .1, .12]); piece('trofeo_patin', 1.4, [.15, .08, .21]); piece('globo_mundo', 1.5, [.18, .18, .24]);
+piece('mesita', 2.1, [.28, .28, .25], { top: 0, tops: [.523] }); piece('vitrina', 3.7, [.24, .12, .48], { top: 0, wall: 1, tops: [.115, .605, 1.16], inset: .05, light: 1 }); for (const id of ['cartel_paseo', 'cartel_mina', 'cartel_uko']) piece(id, 1.9, [.29, .02, .4], { top: 0, wall: 1, soft: 1, hang: 1.25 }); piece('vinilo', 1.5, [.32, .02, .32], { top: 0, wall: 1, soft: 1, hang: 1.4 });
+Object.assign(FURN.escritorio, { tops: [.76] }); Object.assign(FURN.estanteria, { tops: [1.8] }); Object.assign(FURN.tele, { tops: [] }); Object.assign(FURN.radio_ret, { tops: [] }); FURN.cuadro.hang = 0;
+/** One placed piece as a mesh in room coordinates. y: height of the table or shelf under it, or how far a picture has been moved up or down. */
+export function furniture(rooms, R, id, x = 0, z = 0, r = 0, y = 0) { const F = FURN[id]; if (F.item) { const m = new THREE.Mesh(itemGeo(id), rooms.mat); m.scale.setScalar(F.item); m.position.set(x, y + (F.hang || 0) + .002, z); m.rotation.y = r; m.castShadow = m.receiveShadow = true; m.userData.shared = 1; return m; } const k = new Kit(R.ox); k.solid = () => k; k.at(x, z, r, y); k.o = [x, z, r]; FURN[id].f(k); const m = new THREE.Mesh(k.build(), rooms.mat); m.castShadow = m.receiveShadow = true; return m; }
 /** Old saves stored only which pieces were placed; give those the place they used to have. */
 export const placed = (h, R) => h.furn = h.furn.map(f => typeof f === 'string' ? { id: f, x: R.anchors[f]?.[0] ?? 0, z: R.anchors[f]?.[1] ?? 0, r: { cuadro: PI / 2, tele: -PI / 2, estanteria: PI, sillon: PI, escritorio: PI, radio_ret: PI / 2 }[f] || 0 } : f).filter(f => FURN[f?.id] && Number.isFinite(f.x) && Number.isFinite(f.z));
 let setNo = 1000;
 /** Meshes and collisions of everything the owner has placed. */
 export function decorate(rooms, R, h, skip) {
-  if (R.dec) { R.group.remove(R.dec); R.dec.children.forEach(m => m.geometry.dispose()); } if (R.decSet) removeSet(R.decSet); R.decSet = ++setNo; R.dec = new THREE.Group(); R.group.add(R.dec); if (!h) return;
-  placed(h, R).forEach((f, i) => { if (i === skip) return; const m = furniture(rooms, R, f.id, f.x, f.z, f.r); m.userData.i = i; R.dec.add(m); const F = FURN[f.id]; if (F.soft) return; const c = Math.cos(f.r), s = Math.sin(f.r), P = [[-1, -1], [1, -1], [1, 1], [-1, 1]].map(([a, b]) => { const x = a * F.s[0] / 2, z = b * F.s[1] / 2; return [R.ox + f.x + x * c + z * s, f.z - x * s + z * c]; }); P.forEach((a, j) => { const b = P[(j + 1) % 4]; addSegment(a[0], a[1], b[0], b[1], PY - 1, PY + F.s[2], R.decSet); }); });
+  if (R.dec) { R.group.remove(R.dec); R.dec.children.forEach(m => m.userData.shared || m.geometry.dispose()); } if (R.decSet) removeSet(R.decSet); R.decSet = ++setNo; R.dec = new THREE.Group(); R.group.add(R.dec); if (!h) return;
+  placed(h, R).forEach((f, i) => { if (i === skip) return; const m = furniture(rooms, R, f.id, f.x, f.z, f.r, f.y || 0); m.userData.i = i; R.dec.add(m); const F = FURN[f.id]; if (F.soft || f.y > .05) return; const c = Math.cos(f.r), s = Math.sin(f.r), P = [[-1, -1], [1, -1], [1, 1], [-1, 1]].map(([a, b]) => { const x = a * F.s[0] / 2, z = b * F.s[1] / 2; return [R.ox + f.x + x * c + z * s, f.z - x * s + z * c]; }); P.forEach((a, j) => { const b = P[(j + 1) % 4]; addSegment(a[0], a[1], b[0], b[1], PY - 1, PY + F.s[2], R.decSet); }); });
 }
