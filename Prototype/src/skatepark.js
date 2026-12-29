@@ -15,8 +15,8 @@ export const MODULES = [
   { id: 'box', u0: -12, u1: -8.8, w0: 1.1, w1: 2.3, h: () => .38 },
   { id: 'funbox', u0: -.6, u1: 6.4, w0: -1.9, w1: 1.9, h: u => u < 1.8 ? (u + .6) / 2.4 * .58 : u > 4 ? (6.4 - u) / 2.4 * .58 : .58 },
   { id: 'bank', u0: 22.4, u1: 25.2, w0: -2.6, w1: 2.6, h: u => clamp((u - 22.4) / 2.1, 0, 1) * .95 }, { id: 'rail', u0: 10, u1: 13.8, w0: -2.05, w1: -1.95, h: () => .36, rail: 1 }];
-/** Paved ground instead of the green of an ordinary pitch. Runs before the ground is painted. */
-export function pave(W, S) { const P = S.pitches.filter(p => p.id === PARK.id || p.id === RINK), key = p => p.map(v => Math.round(v)).slice(0, 4).join(); for (const p of P) for (const a of W.areas) if (a.k === COVER.PITCH && (key(a.ring) === key(p.p) || Math.abs(a.ring[0] - p.p[0]) < 1.5 && Math.abs(a.ring[1] - p.p[1]) < 1.5)) a.k = COVER.PLAZA; }
+/** The rink is paved and the park has its own slab on the grass, instead of the green of an ordinary pitch. Runs before the ground is painted. */
+export function pave(W, S) { const P = S.pitches.filter(p => p.id === PARK.id || p.id === RINK), key = p => p.map(v => Math.round(v)).slice(0, 4).join(); for (const p of P) for (const a of W.areas) if (a.k === COVER.PITCH && (key(a.ring) === key(p.p) || Math.abs(a.ring[0] - p.p[0]) < 1.5 && Math.abs(a.ring[1] - p.p[1]) < 1.5)) a.k = p.id === PARK.id ? COVER.GRASS : COVER.PLAZA; }
 export class SkatePark {
   constructor(W, scene) {
     { let m = -1e9; for (let u = -PARK.L / 2; u <= PARK.L / 2; u += 1.5) for (let w = -PARK.W / 2; w <= PARK.W / 2; w += 1.4) m = Math.max(m, groundHeight(...xz(u, w))); this.y = m + .07; } const y = this.y; this.group = new THREE.Group(); const H = PARK.L / 2, V = PARK.W / 2;
