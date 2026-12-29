@@ -13,6 +13,8 @@
         <item name="windowActionBar">false</item>
         <item name="windowNoTitle">true</item>
         <item name="android:background">@null</item>
+        <!-- What shows beside the notch when the page does not reach the edge. -->
+        <item name="android:windowBackground">@color/game</item>
     </style>
 
 
