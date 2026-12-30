@@ -16,5 +16,7 @@
  "A save from the PC comes in, and asks before replacing another": true,
  "Saves are still there after closing the game": true,
  "Tablet: the controls stay in the corners at a sensible size": true,
+ "Camera, giving up, cover and siren have a button, only when they have a use": true,
+ "The advice speaks of fingers, not of a mouse": true,
  "No errors in the page": true
 }
