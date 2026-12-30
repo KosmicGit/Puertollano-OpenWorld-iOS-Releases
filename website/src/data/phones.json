@@ -8,9 +8,9 @@
   "files": [
    {
     "name": "Puertollano-OpenWorld-v0.0.8-Android.apk",
-    "size": 9091125,
+    "size": 9091261,
     "url": "https://github.com/kazah-png/Puertollano-OpenWorld/releases/download/android-v0.0.8/Puertollano-OpenWorld-v0.0.8-Android.apk",
-    "sha256": "071d51e00d1ef4cd1a767d8ae3e2c2ef396235bb183fa93cde75a6124304ebc5"
+    "sha256": "bf65e5469bcb083128e2944f52e6e9673ba5d2fe0ce3df9bc7c755b0c23dc86d"
    }
   ]
  },
@@ -23,9 +23,9 @@
   "files": [
    {
     "name": "Puertollano-OpenWorld-v0.0.8-iOS-Simulator.zip",
-    "size": 7352571,
+    "size": 7352724,
     "url": "https://github.com/kazah-png/Puertollano-OpenWorld/releases/download/ios-v0.0.8/Puertollano-OpenWorld-v0.0.8-iOS-Simulator.zip",
-    "sha256": "47640e8b789c120025ca53eca476231eb6cb94fa3bac981b0e6c46583358f9c3"
+    "sha256": "9934e45aee28a91bb7589179ac55aa4a8ad33e36233670736bd861d51726694a"
    }
   ]
  }
