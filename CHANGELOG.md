@@ -10,6 +10,7 @@ The game leaves the desk: it plays on phones and tablets from the same repositor
 - iOS project for Xcode, played on the iPhone simulator by the build server. It cannot be installed on an iPhone yet: that needs an Apple developer account. No IPA is offered.
 - Touch controls: a stick that appears under the left thumb, the rest of the screen for the camera, and buttons that change on foot, in a car, on a bicycle, on a board and in the water. Size, opacity, sensitivity, place, hiding and left-handed layout. Nothing goes through a menu, and lifting one finger only stops what that finger did.
 - Three graphics levels of their own and a custom one, 30 pictures per second by default, and one level less, with a notice, when the phone cannot keep up.
+- Buttons that appear only when they have a use: photo camera, cover, siren and giving yourself up. The advice of the game speaks of fingers and not of keys.
 - A call, another app or the lock key pause the game, give the sound back and save. The back button closes what is open.
 - Saves can be copied from the PC to a phone with a file. It is checked, and it asks before replacing anything.
 - Each edition has its own version, build number, tag and release data (`Data/Release/versions.json`, `releases/*.json`). A PC is never offered a phone file, nor the other way round.
@@ -41,6 +42,7 @@ The game leaves the desk: it plays on phones and tablets from the same repositor
 
 **Under the hood**
 
+- Less than half the memory. The lists used to build the houses, signs and buildings of the town stayed in memory after their shapes were on the graphics card: about 1.2 GB of memory of the page is now 0.5 GB, on every platform.
 - Arms reach a point exactly, also with the elbow closed: hands on cameras, handlebars and cats.
 - Save format 4. Saves of every earlier version open, and the original is kept.
 - Workflows for Android and iOS, a suite for the new parts (`phase10`), one for the touch controls (`mobile`) and one that drives (`drives`).

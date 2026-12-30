@@ -80,3 +80,14 @@ Not tested: a physical gamepad, Intel Macs, a real browser on a phone for the we
 | `android.mjs` | The real package on an emulator, with touches sent by `adb` |
 | `ios.sh` | The real app on an iPhone simulator, twice, and a compilation for devices |
 
+## Release of 0.0.8
+
+30 December 2026. Every suite passed on the GitHub build server: 22 game suites, the world data, the identifiers and the website. The untouched 0.0.6 package that players downloaded updated itself to a 0.0.8 package signed with the real key: 8 of 8 checks, 5.4 MB instead of 123.6 MB, with its save and settings.
+
+- **Android.** The package was installed and played on emulators with Android 14 and 15, with touches sent by the system: walking, turning the camera, driving, the map, the back button, leaving and coming back, starting without internet and installing on top without losing the save. On Android 11 the WebView of the emulator is too old, and the game says so instead of failing.
+- **iOS.** Played twice on the iPhone 17 simulator: walking with one finger while another turns the camera, driving, pausing in the background, and the saves of the first run in the second. The project also compiles for a real iPhone, unsigned.
+
+The city is different in every run, so a suite that fails on the server is repeated once and the first failure stays as a warning. Four checks of earlier versions failed now and then because a car knocked the player down or somebody stood in the way; they were rewritten.
+
+Not tested: a physical phone or tablet of any kind, a physical gamepad, Intel Macs, frame rate with a graphics card, and the sound by ear.
+

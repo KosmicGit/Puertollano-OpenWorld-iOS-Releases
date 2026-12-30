@@ -240,4 +240,14 @@ Audit of version 0.2 against the owner's report of December 2026. Severity: A br
 | 20 | Real heights of bridges and buildings unknown | No measured source processed | Terrain, buildings | B | PNOA LiDAR pending | Open | |
 | 21 | The short railway cover under the N-420 junction is drawn as an open cut | Cover slab not modelled | Rail | C | None yet | Open | |
 | 22 | People's feet do not adapt to steps or slopes | Gait assumes level ground | People | C | None yet | Open | |
-| 23 | Memory use about 2.3 GB | Every built tile stays loaded | Performance | B | None yet | Open | |
+| 23 | Memory use about 2.3 GB | Every built tile stays loaded, and the lists used to build them were never freed | Performance | B | Copies dropped after upload (0.0.3); working lists freed (0.0.8): 0.5 GB in the page | Reduced | `benchmark.mjs`: heap |
+
+## Found by the driving test of 0.0.8
+
+| Defect | Root cause | Correction | Verified by |
+|---|---|---|---|
+| No car could pass the bridge of Calle Estación | The railway fence was drawn across the carriageway above it | Fences beside a railway stop where a street goes over | `drives.mjs` |
+| Calle las Cruces reached its bridge up to 2 m below it | The street follows the ground of the cutting and the bridge does not | A walled ramp on its real slope (`ramps` in `Data/Overrides`) | `drives.mjs`, `phase5.mjs` |
+| Step of 45 cm where Calle Conde Valmaseda leaves the red-brick crossing | Two rules for the ground met without a transition | A later smoothing of that edge | `drives.mjs` |
+| At some frame rates only one of the four people of the town came out | One waiting timer for all of them | A timer each | `phase10.mjs` |
+| The Android app was closed while loading | Tied to a provider of Google Play services, which the system closes when they update themselves | The native emoji font is not loaded; the WebView keeps its own tie, so the app can still be closed at that moment | `android.mjs` |

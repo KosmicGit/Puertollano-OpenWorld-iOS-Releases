@@ -133,3 +133,28 @@ The logic costs the same within the noise of this server. The scene has up to 8 
 | Open road | 0.7 / 3.9 / 6.5 | 1.2 / 6.4 / 8.4 | 1422 / 4.95 | 1568 / 5.08 |
 
 The logic costs more than in 0.0.5: the slow steps (95th percentile) take between 0.7 and 2.5 ms longer, and the median on the open road went from 0.7 to 1.2 ms. That is above the noise seen on this server for the two last routes. Cyclists, cats, people at the stops, drivers in sight and the walk round vehicles are new work in every step. All of it still fits in a frame of 16.7 ms except in 22 of 9,600 steps (15 before). Draw calls went up between 4 and 10 %, triangles up to 3 %, and the page uses about 30 MB more. Loading took 28 s before and 24 s now, in single runs. **Frames per second were not measured: there was no graphics card.**
+
+## Version 0.0.8: before and after
+
+`Tools/Validation/benchmark.mjs`, one build after the other on the same server without a graphics card: 2,400 steps per route at 18:00, High preset. "Before" is the published 0.0.6. Logic in milliseconds, median / 95th / 99th percentile. Scene: draw calls / million triangles. Memory: heap of the page in MB.
+
+| Route | Logic before | Logic now | Scene before | Scene now | Memory before | Memory now |
+|---|---|---|---|---|---|---|
+| Walking down the Paseo | 2.9 / 7.4 / 11.6 | 2.9 / 8.1 / 14.6 | 1560 / 7.55 | 1586 / 7.5 | 1176 | 536 |
+| Driving through the centre | 2.3 / 6.6 / 10.1 | 2.6 / 7.4 / 11.6 | 2417 / 8.45 | 2460 / 8.46 | 1131 | 491 |
+| Driving north | 1.7 / 6.4 / 9.4 | 2 / 6.3 / 9.6 | 1724 / 7.15 | 1707 / 7.09 | 1229 | 492 |
+| Open road | 1.1 / 4.9 / 7 | 1.4 / 4.9 / 7.7 | 1533 / 5.07 | 1537 / 5.05 | 1253 | 502 |
+
+The memory is the change: less than half. The logic and the scene are the same within the noise of this server, which moves the percentiles by up to 30 % between two runs of the same build. **Frames per second were not measured: there was no graphics card.**
+
+### Phones
+
+None of these figures comes from a phone. The build servers draw without a graphics card, so the times and the pictures per second are those of a processor doing the work of a graphics chip.
+
+| Where | Loads in | Pictures per second | Memory |
+|---|---|---|---|
+| Android 14 emulator, lowest level, a third of the pixels | 46 s | 1.3 | 593 MB in the app, plus the process of the page |
+| Android 15 emulator, the same | 111 s | 0.9 | 593 MB in the app, plus the process of the page |
+| iPhone 17 simulator, iOS 26.5 | 119 s the first time, 49 s the second | 15 to 17 | Not measured |
+
+They prove that the game loads, plays and keeps its saves. They say nothing about how smooth it is on a real phone: that is the first thing to measure when somebody plays it on one. The page needs about 450 MB of heap (965 MB before the working lists were freed), so phones with 3 GB of memory or less may have the app closed by the system. When that happens the shell opens it again and the last automatic save is there.
