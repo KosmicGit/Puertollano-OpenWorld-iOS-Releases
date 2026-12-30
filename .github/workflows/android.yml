@@ -33,7 +33,7 @@ jobs:
       - run: npm ci && npm run android
         working-directory: Mobile
       # Maven Central answers "too many requests" now and then: what has arrived is kept, so trying again finishes the job.
-      - run: for i in 1 2 3 4; do ./gradlew assembleDebug --no-daemon -q && break; [ $i = 4 ] && exit 1; sleep $((i * 40)); done; ls -la app/build/outputs/apk/debug
+      - run: for i in 1 2 3 4; do ./gradlew -I ../ci/mirror.init.gradle assembleDebug --no-daemon -q && break; [ $i = 4 ] && exit 1; sleep $((i * 40)); done; ls -la app/build/outputs/apk/debug
         working-directory: Mobile/android
       - uses: actions/upload-artifact@v4
         with: { name: android-debug, path: Mobile/android/app/build/outputs/apk/debug/app-debug.apk, retention-days: 14, compression-level: 0 }
@@ -96,7 +96,7 @@ jobs:
           test -n "$ANDROID_KEYSTORE_BASE64" -a -n "$ANDROID_KEYSTORE_PASSWORD" || { echo 'The signing secrets are missing'; exit 1; }
           export ANDROID_KEYSTORE_FILE="$RUNNER_TEMP/release.jks"; trap 'rm -f "$ANDROID_KEYSTORE_FILE"' EXIT
           printf %s "$ANDROID_KEYSTORE_BASE64" | tr -d '\r\n ' | base64 -d > "$ANDROID_KEYSTORE_FILE"; export ANDROID_KEYSTORE_PASSWORD="$(printf %s "$ANDROID_KEYSTORE_PASSWORD" | tr -d '\r\n ')"
-          for i in 1 2 3 4; do ./gradlew assembleRelease bundleRelease --no-daemon -q && break; [ $i = 4 ] && exit 1; sleep $((i * 40)); done
+          for i in 1 2 3 4; do ./gradlew -I ../ci/mirror.init.gradle assembleRelease bundleRelease --no-daemon -q && break; [ $i = 4 ] && exit 1; sleep $((i * 40)); done
           V=$(node -p "require('../../Data/Release/versions.json').platforms.android.version"); mkdir -p "$GITHUB_WORKSPACE/out"
           cp app/build/outputs/apk/release/app-release.apk "$GITHUB_WORKSPACE/out/Puertollano-OpenWorld-v$V-Android.apk"; cp app/build/outputs/bundle/release/app-release.aab "$GITHUB_WORKSPACE/out/Puertollano-OpenWorld-v$V-Android.aab"
       - name: Check the signature and what is inside

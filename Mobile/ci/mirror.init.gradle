@@ -1,0 +1,5 @@
+// For the build servers: Maven Central answers "too many requests" to them quite often. Google keeps a public copy of it, which is asked first.
+allprojects {
+    buildscript { repositories { maven { url = uri('https://maven-central.storage-download.googleapis.com/maven2/') } } }
+    repositories { maven { url = uri('https://maven-central.storage-download.googleapis.com/maven2/') } }
+}
