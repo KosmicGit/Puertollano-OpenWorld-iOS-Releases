@@ -92,6 +92,8 @@ public class MainActivity extends BridgeActivity {
 
     @Override
     public void onPause() {
+        // Capacitor only says so when the window is hidden, and that can come seconds later: the game pauses and saves now.
+        tell("app-state", false);
         if (audio != null) {
             if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
                 if (request != null) audio.abandonAudioFocusRequest(request);
