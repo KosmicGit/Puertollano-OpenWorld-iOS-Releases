@@ -1,4 +1,5 @@
 ---
+import phonesRaw from '../data/phones.json';
 import Page from '../layouts/Page.astro';
 import Shot from '../components/Shot.astro';
 import Plate from '../components/Plate.astro';
@@ -14,6 +15,7 @@ const DAY = [
   { h: '20:50', shot: 'lika', t: 'Oyes a alguien rapear', d: 'Es Lika. Trae prisa, pantuflas de pájaro y probablemente un encargo.' },
   { h: '23:30', shot: 'paseo-noche', t: 'La ciudad baja la voz', d: 'Las farolas, los últimos bares y un gato que decide si se deja acariciar.' }
 ], pick = ['paseo', 'pocitas', 'estadio', 'argamasilla'].map(id => places.find(p => p.id === id)!);
+const phones = phonesRaw as { android: unknown };
 ---
 <Page title="Puertollano: Open World, un videojuego de mundo abierto en Puertollano" description="Explora Puertollano y sus alrededores en un videojuego de mundo abierto gratuito e independiente: conduce, trabaja, entra en las tiendas y sigue una historia." path="">
   <section class="hero">
@@ -21,7 +23,7 @@ const DAY = [
     <div class="in">
       <h1><span class="letters">Puertollano</span> <span class="rest">como nunca lo habías vivido.</span></h1>
       <div class="row"><p>Explora nuestra ciudad en un videojuego de mundo abierto ambientado en Puertollano y sus alrededores.</p>
-      <div class="act"><a class="btn" href={to('descargar')}>Descargar gratis</a><p>Versión {latest.version}, en fase alfa. Windows, Linux y macOS.</p></div></div>
+      <div class="act"><a class="btn" href={to('descargar')}>Descargar gratis</a><p>Versión {latest.version}, en fase alfa. {phones.android ? 'Windows, Linux, macOS y Android' : 'Windows, Linux y macOS'}.</p></div></div>
     </div>
   </section>
   <section class="day" aria-labelledby="dia">

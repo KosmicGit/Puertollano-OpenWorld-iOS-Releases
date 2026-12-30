@@ -4,13 +4,15 @@ name: website
 on:
   push: { branches: [main], paths: ['website/**', 'Tools/Release/player-notes.json', '.github/workflows/website.yml'] }
   pull_request: { paths: ['website/**', 'Tools/Release/player-notes.json', '.github/workflows/website.yml'] }
-  workflow_run: { workflows: [desktop], types: [completed], branches: [main] }
+  workflow_run: { workflows: [desktop, android, ios], types: [completed] }
   workflow_dispatch:
 permissions: { contents: read }
 concurrency: { group: 'website-${{ github.ref }}', cancel-in-progress: true }
 jobs:
   build:
     name: Build and check
+    # After the workflow of a release (its branch is the tag), not after each ordinary build.
+    if: github.event_name != 'workflow_run' || (github.event.workflow_run.conclusion == 'success' && contains(github.event.workflow_run.head_branch, 'v0.'))
     runs-on: ubuntu-latest
     outputs: { pages: '${{ steps.pages.outputs.on }}' }
     defaults: { run: { working-directory: website } }

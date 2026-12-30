@@ -1,14 +1,81 @@
 [
- { "id": "paseo", "name": "Paseo de San Gregorio", "state": "referencias", "text": "El centro de la ciudad y del juego. Los edificios de los números 46 a 79 se hicieron uno a uno con las fotografías del Catastro; el resto siguen su altura y su forma." },
- { "id": "estacion", "name": "Estación de Puertollano", "state": "referencias", "text": "Andenes, vestíbulo, paso por encima de las vías y la plaza de delante. Aquí empieza quien llega en tren." },
- { "id": "pasaje-bosque", "name": "Pasaje del Bosque", "state": "parcial", "text": "Se atraviesa andando, con escaparates con género y gente que se para a mirar. De dentro no hay fotografías: las tiendas son una propuesta." },
- { "id": "pasaje-tauro", "name": "Pasaje Tauro", "state": "parcial", "text": "La galería que une Primero de Mayo con la plaza interior. El recorrido es el real; los acabados, aproximados." },
- { "id": "pocitas", "name": "Las Pocitas", "state": "referencias", "text": "El parque con sus muros de piedra, su verja, su horario y su fuente." },
- { "id": "estadio", "name": "Estadio Ciudad de Puertollano", "state": "parcial", "text": "Gradas, césped y marcadores. Hay un balón: si chutas a puerta y entra, es gol." },
- { "id": "auditorio", "name": "Auditorio municipal", "state": "referencias", "text": "Fachada y rampa a partir de fotografías; por dentro, sala y escenario inventados." },
- { "id": "constitucion", "name": "Plaza de la Constitución", "state": "referencias", "text": "Ayuntamiento, aparcamiento y fuente." },
- { "id": "barrio", "shot": "gente", "name": "Barrios y calles", "state": "aproximado", "text": "Todas las calles y casi todos los edificios están en su sitio y con su altura, sacados de datos abiertos. La mayoría de las fachadas aún son una aproximación." },
- { "id": "argamasilla", "name": "Argamasilla de Calatrava", "state": "aproximado", "text": "Se llega por carretera, sin pantallas de carga. Sus calles son las reales; sus fachadas están por hacer una a una." },
- { "id": "campo", "name": "Carreteras y campo", "state": "aproximado", "text": "El relieve es el verdadero: cerros, olivares, lagunas y la vía del tren." },
- { "id": "industria", "name": "El perfil industrial", "state": "aproximado", "text": "Se ve desde media ciudad. Solo por fuera: las instalaciones no se reproducen por dentro." }
+ {
+  "id": "paseo",
+  "name": "Paseo de San Gregorio",
+  "state": "referencias",
+  "text": "El centro de la ciudad y del juego. Los edificios de los números 46 a 79 se hicieron uno a uno con las fotografías del Catastro; el resto siguen su altura y su forma."
+ },
+ {
+  "id": "estacion",
+  "name": "Estación de Puertollano",
+  "state": "referencias",
+  "text": "Andenes, vestíbulo, paso por encima de las vías y la plaza de delante. Aquí empieza quien llega en tren."
+ },
+ {
+  "id": "pasaje-bosque",
+  "name": "Pasaje del Bosque",
+  "state": "parcial",
+  "text": "Se atraviesa andando, con escaparates con género y gente que se para a mirar. De dentro no hay fotografías: las tiendas son una propuesta."
+ },
+ {
+  "id": "pasaje-tauro",
+  "name": "Pasaje Tauro",
+  "state": "parcial",
+  "text": "La galería que une Primero de Mayo con la plaza interior. El recorrido es el real; los acabados, aproximados."
+ },
+ {
+  "id": "pocitas",
+  "name": "Las Pocitas",
+  "state": "referencias",
+  "text": "El parque con sus muros de piedra, su verja, su horario y su fuente."
+ },
+ {
+  "id": "skatepark",
+  "name": "Skatepark de Pozo Norte",
+  "state": "parcial",
+  "text": "En su sitio y con su tamaño de verdad, que es modesto. La forma de cada módulo es una aproximación hasta que alguien nos mande una foto."
+ },
+ {
+  "id": "estadio",
+  "name": "Estadio Ciudad de Puertollano",
+  "state": "parcial",
+  "text": "Gradas, césped y marcadores. Hay un balón: si chutas a puerta y entra, es gol."
+ },
+ {
+  "id": "auditorio",
+  "name": "Auditorio municipal",
+  "state": "referencias",
+  "text": "Fachada y rampa a partir de fotografías; por dentro, sala y escenario inventados."
+ },
+ {
+  "id": "constitucion",
+  "name": "Plaza de la Constitución",
+  "state": "referencias",
+  "text": "Ayuntamiento, aparcamiento y fuente."
+ },
+ {
+  "id": "barrio",
+  "shot": "gente",
+  "name": "Barrios y calles",
+  "state": "aproximado",
+  "text": "Todas las calles y casi todos los edificios están en su sitio y con su altura, sacados de datos abiertos. La mayoría de las fachadas aún son una aproximación."
+ },
+ {
+  "id": "argamasilla",
+  "name": "Argamasilla de Calatrava",
+  "state": "aproximado",
+  "text": "Se llega por carretera, sin pantallas de carga. Sus calles son las reales; sus fachadas están por hacer una a una."
+ },
+ {
+  "id": "campo",
+  "name": "Carreteras y campo",
+  "state": "aproximado",
+  "text": "El relieve es el verdadero: cerros, olivares, lagunas y la vía del tren."
+ },
+ {
+  "id": "industria",
+  "name": "El perfil industrial",
+  "state": "aproximado",
+  "text": "Se ve desde media ciudad. Solo por fuera: las instalaciones no se reproducen por dentro."
+ }
 ]
