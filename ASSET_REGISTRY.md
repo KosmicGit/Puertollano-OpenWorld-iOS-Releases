@@ -88,7 +88,7 @@ The owner supplied twenty pictures, one more photograph and a chat on 29 Decembe
 | REF8-18 to 20 | not assigned | Nobody is named in them. Looked at for riding poses only |
 | REF8-12, 14 | not assigned | Not used |
 | Loose photograph | Toni Estark | Assigned by the owner. Black tracksuit with white stripes, shoulder bag, short dark hair |
-| none | Sergio Dotor | There is no picture of him. His look is an original design until he sends one |
+| none | Sergio Dotor | There is no picture of him. Shaved head, as the owner described; the rest of his look is an original design until he sends one |
 
 | Asset | Origin |
 |---|---|

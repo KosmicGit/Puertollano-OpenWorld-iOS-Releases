@@ -19,7 +19,7 @@ The game leaves the desk: it plays on phones and tablets from the same repositor
 
 - **Uko** walks the Paseo with a camera, photographs or films, looks at the result, and at night paints free walls. Five photo missions in which the picture has to show its subject, and four night missions in which you choose colours and lettering and paint with him.
 - **Dani Scoot**, on his pink scooter, teaches you from scratch in nine steps at the Pozo Norte skate park. You leave with a scooter of your own.
-- **Sergio Dotor** rides the skate park on a skateboard, says little and lands most of what he tries.
+- **Sergio Dotor**, head shaved, rides the skate park on a skateboard, says little and lands most of what he tries.
 - **Toni Estark** sets up his table near the Paseo two days out of three, with six of sixteen collectibles, different every day. Looking is free, buying asks first, and he can take it to your home.
 - One of each in the whole world, with a timetable, on the map and in Contacts once you have met them. They arrive on foot from where you cannot see them.
 
@@ -42,6 +42,7 @@ The game leaves the desk: it plays on phones and tablets from the same repositor
 
 **Under the hood**
 
+- The files of 0.0.8 were built again on 30 December with the name of Sergio Dotor corrected and his head shaved. The shaved cut of the character editor uses the same new shape. The tags did not move.
 - Less than half the memory. The lists used to build the houses, signs and buildings of the town stayed in memory after their shapes were on the graphics card: about 1.2 GB of memory of the page is now 0.5 GB, on every platform.
 - Arms reach a point exactly, also with the elbow closed: hands on cameras, handlebars and cats.
 - Save format 4. Saves of every earlier version open, and the original is kept.

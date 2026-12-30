@@ -1,5 +1,5 @@
 {
- "date": "2026-12-27T16:59:54.106Z",
+ "date": "2026-12-30T02:42:21.930Z",
  "results": [
   {
    "name": "Swimming: wade, swim, tire with a crawl, recover afloat and leave by the ladder",
@@ -112,20 +112,20 @@
    "info": {
     "out": [
      [
-      48,
+      50,
       0,
-      33,
+      32,
       0
      ],
      [
       0,
-      38,
+      37,
       0,
-      38
+      37
      ]
     ],
     "k": {
-     "tec": 3.84,
+     "tec": 4,
      "coo": 0,
      "def": 3.5,
      "con": 4.13,
@@ -145,7 +145,7 @@
    "name": "Cats: never inside a wall, and one lets itself be stroked",
    "ok": true,
    "info": {
-    "seen": 3,
+    "seen": 4,
     "bad": 0,
     "pet": true,
     "done": true,
