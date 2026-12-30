@@ -1,1 +1,24 @@
-{ "edition": "android", "status": "unreleased" }
+{
+  "edition": "android",
+  "version": "0.0.8",
+  "build": 8,
+  "tag": "android-v0.0.8",
+  "channel": "alpha",
+  "commit": "91ce37faab3e2c1c32c360208dc387cd2f393995",
+  "released": "2026-12-30",
+  "minimumOs": "7.0 (API 24)",
+  "contentVersion": "0.0.8",
+  "saveSchema": 4,
+  "distribution": "github-release-apk",
+  "notes": "https://github.com/kazah-png/Puertollano-OpenWorld/releases/tag/android-v0.0.8",
+  "artifacts": [
+    {
+      "name": "Puertollano-OpenWorld-v0.0.8-Android.apk",
+      "type": "apk",
+      "architecture": "universal",
+      "size": 9091125,
+      "sha256": "071d51e00d1ef4cd1a767d8ae3e2c2ef396235bb183fa93cde75a6124304ebc5",
+      "url": "https://github.com/kazah-png/Puertollano-OpenWorld/releases/download/android-v0.0.8/Puertollano-OpenWorld-v0.0.8-Android.apk"
+    }
+  ]
+}

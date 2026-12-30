@@ -1,4 +1,32 @@
 {
- "android": null,
- "ios": null
+ "android": {
+  "tag": "android-v0.0.8",
+  "version": "0.0.8",
+  "date": "2026-12-30T01:22:24Z",
+  "url": "https://github.com/kazah-png/Puertollano-OpenWorld/releases/tag/android-v0.0.8",
+  "alpha": true,
+  "files": [
+   {
+    "name": "Puertollano-OpenWorld-v0.0.8-Android.apk",
+    "size": 9091125,
+    "url": "https://github.com/kazah-png/Puertollano-OpenWorld/releases/download/android-v0.0.8/Puertollano-OpenWorld-v0.0.8-Android.apk",
+    "sha256": "071d51e00d1ef4cd1a767d8ae3e2c2ef396235bb183fa93cde75a6124304ebc5"
+   }
+  ]
+ },
+ "ios": {
+  "tag": "ios-v0.0.8",
+  "version": "0.0.8",
+  "date": "2026-12-30T01:06:57Z",
+  "url": "https://github.com/kazah-png/Puertollano-OpenWorld/releases/tag/ios-v0.0.8",
+  "alpha": true,
+  "files": [
+   {
+    "name": "Puertollano-OpenWorld-v0.0.8-iOS-Simulator.zip",
+    "size": 7352571,
+    "url": "https://github.com/kazah-png/Puertollano-OpenWorld/releases/download/ios-v0.0.8/Puertollano-OpenWorld-v0.0.8-iOS-Simulator.zip",
+    "sha256": "47640e8b789c120025ca53eca476231eb6cb94fa3bac981b0e6c46583358f9c3"
+   }
+  ]
+ }
 }
