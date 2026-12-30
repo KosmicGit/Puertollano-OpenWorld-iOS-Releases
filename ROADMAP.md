@@ -120,7 +120,7 @@ None of this exists in the game yet.
 | Android | Done: signed APK, emulator test, updates by release page | Physical phones, a store, gyroscope |
 | iOS | Partial: plays on the simulator, compiles for devices | Apple developer account, TestFlight, physical iPhone |
 | Touch controls | Done, with a suite of their own | Haptics, second preset for tablets |
-| Uko, Dani Scoot, Sergio Doctor, Toni Estark | Done: look, timetable, activity, conversation, contacts, saves | Voices, a reference of Sergio Doctor, more conversations, friendship with consequences |
+| Uko, Dani Scoot, Sergio Dotor, Toni Estark | Done: look, timetable, activity, conversation, contacts, saves | Voices, a reference of Sergio Dotor, more conversations, friendship with consequences |
 | Skateboard, scooter, skate park | Done | Ground photograph of the park, manuals, reverts, more spots in the town |
 | Murals | Done on four walls | More styles, Uko's mask motif, a gallery on the phone |
 | Decoration | Done: pieces on pieces, height, grid, undo | Shelves inside bookcases, lamps that light the room, moving several pieces |

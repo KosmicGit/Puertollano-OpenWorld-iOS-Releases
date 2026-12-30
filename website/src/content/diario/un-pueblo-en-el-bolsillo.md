@@ -16,7 +16,7 @@ La palanca aparece donde pongas el pulgar. Los botones cambian según lo que hac
 
 ## Cuatro vecinos
 
-Uko, Dani Scoot, Sergio Doctor y Toni Estark son personas de verdad que han querido salir. Tienen su horario y su sitio, y hay que ir a buscarlos.
+Uko, Dani Scoot, Sergio Dotor y Toni Estark son personas de verdad que han querido salir. Tienen su horario y su sitio, y hay que ir a buscarlos.
 
 ## Lo que todavía no sabemos
 

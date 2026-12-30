@@ -19,7 +19,7 @@ The game leaves the desk: it plays on phones and tablets from the same repositor
 
 - **Uko** walks the Paseo with a camera, photographs or films, looks at the result, and at night paints free walls. Five photo missions in which the picture has to show its subject, and four night missions in which you choose colours and lettering and paint with him.
 - **Dani Scoot**, on his pink scooter, teaches you from scratch in nine steps at the Pozo Norte skate park. You leave with a scooter of your own.
-- **Sergio Doctor** rides the skate park on a skateboard, says little and lands most of what he tries.
+- **Sergio Dotor** rides the skate park on a skateboard, says little and lands most of what he tries.
 - **Toni Estark** sets up his table near the Paseo two days out of three, with six of sixteen collectibles, different every day. Looking is free, buying asks first, and he can take it to your home.
 - One of each in the whole world, with a timetable, on the map and in Contacts once you have met them. They arrive on foot from where you cannot see them.
 

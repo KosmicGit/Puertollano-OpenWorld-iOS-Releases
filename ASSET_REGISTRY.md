@@ -88,7 +88,7 @@ The owner supplied twenty pictures, one more photograph and a chat on 29 Decembe
 | REF8-18 to 20 | not assigned | Nobody is named in them. Looked at for riding poses only |
 | REF8-12, 14 | not assigned | Not used |
 | Loose photograph | Toni Estark | Assigned by the owner. Black tracksuit with white stripes, shoulder bag, short dark hair |
-| none | Sergio Doctor | There is no picture of him. His look is an original design until he sends one |
+| none | Sergio Dotor | There is no picture of him. His look is an original design until he sends one |
 
 | Asset | Origin |
 |---|---|
@@ -96,5 +96,5 @@ The owner supplied twenty pictures, one more photograph and a chat on 29 Decembe
 | Skate park of Parque Pozo Norte | Place and outline: OpenStreetMap `w1015252750`. Position of the modules: PNOA orthophoto. Shape and height of each module: approximation, no ground photograph was available |
 | Sounds of wheels, tricks, shutter and spray | Synthesised in `audio.js` |
 
-Missing: a photograph of the skate park from the ground, one of Sergio Doctor and his board, and one of Uko's camera.
+Missing: a photograph of the skate park from the ground, one of Sergio Dotor and his board, and one of Uko's camera.
 

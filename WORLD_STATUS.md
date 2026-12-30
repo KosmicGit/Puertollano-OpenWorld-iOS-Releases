@@ -7,7 +7,7 @@
 | Android edition | Tested on emulators with Android 14 and 15 | `Tests/android.mjs`. No physical phone has been tried, and how smooth it is on one is unknown |
 | iOS edition | Tested on the iPhone simulator; compiles unsigned for devices | `Tests/ios.sh`. Nobody can install it on an iPhone without an Apple developer account |
 | Touch controls | Tested | `Tests/mobile.mjs` |
-| Uko, Dani Scoot, Sergio Doctor, Toni Estark | Tested | `Tests/phase10.mjs`. They gave permission. Sergio's looks are an original design: there is no picture of him |
+| Uko, Dani Scoot, Sergio Dotor, Toni Estark | Tested | `Tests/phase10.mjs`. They gave permission. Sergio's looks are an original design: there is no picture of him |
 | Skateboard, scooter, murals, pieces on pieces at home | Tested | `Tests/phase10.mjs`. Movement judged by eye on still pictures |
 | Skate park of Pozo Norte | Partial: real place and size, approximate modules | No photograph from the ground |
 | Main streets | Tested: fifteen routes driven | `Tests/drives.mjs`. The rest of the network has not been driven |

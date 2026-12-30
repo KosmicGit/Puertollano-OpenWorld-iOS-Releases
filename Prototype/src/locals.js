@@ -1,4 +1,4 @@
-// Uko, Dani Scoot, Sergio Doctor and Toni Estark: four people of the town who lend their names and looks to the game with their permission. Each has one body in the whole
+// Uko, Dani Scoot, Sergio Dotor and Toni Estark: four people of the town who lend their names and looks to the game with their permission. Each has one body in the whole
 // world, a timetable, a place, something to do there and a memory that is saved. They come and go on foot, out of sight, and never appear beside the player.
 import * as THREE from 'three';
 import { clamp, lerp, wrapPi, hash, surfaceHeight, groundHeight, nearestEdge, edgePoint, edgesAround } from './data.js';
@@ -13,7 +13,7 @@ import { Walls, ukoLogo, canvasTex, newPiece, readPiece, stageOf, STAGES, PALETT
 
 const K = c => new THREE.Color(c), T = (es, en) => ({ es, en });
 /** The exact names. Every other file takes them from here, and Tests/unit.mjs looks for wrong spellings in the whole game. */
-export const NAMES = { uko: 'Uko', dani: 'Dani Scoot', sergio: 'Sergio Doctor', toni: 'Toni Estark' };
+export const NAMES = { uko: 'Uko', dani: 'Dani Scoot', sergio: 'Sergio Dotor', toni: 'Toni Estark' };
 export const PINS = { uko: ['#e8191f', '#fff', 'U'], dani: ['#ff5fae', '#fff', 'D'], sergio: ['#4fa3a5', '#fff', 'S'], toni: ['#8a6fd1', '#fff', 'T'] };
 /** Where each one is at an hour of a day: {act, place} or null. Pure, so the timetable can be read and tested. */
 export function plan(id, h, day) {

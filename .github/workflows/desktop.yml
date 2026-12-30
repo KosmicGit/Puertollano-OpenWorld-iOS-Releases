@@ -6,6 +6,7 @@ on:
   workflow_dispatch:
     inputs:
       tag: { description: 'Existing tag whose release must be filled (empty: only build and test)', required: false, default: '' }
+      branch: { description: 'Refill that release from the chosen branch: the tag stays where it is', type: boolean, required: false, default: false }
 permissions: { contents: read }
 env:
   TAG: ${{ inputs.tag || (startsWith(github.ref, 'refs/tags/') && github.ref_name) || '' }}
@@ -22,7 +23,7 @@ jobs:
           - { name: Linux x64, os: ubuntu-latest, flag: --linux, smoke: 'xvfb-run -a release/linux-unpacked/puertollano-openworld --no-sandbox' }
     steps:
       - uses: actions/checkout@v4
-        with: { ref: '${{ inputs.tag || github.ref }}' }
+        with: { ref: '${{ (!inputs.branch && inputs.tag) || github.ref }}' }
       - uses: actions/setup-node@v4
         with: { node-version: '22' }
       - name: Tag matches the version of the game
@@ -51,7 +52,7 @@ jobs:
     timeout-minutes: 45
     steps:
       - uses: actions/checkout@v4
-        with: { ref: '${{ inputs.tag || github.ref }}' }
+        with: { ref: '${{ (!inputs.branch && inputs.tag) || github.ref }}' }
       - uses: actions/setup-node@v4
         with: { node-version: '22' }
       - name: Tag matches the version of the game
@@ -104,7 +105,7 @@ jobs:
       matrix: { os: [windows-latest, ubuntu-latest] }
     steps:
       - uses: actions/checkout@v4
-        with: { ref: '${{ inputs.tag || github.ref }}' }
+        with: { ref: '${{ (!inputs.branch && inputs.tag) || github.ref }}' }
       - uses: actions/setup-node@v4
         with: { node-version: '22' }
       - run: npm install && npm run build
@@ -129,7 +130,7 @@ jobs:
     permissions: { contents: write }
     steps:
       - uses: actions/checkout@v4
-        with: { ref: '${{ inputs.tag || github.ref }}' }
+        with: { ref: '${{ (!inputs.branch && inputs.tag) || github.ref }}' }
       - uses: actions/download-artifact@v4
         with: { pattern: 'build-*', path: dist, merge-multiple: true }
       - run: node Tools/Release/notes.mjs "${TAG#v}" > notes.md
@@ -163,7 +164,7 @@ jobs:
     permissions: { contents: write }
     steps:
       - uses: actions/checkout@v4
-        with: { ref: '${{ inputs.tag || github.ref }}' }
+        with: { ref: '${{ (!inputs.branch && inputs.tag) || github.ref }}' }
       - uses: actions/download-artifact@v4
         with: { name: build-macOS, path: dist }
       - run: |

@@ -62,7 +62,7 @@ All pictures are captures of the running game.
 - Six gyms with nine exercises that are played, and a physical condition that changes how you run, recover, fight and carry.
 - Events that start on their own: fender benders, breakdowns, arguments, somebody who feels faint. The local police, an ambulance or a tow truck come, and you can help.
 - 240 invented residents with a trade and a timetable among the passers-by. They talk to each other and to you, queue at the baker’s and are at work in the morning. Musicians, lost dogs, deliveries and other small events.
-- Uko, Dani Scoot, Sergio Doctor and Toni Estark, four people of the town who appear with their permission: a photographer who paints murals at night, two skaters and a travelling collector.
+- Uko, Dani Scoot, Sergio Dotor and Toni Estark, four people of the town who appear with their permission: a photographer who paints murals at night, two skaters and a travelling collector.
 - Skateboard and scooter with tricks, the Pozo Norte skate park, and free walls that are painted in stages.
 - Lika, who runs in enormous bird slippers, talks too fast and sends jobs by phone.
 - The coloured underpass and the Pasaje del Bosque can be walked from end to end. They and other places were rebuilt from [photographs taken for the project](Data/References/owner_photo_registry.json).
