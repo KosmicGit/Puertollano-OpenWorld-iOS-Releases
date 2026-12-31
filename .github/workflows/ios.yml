@@ -4,7 +4,7 @@ name: ipa_unsigned
 on:
   workflow_dispatch:
   push:
-    branches: [main]
+    branches: [main, ci-cd]
     paths: ['Mobile/**', 'Prototype/**', 'Data/**', '.github/workflows/ipa.yml']
 permissions:
   contents: read
