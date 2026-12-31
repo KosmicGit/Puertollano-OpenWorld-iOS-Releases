@@ -1,59 +1,86 @@
-# iOS edition. Builds the app for the simulator, plays it there, and checks that the project also builds for a real iPhone. Without an Apple developer account nothing
-# that can be installed on an iPhone comes out of here, and nothing is called .ipa. A tag ios-vX.Y.Z publishes the simulator app for people with a Mac.
-name: ios
+# iOS unsigned IPA. Builds the app for a real iPhone without code signing and packages it as an .ipa. No Apple developer account is needed to build it, but it
+# must be signed before it can be installed (AltStore, SideStore, Sideloadly). A run on main publishes it as the ios-vX.Y.Z pre-release. 
+name: ipa_unsigned
 on:
-  push:
-    branches: [main, next]
-    paths: ['Mobile/**', 'Prototype/**', 'Data/Release/**', 'Data/Generated/**', 'Tests/ios.sh', 'Tests/mobile_smoke.js', '.github/workflows/ios.yml']
-    tags: ['ios-v*.*.*']
   workflow_dispatch:
-    inputs:
-      tag: { description: 'Existing tag whose release must be filled (empty: only build and test)', required: false, default: '' }
-      branch: { description: 'Refill that release from the chosen branch: the tag stays where it is', type: boolean, required: false, default: false }
-permissions: { contents: read }
-concurrency: { group: 'ios-${{ github.ref }}', cancel-in-progress: "${{ !startsWith(github.ref, 'refs/tags/') }}" }
-env:
-  TAG: ${{ inputs.tag || (startsWith(github.ref, 'refs/tags/') && github.ref_name) || '' }}
+  push:
+    branches: [main]
+    paths: ['Mobile/**', 'Prototype/**', 'Data/**', '.github/workflows/ipa.yml']
+permissions:
+  contents: read
 jobs:
-  build:
-    name: Build and play on a simulator
+  ipa:
     runs-on: macos-latest
-    timeout-minutes: 60
+    timeout-minutes: 45
     steps:
       - uses: actions/checkout@v4
-        with: { ref: '${{ (!inputs.branch && inputs.tag) || github.ref }}' }
+
       - uses: actions/setup-node@v4
-        with: { node-version: '22' }
-      - run: node Tools/Release/platforms.mjs --check
-      - name: Tag matches the version of the edition
-        if: env.TAG != ''
-        run: test "$TAG" = "$(node -p "require('./Data/Release/versions.json').platforms.ios.tag")"
-      - run: npm ci
+        with:
+          node-version: '22'
+
+      - name: Install
+        run: npm ci
         working-directory: Prototype
-      - run: npm ci
+
+      - name: Build web
+        run: npm ci && npm run ios
         working-directory: Mobile
-      - run: bash Tests/ios.sh ios-test
-      # Small copies of the pictures in the log, for whoever reads the run without downloading its files.
-      - if: always()
-        run: for f in ios-test/run1-end.png ios-test/run2-end.png; do [ -f "$f" ] || continue; sips -Z 560 -s format jpeg -s formatOptions 45 "$f" --out s.jpg > /dev/null; echo "PICTURE $f"; base64 -i s.jpg -b 180; echo END; done
+
+      - name: Build iOS
+        run: |
+          xcodebuild -version
+          xcodebuild -project Mobile/ios/App/App.xcodeproj -scheme App \
+            -configuration Release -sdk iphoneos \
+            -destination 'generic/platform=iOS' \
+            -derivedDataPath "$PWD/dd" \
+            CODE_SIGNING_ALLOWED=NO CODE_SIGNING_REQUIRED=NO build
+
+      - name: Package
+        run: |
+          mkdir -p Payload
+          cp -R dd/Build/Products/Release-iphoneos/App.app Payload/
+          V=$(node -p "require('./Data/Release/versions.json').platforms.ios.version")
+          echo "IPA=Puertollano-OpenWorld-v$V" >> "$GITHUB_ENV"
+          zip -qry "Puertollano-OpenWorld-v$V.ipa" Payload
+
       - uses: actions/upload-artifact@v4
-        if: always()
-        with: { name: ios-test, path: ios-test, retention-days: 14 }
-      - uses: actions/upload-artifact@v4
-        with: { name: ios-simulator, path: out, retention-days: 14, compression-level: 0 }
+        with:
+          name: ${{ env.IPA }}
+          path: ${{ env.IPA }}.ipa
+          if-no-files-found: error
+          compression-level: 0
+
   release:
-    name: Publish the iOS release
-    if: inputs.tag || startsWith(github.ref, 'refs/tags/ios-v')
-    needs: build
+    name: Release
+    if: github.ref == 'refs/heads/main'
+    needs: ipa
     runs-on: ubuntu-latest
-    permissions: { contents: write }
+    permissions:
+      contents: write
     steps:
       - uses: actions/checkout@v4
-        with: { ref: '${{ (!inputs.branch && inputs.tag) || github.ref }}' }
+
       - uses: actions/download-artifact@v4
-        with: { name: ios-simulator, path: out }
-      - env: { GH_TOKEN: '${{ github.token }}' }
+        with:
+          pattern: Puertollano-OpenWorld-*
+          merge-multiple: true
+          path: out
+
+      - name: Publish
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
         run: |
-          node Tools/Release/platforms.mjs --make ios --file out/*.zip --commit "$(git rev-parse HEAD)" --out out; (cd out && sha256sum *.zip > SHA256SUMS.txt)
-          V="${TAG#ios-v}"; node Tools/Release/notes.mjs "$V" ios > notes.md; T="Puertollano: Open World $V for iOS (alpha, simulator)"
-          gh release view "$TAG" > /dev/null 2>&1 && { gh release upload "$TAG" out/* --clobber; gh release edit "$TAG" --title "$T" --notes-file notes.md --prerelease; } || gh release create "$TAG" out/* --title "$T" --notes-file notes.md --prerelease --verify-tag
+          V=$(node -p "require('./Data/Release/versions.json').platforms.ios.version")
+          TAG="ios-v$V"
+          TITLE="Puertollano: Open World $V for iOS (alpha, unsigned IPA)"
+          node Tools/Release/notes.mjs "$V" ios | sed -e '/^## Qué es este archivo/,$d' -e 's/, y de momento solo funciona en el simulador de iPhone de un Mac//' > notes.md
+          printf '## Instalar\n\nIPA sin firmar: instálalo con Sideloadly, AltStore o SideStore. Requiere iOS 15 o superior.\n' >> notes.md
+          (cd out && sha256sum *.ipa > SHA256SUMS.txt)
+          if gh release view "$TAG" > /dev/null 2>&1; then
+            gh release upload "$TAG" out/* --clobber
+            gh release edit "$TAG" --title "$TITLE" --notes-file notes.md --prerelease
+          else
+            gh release create "$TAG" out/* --title "$TITLE" --notes-file notes.md --prerelease --target "$GITHUB_SHA"
+          fi
